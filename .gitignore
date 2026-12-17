@@ -1,0 +1,9 @@
+# Fichiers locaux des IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Sorties de build (le WAR reconstruit de l'évaluation 1 est ajouté volontairement)
+**/target/*
+!evaluation-1/UniShop_Servlets_JSP_MySQL/target/UniShop.war

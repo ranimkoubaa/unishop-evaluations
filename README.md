@@ -1,0 +1,72 @@
+# UniShop - Évaluations d'Architecture Logicielle
+
+Dépôt des évaluations du cours d'Architecture Logicielle (IIT).
+Travail réalisé par **Ranim Koubaa**, Génie Informatique, 2e année.
+
+## Évaluation 1 : déploiement de l'application UniShop sur Tomcat 11
+
+Cette évaluation consiste à déployer l'application Web Java **UniShop** (Servlets, JSP, JDBC, MySQL, sans Spring)
+sur Apache Tomcat 11, à vérifier son fonctionnement réel et à analyser les difficultés de déploiement.
+
+Le WAR fourni au départ ne fonctionne pas tel quel sur Tomcat 11 : il cumule un pilote JDBC absent, un mot de
+passe MySQL non renseigné (`CHANGE_ME`) et une incompatibilité binaire avec l'API Jakarta Servlet 6.1
+(`NoSuchMethodError` sur `RequestDispatcher.forward`). Après recompilation des sources corrigées avec Maven,
+le WAR reconstruit se déploie et l'application répond correctement.
+
+### Livrables
+
+| Élément | Chemin |
+| --- | --- |
+| Rapport (PDF) | [`evaluation-1/compte-rendu/Compte_Rendu_Evaluation1_Deploiement_UniShop_Ranim_Koubaa.pdf`](evaluation-1/compte-rendu/Compte_Rendu_Evaluation1_Deploiement_UniShop_Ranim_Koubaa.pdf) |
+| Rapport (DOCX) | [`evaluation-1/compte-rendu/Compte_Rendu_Evaluation1_Deploiement_UniShop_Ranim_Koubaa.docx`](evaluation-1/compte-rendu/Compte_Rendu_Evaluation1_Deploiement_UniShop_Ranim_Koubaa.docx) |
+| Rapport (source HTML) | [`evaluation-1/compte-rendu/compte_rendu_evaluation1_Ranim_Koubaa.html`](evaluation-1/compte-rendu/compte_rendu_evaluation1_Ranim_Koubaa.html) |
+| Captures (24 images) | [`evaluation-1/compte-rendu/captures/`](evaluation-1/compte-rendu/captures/) |
+| Journaux Tomcat | [`evaluation-1/compte-rendu/logs/`](evaluation-1/compte-rendu/logs/) |
+| Sources corrigées | [`evaluation-1/UniShop_Servlets_JSP_MySQL/`](evaluation-1/UniShop_Servlets_JSP_MySQL/) |
+| WAR fourni (non modifié) | [`evaluation-1/UniShop.war`](evaluation-1/UniShop.war) |
+| WAR reconstruit | [`evaluation-1/UniShop_Servlets_JSP_MySQL/target/UniShop.war`](evaluation-1/UniShop_Servlets_JSP_MySQL/target/UniShop.war) |
+
+Le détail de l'évaluation, la correspondance entre les captures et les figures du rapport et les corrections
+apportées aux sources sont décrits dans [`evaluation-1/README.md`](evaluation-1/README.md).
+
+### Difficultés rencontrées et solutions
+
+| Difficulté | Manifestation | Solution |
+| --- | --- | --- |
+| Port HTTP | `server.xml` écoute sur 8081, le README indique 8080 | Adapter l'URL de test avec le port réel |
+| Pilote JDBC absent | HTTP 500, `ClassNotFoundException: com.mysql.cj.jdbc.Driver` | Copie du pilote dans `lib/` de Tomcat pour le WAR fourni, puis inclusion via Maven dans le WAR reconstruit |
+| Accès MySQL refusé | HTTP 500, `Access denied for user 'unishop_user'@'localhost'` | Renseigner le mot de passe dans `db.properties` (sources et WAR) |
+| Incompatibilité Servlet | HTTP 500, `NoSuchMethodError` sur `RequestDispatcher.forward(HttpServletRequest, HttpServletResponse)` | Reconstruire le WAR avec `jakarta.servlet-api 6.1.0` en portée `provided` |
+| Compilation des sources | `CommandeServlet.java:[34,99] illegal escape character` | Doubler les antislashs de l'expression régulière de validation des e-mails |
+| Panne MySQL | HTTP 500, `ConnectException: Connection refused` | Redémarrer MySQL, l'application reprend automatiquement |
+| Validation métier | Stock insuffisant, e-mail invalide | Contrôles côté serveur, formulaire réaffiché avec message d'erreur |
+
+## Reproduire le déploiement
+
+Prérequis : JDK 17 ou supérieur, Maven 3.9+, MySQL ou MariaDB, Apache Tomcat 11.
+
+```bash
+# 1. Créer la base et les données
+mysql -u root --default-character-set=utf8mb4 < evaluation-1/UniShop_Servlets_JSP_MySQL/database/unishop_db.sql
+
+# 2. Créer le compte applicatif
+mysql -u root -e "CREATE USER IF NOT EXISTS 'unishop_user'@'localhost' IDENTIFIED BY 'unishop123'; GRANT SELECT, INSERT, UPDATE, DELETE ON unishop_db.* TO 'unishop_user'@'localhost'; FLUSH PRIVILEGES;"
+
+# 3. Construire le WAR
+cd evaluation-1/UniShop_Servlets_JSP_MySQL
+mvn clean package
+
+# 4. Déployer
+cp target/UniShop.war <TOMCAT_HOME>/webapps/UniShop.war
+<TOMCAT_HOME>/bin/startup.bat
+
+# 5. Ouvrir dans le navigateur (adapter le port au connecteur de votre server.xml, 8081 dans ce rapport)
+http://localhost:8081/UniShop/produits
+```
+
+Remarque : le mot de passe `unishop123` est celui de l'environnement pédagogique local. Il doit être changé
+pour tout autre déploiement.
+
+## Évaluations suivantes
+
+Les prochaines évaluations seront ajoutées dans ce dépôt au fur et à mesure.

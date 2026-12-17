@@ -1,0 +1,204 @@
+17-Dec-2026 14:07:25.907 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom version serveur :              Apache Tomcat/11.0.27
+17-Dec-2026 14:07:25.911 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Serveur compilé :                  Oct 6 2026 18:12:07 UTC
+17-Dec-2026 14:07:25.911 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version du serveur :               11.0.27.0
+17-Dec-2026 14:07:25.911 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom de l'OS :                      Windows 11
+17-Dec-2026 14:07:25.911 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version OS :                       10.0
+17-Dec-2026 14:07:25.911 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture :                     amd64
+17-Dec-2026 14:07:25.911 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home :                        C:\Program Files\Java\jdk-21.0.11
+17-Dec-2026 14:07:25.915 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version JVM :                      21.0.11+9-LTS-211
+17-Dec-2026 14:07:25.915 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Fournisseur de la JVM :            Oracle Corporation
+17-Dec-2026 14:07:25.915 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:25.915 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.config.file=C:\apache-tomcat-11.0.27\conf\logging.properties
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djdk.tls.ephemeralDHKeySize=2048
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang=ALL-UNNAMED
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.io=ALL-UNNAMED
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util=ALL-UNNAMED
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --enable-native-access=ALL-UNNAMED
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.base=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.home=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.io.tmpdir=C:\apache-tomcat-11.0.27\temp
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Chargement de la librairie Apache Tomcat Native [2.0.16] en utilisant APR version [1.7.6]
+17-Dec-2026 14:07:25.923 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL a été initialisé avec succès [OpenSSL 3.5.8 25 Aug 2026]
+17-Dec-2026 14:07:26.146 INFO [main] org.apache.coyote.AbstractProtocol.init Initialisation du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:07:26.170 INFO [main] org.apache.catalina.startup.Catalina.load L'initialisation du serveur a pris [436] millisecondes
+17-Dec-2026 14:07:26.207 INFO [main] org.apache.catalina.core.StandardService.startInternal Démarrage du service [Catalina]
+17-Dec-2026 14:07:26.207 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Démarrage du moteur de Servlets : [Apache Tomcat/11.0.27]
+17-Dec-2026 14:07:26.238 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Déploiement de l'archive [C:\apache-tomcat-11.0.27\webapps\UniShop.war] de l'application web
+17-Dec-2026 14:07:26.571 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Le déploiement de l'archive de l'application web [C:\apache-tomcat-11.0.27\webapps\UniShop.war] s'est terminé en [333] ms
+17-Dec-2026 14:07:26.571 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\docs]
+17-Dec-2026 14:07:26.587 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\docs] de l'application web s'est terminé en [16] ms
+17-Dec-2026 14:07:26.587 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\examples]
+17-Dec-2026 14:07:26.881 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\examples] de l'application web s'est terminé en [294] ms
+17-Dec-2026 14:07:26.884 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\host-manager]
+17-Dec-2026 14:07:26.919 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\host-manager] de l'application web s'est terminé en [35] ms
+17-Dec-2026 14:07:26.919 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\manager]
+17-Dec-2026 14:07:26.941 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\manager] de l'application web s'est terminé en [22] ms
+17-Dec-2026 14:07:26.945 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\ROOT]
+17-Dec-2026 14:07:26.961 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\ROOT] de l'application web s'est terminé en [16] ms
+17-Dec-2026 14:07:26.966 INFO [main] org.apache.coyote.AbstractProtocol.start Démarrage du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:07:27.002 INFO [main] org.apache.catalina.startup.Catalina.start Le démarrage du serveur a pris [833] millisecondes
+17-Dec-2026 14:07:44.152 INFO [main] org.apache.catalina.core.StandardServer.await Une commande d'arrêt valide a été reçue sur le port d'arrêt, arrêt de l'instance du serveur
+17-Dec-2026 14:07:44.154 INFO [main] org.apache.coyote.AbstractProtocol.pause Le gestionnaire de protocole ["http-nio-8081"] est mis en pause
+17-Dec-2026 14:07:44.160 INFO [main] org.apache.catalina.core.StandardService.stopInternal Arrêt du service [Catalina]
+17-Dec-2026 14:07:44.173 INFO [main] org.apache.coyote.AbstractProtocol.stop Arrêt du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:07:44.188 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destruction du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:07:49.596 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom version serveur :              Apache Tomcat/11.0.27
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Serveur compilé :                  Oct 6 2026 18:12:07 UTC
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version du serveur :               11.0.27.0
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom de l'OS :                      Windows 11
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version OS :                       10.0
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture :                     amd64
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home :                        C:\Program Files\Java\jdk-21.0.11
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version JVM :                      21.0.11+9-LTS-211
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Fournisseur de la JVM :            Oracle Corporation
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:49.600 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:49.617 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.config.file=C:\apache-tomcat-11.0.27\conf\logging.properties
+17-Dec-2026 14:07:49.617 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+17-Dec-2026 14:07:49.617 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djdk.tls.ephemeralDHKeySize=2048
+17-Dec-2026 14:07:49.619 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang=ALL-UNNAMED
+17-Dec-2026 14:07:49.619 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+17-Dec-2026 14:07:49.620 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.io=ALL-UNNAMED
+17-Dec-2026 14:07:49.620 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util=ALL-UNNAMED
+17-Dec-2026 14:07:49.620 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+17-Dec-2026 14:07:49.620 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+17-Dec-2026 14:07:49.620 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --enable-native-access=ALL-UNNAMED
+17-Dec-2026 14:07:49.622 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.base=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:49.622 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.home=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:07:49.622 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.io.tmpdir=C:\apache-tomcat-11.0.27\temp
+17-Dec-2026 14:07:49.627 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Chargement de la librairie Apache Tomcat Native [2.0.16] en utilisant APR version [1.7.6]
+17-Dec-2026 14:07:49.634 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL a été initialisé avec succès [OpenSSL 3.5.8 25 Aug 2026]
+17-Dec-2026 14:07:49.954 INFO [main] org.apache.coyote.AbstractProtocol.init Initialisation du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:07:49.990 INFO [main] org.apache.catalina.startup.Catalina.load L'initialisation du serveur a pris [670] millisecondes
+17-Dec-2026 14:07:50.053 INFO [main] org.apache.catalina.core.StandardService.startInternal Démarrage du service [Catalina]
+17-Dec-2026 14:07:50.053 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Démarrage du moteur de Servlets : [Apache Tomcat/11.0.27]
+17-Dec-2026 14:07:50.086 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Déploiement de l'archive [C:\apache-tomcat-11.0.27\webapps\UniShop.war] de l'application web
+17-Dec-2026 14:07:50.850 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:07:50.908 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Le déploiement de l'archive de l'application web [C:\apache-tomcat-11.0.27\webapps\UniShop.war] s'est terminé en [820] ms
+17-Dec-2026 14:07:50.913 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\docs]
+17-Dec-2026 14:07:51.093 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:07:51.093 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\docs] de l'application web s'est terminé en [180] ms
+17-Dec-2026 14:07:51.099 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\examples]
+17-Dec-2026 14:07:51.467 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:07:51.515 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\examples] de l'application web s'est terminé en [416] ms
+17-Dec-2026 14:07:51.515 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\host-manager]
+17-Dec-2026 14:07:51.697 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:07:51.714 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\host-manager] de l'application web s'est terminé en [199] ms
+17-Dec-2026 14:07:51.714 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\manager]
+17-Dec-2026 14:07:51.889 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:07:51.896 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\manager] de l'application web s'est terminé en [182] ms
+17-Dec-2026 14:07:51.898 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\ROOT]
+17-Dec-2026 14:07:52.157 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:07:52.157 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\ROOT] de l'application web s'est terminé en [260] ms
+17-Dec-2026 14:07:52.166 INFO [main] org.apache.coyote.AbstractProtocol.start Démarrage du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:07:52.211 INFO [main] org.apache.catalina.startup.Catalina.start Le démarrage du serveur a pris [2219] millisecondes
+17-Dec-2026 14:08:00.362 INFO [main] org.apache.catalina.core.StandardServer.await Une commande d'arrêt valide a été reçue sur le port d'arrêt, arrêt de l'instance du serveur
+17-Dec-2026 14:08:00.368 INFO [main] org.apache.coyote.AbstractProtocol.pause Le gestionnaire de protocole ["http-nio-8081"] est mis en pause
+17-Dec-2026 14:08:00.374 INFO [main] org.apache.catalina.core.StandardService.stopInternal Arrêt du service [Catalina]
+17-Dec-2026 14:08:00.395 INFO [main] org.apache.coyote.AbstractProtocol.stop Arrêt du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:08:00.403 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destruction du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom version serveur :              Apache Tomcat/11.0.27
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Serveur compilé :                  Oct 6 2026 18:12:07 UTC
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version du serveur :               11.0.27.0
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom de l'OS :                      Windows 11
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version OS :                       10.0
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture :                     amd64
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home :                        C:\Program Files\Java\jdk-21.0.11
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version JVM :                      21.0.11+9-LTS-211
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Fournisseur de la JVM :            Oracle Corporation
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:08:06.642 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.config.file=C:\apache-tomcat-11.0.27\conf\logging.properties
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djdk.tls.ephemeralDHKeySize=2048
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang=ALL-UNNAMED
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.io=ALL-UNNAMED
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util=ALL-UNNAMED
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --enable-native-access=ALL-UNNAMED
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.base=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.home=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:08:06.659 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.io.tmpdir=C:\apache-tomcat-11.0.27\temp
+17-Dec-2026 14:08:06.667 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Chargement de la librairie Apache Tomcat Native [2.0.16] en utilisant APR version [1.7.6]
+17-Dec-2026 14:08:06.672 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL a été initialisé avec succès [OpenSSL 3.5.8 25 Aug 2026]
+17-Dec-2026 14:08:06.945 INFO [main] org.apache.coyote.AbstractProtocol.init Initialisation du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:08:06.967 INFO [main] org.apache.catalina.startup.Catalina.load L'initialisation du serveur a pris [512] millisecondes
+17-Dec-2026 14:08:07.026 INFO [main] org.apache.catalina.core.StandardService.startInternal Démarrage du service [Catalina]
+17-Dec-2026 14:08:07.026 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Démarrage du moteur de Servlets : [Apache Tomcat/11.0.27]
+17-Dec-2026 14:08:07.046 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Déploiement de l'archive [C:\apache-tomcat-11.0.27\webapps\UniShop.war] de l'application web
+17-Dec-2026 14:08:07.663 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:08:07.712 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Le déploiement de l'archive de l'application web [C:\apache-tomcat-11.0.27\webapps\UniShop.war] s'est terminé en [661] ms
+17-Dec-2026 14:08:07.714 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\docs]
+17-Dec-2026 14:08:07.927 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:08:07.935 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\docs] de l'application web s'est terminé en [221] ms
+17-Dec-2026 14:08:07.935 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\examples]
+17-Dec-2026 14:08:08.365 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:08:08.421 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\examples] de l'application web s'est terminé en [486] ms
+17-Dec-2026 14:08:08.421 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\host-manager]
+17-Dec-2026 14:08:08.601 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:08:08.611 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\host-manager] de l'application web s'est terminé en [190] ms
+17-Dec-2026 14:08:08.611 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\manager]
+17-Dec-2026 14:08:08.805 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:08:08.805 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\manager] de l'application web s'est terminé en [194] ms
+17-Dec-2026 14:08:08.805 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\ROOT]
+17-Dec-2026 14:08:08.978 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:08:08.978 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\ROOT] de l'application web s'est terminé en [173] ms
+17-Dec-2026 14:08:08.993 INFO [main] org.apache.coyote.AbstractProtocol.start Démarrage du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:08:09.016 INFO [main] org.apache.catalina.startup.Catalina.start Le démarrage du serveur a pris [2048] millisecondes
+17-Dec-2026 14:09:04.420 INFO [main] org.apache.catalina.core.StandardServer.await Une commande d'arrêt valide a été reçue sur le port d'arrêt, arrêt de l'instance du serveur
+17-Dec-2026 14:09:04.420 INFO [main] org.apache.coyote.AbstractProtocol.pause Le gestionnaire de protocole ["http-nio-8081"] est mis en pause
+17-Dec-2026 14:09:04.424 INFO [main] org.apache.catalina.core.StandardService.stopInternal Arrêt du service [Catalina]
+17-Dec-2026 14:09:04.446 INFO [main] org.apache.coyote.AbstractProtocol.stop Arrêt du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:09:04.459 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destruction du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:09:09.782 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom version serveur :              Apache Tomcat/11.0.27
+17-Dec-2026 14:09:09.785 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Serveur compilé :                  Oct 6 2026 18:12:07 UTC
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version du serveur :               11.0.27.0
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Nom de l'OS :                      Windows 11
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version OS :                       10.0
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture :                     amd64
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home :                        C:\Program Files\Java\jdk-21.0.11
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Version JVM :                      21.0.11+9-LTS-211
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Fournisseur de la JVM :            Oracle Corporation
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:09:09.787 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME :                    C:\apache-tomcat-11.0.27
+17-Dec-2026 14:09:09.797 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.config.file=C:\apache-tomcat-11.0.27\conf\logging.properties
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djdk.tls.ephemeralDHKeySize=2048
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang=ALL-UNNAMED
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.io=ALL-UNNAMED
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util=ALL-UNNAMED
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+17-Dec-2026 14:09:09.799 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : --enable-native-access=ALL-UNNAMED
+17-Dec-2026 14:09:09.801 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.base=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:09:09.801 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Dcatalina.home=C:\apache-tomcat-11.0.27
+17-Dec-2026 14:09:09.801 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Argument de la ligne de commande : -Djava.io.tmpdir=C:\apache-tomcat-11.0.27\temp
+17-Dec-2026 14:09:09.804 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Chargement de la librairie Apache Tomcat Native [2.0.16] en utilisant APR version [1.7.6]
+17-Dec-2026 14:09:09.810 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL a été initialisé avec succès [OpenSSL 3.5.8 25 Aug 2026]
+17-Dec-2026 14:09:10.041 INFO [main] org.apache.coyote.AbstractProtocol.init Initialisation du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:09:10.062 INFO [main] org.apache.catalina.startup.Catalina.load L'initialisation du serveur a pris [504] millisecondes
+17-Dec-2026 14:09:10.127 INFO [main] org.apache.catalina.core.StandardService.startInternal Démarrage du service [Catalina]
+17-Dec-2026 14:09:10.127 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Démarrage du moteur de Servlets : [Apache Tomcat/11.0.27]
+17-Dec-2026 14:09:10.172 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Déploiement de l'archive [C:\apache-tomcat-11.0.27\webapps\UniShop.war] de l'application web
+17-Dec-2026 14:09:11.588 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars Au moins un fichier JAR a été analysé pour trouver des TLDs mais il n'en contenait pas, le mode "debug" du journal peut être activé pour obtenir une liste complète de JAR scannés sans succès ; éviter d'analyser des JARs inutilement peut améliorer sensiblement le temps de démarrage et le temps de compilation des JSPs
+17-Dec-2026 14:09:11.704 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Le déploiement de l'archive de l'application web [C:\apache-tomcat-11.0.27\webapps\UniShop.war] s'est terminé en [1 530] ms
+17-Dec-2026 14:09:11.708 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\docs]
+17-Dec-2026 14:09:11.747 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\docs] de l'application web s'est terminé en [37] ms
+17-Dec-2026 14:09:11.747 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\examples]
+17-Dec-2026 14:09:12.192 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\examples] de l'application web s'est terminé en [445] ms
+17-Dec-2026 14:09:12.192 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\host-manager]
+17-Dec-2026 14:09:12.255 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\host-manager] de l'application web s'est terminé en [63] ms
+17-Dec-2026 14:09:12.255 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\manager]
+17-Dec-2026 14:09:12.316 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\manager] de l'application web s'est terminé en [61] ms
+17-Dec-2026 14:09:12.321 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Déploiement du répertoire d'application web [C:\apache-tomcat-11.0.27\webapps\ROOT]
+17-Dec-2026 14:09:12.365 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Le déploiement du répertoire [C:\apache-tomcat-11.0.27\webapps\ROOT] de l'application web s'est terminé en [44] ms
+17-Dec-2026 14:09:12.378 INFO [main] org.apache.coyote.AbstractProtocol.start Démarrage du gestionnaire de protocole ["http-nio-8081"]
+17-Dec-2026 14:09:12.432 INFO [main] org.apache.catalina.startup.Catalina.start Le démarrage du serveur a pris [2370] millisecondes

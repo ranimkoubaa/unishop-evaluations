@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compte rendu Évaluation 1 - Déploiement UniShop - Ranim Koubaa</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    color: #1f1f1f;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 980px;
+    padding: 22px 26px 50px 26px;
+    background: #ffffff;
+  }
+  h1, h2, h3, h4 { color: #1f3864; font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
+  h1 { font-size: 19pt; font-weight: 700; margin: 18px 0 8px 0; padding-bottom: 4px; border-bottom: 1.5px solid #1f3864; }
+  h2 { font-size: 14pt; margin: 22px 0 6px 0; padding-bottom: 2px; border-bottom: 1px solid #9db3d1; }
+  h3 { font-size: 12.3pt; margin: 15px 0 5px 0; }
+  h4 { font-size: 11.5pt; margin: 12px 0 4px 0; }
+  p { margin: 5px 0 8px 0; text-align: justify; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 24px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.8pt; background: #f2f2f2; color: #9c1f1f; padding: 0 3px; }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.2pt;
+    line-height: 1.4;
+    background: #f7f9fb;
+    color: #1f2328;
+    padding: 10px 13px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 7px 0 11px 0;
+    border: 1px solid #c9d3df;
+    border-left: 3px solid #1f3864;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: 9.2pt; }
+
+  /* ---------- Page de garde ---------- */
+  .cover { page-break-after: always; padding-top: 34px; text-align: center; }
+  .cover-band { padding: 0; color: #1f1f1f; }
+  .cover-band .kicker { font-size: 11pt; letter-spacing: 1px; text-transform: uppercase; color: #333333; margin-bottom: 34px; }
+  .cover-band h1 { color: #1f3864; border-bottom: none; font-size: 27pt; margin: 0 0 6px 0; line-height: 1.15; padding: 0; }
+  .cover-band .sub { font-size: 14pt; color: #333333; margin-top: 6px; }
+  .cover-band .sub2 { font-size: 11.5pt; color: #444444; margin-top: 8px; }
+  .cover-body { margin-top: 42px; }
+  .cover-table { width: 88%; border-collapse: collapse; margin: 34px auto 0 auto; text-align: left; }
+  .cover-table td { padding: 7px 10px; border-bottom: 1px solid #d0d7e2; font-size: 11.5pt; vertical-align: top; }
+  .cover-table td.lbl { width: 30%; color: #333333; font-weight: 700; }
+  .student-card { margin-top: 30px; padding: 0; background: transparent; border: none; }
+  .student-card .label { font-size: 10.5pt; letter-spacing: 0.5px; color: #555555; }
+  .student-card .name { font-size: 21pt; font-weight: 700; color: #1f3864; margin-top: 3px; }
+  .student-card .detail { font-size: 11.5pt; color: #333333; margin-top: 3px; }
+
+  /* ---------- Sommaire ---------- */
+  .toc { padding: 4px 0 2px 0; margin: 8px 0 4px 0; }
+  .toc h2 { margin-top: 0; font-size: 14pt; border-bottom: 1px solid #9db3d1; padding-bottom: 2px; }
+  .toc ol { margin: 6px 0 0 0; padding-left: 24px; }
+  .toc li { margin: 2px 0; }
+  .toc a { color: #1f3864; text-decoration: none; }
+  .toc ol ol { margin-top: 2px; }
+
+  /* ---------- Encadres ---------- */
+  .note { background: #fffaf0; border-left: 3px solid #c9971c; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .note b { color: #7a5a00; }
+  .info { background: #f0f5fb; border-left: 3px solid #2f5597; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .ok { background: #f1f8f1; border-left: 3px solid #2e7d32; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box { background: #fdf2f2; border-left: 3px solid #a32020; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box b { color: #8a1c1c; }
+
+  /* ---------- Tableaux ---------- */
+  table.grid { width: 100%; border-collapse: collapse; margin: 8px 0 13px 0; font-size: 10.3pt; }
+  table.grid th { background: #e8eef7; color: #1f1f1f; text-align: left; padding: 6px 8px; border: 1px solid #9db3d1; font-size: 10pt; }
+  table.grid td { padding: 5px 8px; border: 1px solid #b7c4d6; vertical-align: top; }
+  table.grid tr:nth-child(even) td { background: #f7f9fc; }
+  table.grid td.c { text-align: center; }
+  .badge-ok { color: #1b6e2a; font-weight: 700; font-size: 10pt; }
+  .badge-ko { color: #a32020; font-weight: 700; font-size: 10pt; }
+  .badge-info { color: #1f4e99; font-weight: 700; font-size: 10pt; }
+
+  /* ---------- Captures ---------- */
+  figure.capture { margin: 10px 0 14px 0; page-break-inside: avoid; }
+  figure.capture img { width: 100%; height: auto; display: block; margin: 0 auto; border: 1px solid #b7c4d6; }
+  figure.capture figcaption { font-size: 9.5pt; color: #333333; margin-top: 4px; font-style: italic; text-align: center; }
+  .fig-label { font-style: normal; font-weight: 700; color: #1f3864; }
+
+  .page-break { page-break-before: always; }
+  .small { font-size: 10pt; color: #555555; }
+  .center { text-align: center; }
+  .repo { background: #f7f9fc; border: 1px solid #b7c4d6; padding: 9px 13px; margin: 10px 0 12px 0; font-size: 10.8pt; }
+  .repo b { color: #1f3864; }
+</style>
+</head>
+<body>
+
+<!-- ================= COUVERTURE ================= -->
+<div class="cover">
+  <div class="cover-band">
+    <div class="kicker">Institut International de Technologie (IIT)</div>
+    <h1>Évaluation 1<br>Déploiement de l'application UniShop</h1>
+    <div class="sub">Servlets, JSP, JDBC et MySQL sous Apache Tomcat 11</div>
+    <div class="sub2">Architecture Logicielle - Évaluations</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="student-card">
+      <div class="label">Réalisé par</div>
+      <div class="name">Ranim Koubaa</div>
+      <div class="detail">Génie Informatique, 2<sup>e</sup> année</div>
+    </div>
+
+    <table class="cover-table">
+      <tr><td class="lbl">Matière</td><td>Architecture Logicielle - Évaluations</td></tr>
+      <tr><td class="lbl">Évaluation</td><td>Évaluation 1 : déploiement d'une application Web Java et analyse des difficultés</td></tr>
+      <tr><td class="lbl">Application</td><td>UniShop (Servlets / JSP / JDBC, sans Spring) : WAR fourni puis reconstruit depuis les sources</td></tr>
+      <tr><td class="lbl">Technologies</td><td>Apache Tomcat 11.0.27 - JDK 21.0.11 - Maven 3.9.9 - MariaDB 10.4.32 - MySQL Connector/J 9.4.0</td></tr>
+      <tr><td class="lbl">Dépôt GitHub</td><td>https://github.com/ranimkoubaa/unishop-evaluations</td></tr>
+      <tr><td class="lbl">Date</td><td>17 décembre 2026</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ================= SOMMAIRE ================= -->
+<div class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#objectif">Objectif et démarche</a></li>
+    <li><a href="#environnement">Environnement de travail</a></li>
+    <li><a href="#base">Préparation de la base de données MySQL</a></li>
+    <li><a href="#war">Analyse du WAR fourni</a></li>
+    <li><a href="#difficultes">Déploiement du WAR fourni et difficultés rencontrées</a>
+      <ol>
+        <li><a href="#driver">Pilote JDBC manquant</a></li>
+        <li><a href="#acces">Accès MySQL refusé</a></li>
+        <li><a href="#nosuchmethod">Incompatibilité binaire de Servlet</a></li>
+        <li><a href="#compilation">Erreur de compilation du code source</a></li>
+        <li><a href="#reconstruction">Reconstruction et redéploiement du WAR</a></li>
+      </ol>
+    </li>
+    <li><a href="#fonctionnel">Vérification fonctionnelle dans le navigateur</a>
+      <ol>
+        <li><a href="#catalogue">Catalogue, recherche et détail d'un produit</a></li>
+        <li><a href="#commande">Passer une commande et mise à jour du stock</a></li>
+        <li><a href="#stock">Cas du stock insuffisant</a></li>
+        <li><a href="#email">Cas de l'adresse e-mail invalide</a></li>
+      </ol>
+    </li>
+    <li><a href="#logs">Gestion des erreurs, journaux et supervision</a>
+      <ol>
+        <li><a href="#http">Codes HTTP des différentes routes</a></li>
+        <li><a href="#panne">Panne de MySQL et retour à la normale</a></li>
+        <li><a href="#journaux">Journaux de Tomcat et journal des accès</a></li>
+        <li><a href="#manager">Supervision avec Tomcat Manager</a></li>
+      </ol>
+    </li>
+    <li><a href="#synthese">Synthèse des difficultés, causes et solutions</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#annexe">Annexe : captures, journaux et dépôt GitHub</a></li>
+  </ol>
+</div>
+
+<!-- ================= 1. OBJECTIF ================= -->
+<h1 id="objectif">1. Objectif et démarche</h1>
+<p>
+L'objectif de cette évaluation est de déployer l'application <b>UniShop</b> sur un serveur <b>Apache Tomcat 11</b>,
+de la connecter à une base <b>MySQL</b>, de vérifier son fonctionnement réel puis d'analyser les difficultés
+rencontrées. UniShop est une application Web Java « classique » : des Servlets, des JSP, du JDBC et aucune
+dépendance à Spring. Le support fourni contient une archive <code>UniShop.war</code> déjà compilée ainsi que
+l'arborescence des sources Maven.
+</p>
+<p>
+J'ai suivi une démarche progressive : préparer la base et l'utilisateur applicatif, déployer le WAR fourni tel quel,
+observer le comportement dans le navigateur et dans les journaux de Tomcat, corriger une difficulté à la fois,
+puis reconstruire le WAR depuis les sources lorsque le binaire fourni s'est révélé incompatible avec Tomcat 11.
+Chaque étape est illustrée par une capture réelle du terminal ou du navigateur, et les journaux complets sont
+fournis dans le dossier <code>logs/</code> du dépôt.
+</p>
+
+<div class="repo">
+  <b>Dépôt GitHub :</b> <code>https://github.com/ranimkoubaa/unishop-evaluations</code><br>
+  Il contient le code source corrigé, le rapport (PDF et DOCX), les captures et les journaux de Tomcat.
+</div>
+
+<!-- ================= 2. ENVIRONNEMENT ================= -->
+<h1 id="environnement">2. Environnement de travail</h1>
+<p>
+Avant de déployer quoi que ce soit, j'ai vérifié les outils disponibles et les ports occupés. Le tableau suivant
+résume l'environnement utilisé ; la figure 1 montre les commandes de vérification.
+</p>
+
+<table class="grid">
+  <tr><th>Outil</th><th>Version / emplacement</th><th>Rôle dans le déploiement</th></tr>
+  <tr><td>JDK</td><td>Java 21.0.11 LTS (Oracle), <code>C:\Program Files\Java\jdk-21.0.11</code></td><td>Exécution de Tomcat et compilation Maven</td></tr>
+  <tr><td>Maven</td><td>Apache Maven 3.9.9, <code>D:\DEV\SOA\outils\Maven\apache-maven-3.9.9</code></td><td>Reconstruction du WAR à partir des sources</td></tr>
+  <tr><td>Serveur MySQL</td><td>MariaDB 10.4.32 (client XAMPP <code>C:\xampp\mysql\bin\mysql.exe</code>)</td><td>Stockage de la base <code>unishop_db</code>, port 3306</td></tr>
+  <tr><td>Servlet container</td><td>Apache Tomcat 11.0.27, <code>C:\apache-tomcat-11.0.27</code></td><td>Déploiement de <code>UniShop.war</code>, port HTTP 8081</td></tr>
+  <tr><td>Pilote JDBC</td><td>MySQL Connector/J 9.4.0 (<code>mysql-connector-j-9.4.0.jar</code>)</td><td>Connexion de l'application à MySQL</td></tr>
+  <tr><td>Système</td><td>Windows 11 (amd64), PowerShell, curl.exe, jar, javap</td><td>Commandes de test, inspection du WAR et des classes</td></tr>
+</table>
+
+<figure class="capture">
+  <img src="captures/01_outils_environnement.png" alt="Vérification de Java, Maven, MariaDB, Tomcat et des ports">
+  <figcaption><span class="fig-label">Figure 1.</span> Vérification des versions (Java, Maven, MariaDB, Tomcat 11.0.27), du port HTTP 8081 dans <code>server.xml</code> et du port 3306 en écoute.</figcaption>
+</figure>
+
+<p>
+Deux remarques importantes ressortent de cette vérification. D'abord, le fichier <code>conf/server.xml</code> de mon
+installation de Tomcat déclare le connecteur HTTP sur le port <b>8081</b> (et non 8080), alors que le
+<code>README_DEPLOIEMENT.txt</code> fourni dans le WAR indique <code>http://localhost:8080/UniShop/produits</code>.
+Le port 8080 étant déjà utilisé par la passerelle du TP Microservices précédent, j'ai gardé le port 8081 de mon
+environnement et adapté toutes les URL de test en conséquence. Ensuite, Maven s'exécute avec le JDK 21 et un
+encodage par défaut UTF-8, ce qui est utile pour les accents français présents dans les JSP et dans les données.
+</p>
+<p>
+Le serveur MySQL (MariaDB) écoute sur le port 3306 et le serveur Tomcat sera démarré avec
+<code>C:\apache-tomcat-11.0.27\bin\startup.bat</code> puis arrêté avec <code>shutdown.bat</code>. Le dossier
+<code>webapps</code> de Tomcat déploie automatiquement toute archive <code>UniShop.war</code> qui y est copiée.
+</p>
+
+<!-- ================= 3. BASE ================= -->
+<h1 id="base">3. Préparation de la base de données MySQL</h1>
+<p>
+Le script <code>database/unishop_db.sql</code>, fourni avec les sources, crée la base <code>unishop_db</code>,
+les tables <code>client</code>, <code>commande</code>, <code>lignecommande</code> et <code>produit</code>, puis
+insère quatre produits de démonstration. Je l'ai exécuté avec le client <code>mysql.exe</code> en UTF-8
+(<code>--default-character-set=utf8mb4</code>) pour conserver les accents des descriptions.
+</p>
+
+<pre><code>"C:\xampp\mysql\bin\mysql.exe" -u root --default-character-set=utf8mb4 &lt; "D:\iit\2eme\architecture\Evaluations\Evatuation 1\UniShop_Servlets_JSP_MySQL\database\unishop_db.sql"
+"C:\xampp\mysql\bin\mysql.exe" -u root --default-character-set=utf8mb4 --table -e "USE unishop_db; SHOW TABLES; SELECT id, nom, prix, categorie, stock FROM Produit;"</code></pre>
+
+<figure class="capture">
+  <img src="captures/02_creation_base.png" alt="Création de la base unishop_db et vérification des tables et des produits">
+  <figcaption><span class="fig-label">Figure 2.</span> Création de la base <code>unishop_db</code> à partir du script SQL, vérification des quatre tables et des produits insérés (les accents sont correctement stockés).</figcaption>
+</figure>
+
+<table class="grid">
+  <tr><th>id</th><th>nom</th><th>prix (TND)</th><th>catégorie</th><th>stock initial</th></tr>
+  <tr><td>1</td><td>Ordinateur portable</td><td>1899.00</td><td>Informatique</td><td>12</td></tr>
+  <tr><td>2</td><td>Souris sans fil</td><td>49.90</td><td>Accessoires</td><td>40</td></tr>
+  <tr><td>3</td><td>Clavier USB</td><td>69.00</td><td>Accessoires</td><td>25</td></tr>
+  <tr><td>4</td><td>Casque audio</td><td>119.50</td><td>Audio</td><td>18</td></tr>
+</table>
+
+<p>
+L'application ne se connecte pas avec le compte administrateur <code>root</code> : le README recommande un compte
+dédié. J'ai donc créé l'utilisateur <code>'unishop_user'@'localhost'</code> avec le mot de passe
+<code>unishop123</code> et je lui ai accordé uniquement les droits <code>SELECT, INSERT, UPDATE, DELETE</code> sur
+<code>unishop_db.*</code>. Pour vérifier que le principe du moindre privilège est bien appliqué, j'ai tenté un
+<code>DROP DATABASE</code> avec ce compte : MySQL le refuse (erreur 1044).
+</p>
+
+<pre><code>CREATE USER IF NOT EXISTS 'unishop_user'@'localhost' IDENTIFIED BY 'unishop123';
+GRANT SELECT, INSERT, UPDATE, DELETE ON unishop_db.* TO 'unishop_user'@'localhost';
+FLUSH PRIVILEGES;
+SHOW GRANTS FOR 'unishop_user'@'localhost';</code></pre>
+
+<figure class="capture">
+  <img src="captures/03_utilisateur_droits.png" alt="Création de l'utilisateur unishop_user et contrôle de ses droits">
+  <figcaption><span class="fig-label">Figure 3.</span> Création du compte applicatif <code>unishop_user</code>, affichage de ses droits (SELECT, INSERT, UPDATE, DELETE sur <code>unishop_db</code> uniquement) et refus d'un <code>DROP DATABASE</code>.</figcaption>
+</figure>
+
+<div class="info">
+  <b>Choix justifié :</b> un compte dédié avec des droits limités au schéma applicatif évite qu'un bug ou une
+  injection SQL ne puisse supprimer des tables. Le mot de passe doit ensuite correspondre exactement à celui du
+  fichier <code>db.properties</code> utilisé par l'application, sinon la connexion échoue (c'est la difficulté
+  détaillée au paragraphe 5.2).
+</div>
+
+<!-- ================= 4. WAR FOURNI ================= -->
+<h1 id="war">4. Analyse du WAR fourni</h1>
+<p>
+Avant de copier l'archive dans Tomcat, je l'ai inspectée avec <code>jar tf</code> et <code>tar -xOf</code>.
+Le fichier <code>UniShop.war</code> fourni ne pèse que <b>20 473 octets</b>, alors qu'une application embarquant
+ses bibliothèques dépasse plusieurs mégaoctets. Son contenu explique pourquoi : le dossier
+<code>WEB-INF/lib/</code> est vide.
+</p>
+
+<figure class="capture">
+  <img src="captures/04_war_fourni.png" alt="Inspection du contenu du WAR fourni, de db.properties et du README de déploiement">
+  <figcaption><span class="fig-label">Figure 4.</span> Contenu du WAR fourni : classes compilées, JSP (<code>_common.jspf</code> et vues), <code>db.properties</code> avec le mot de passe <code>CHANGE_ME</code>, aucun jar dans <code>WEB-INF/lib/</code>, et consignes du <code>README_DEPLOIEMENT.txt</code>.</figcaption>
+</figure>
+
+<p>
+L'archive contient les classes Java compilées sous <code>WEB-INF/classes/tn/unishop/</code>, les vues JSP sous
+<code>WEB-INF/views/</code>, le descripteur <code>web.xml</code> (page d'accueil <code>produits</code>), la
+feuille de style et le script SQL. Le fichier <code>db.properties</code> embarqué contient :
+</p>
+
+<pre><code>db.url=jdbc:mysql://localhost:3306/unishop_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true
+db.user=unishop_user
+db.password=CHANGE_ME</code></pre>
+
+<p>
+Le README précise que le pilote MySQL Connector/J n'a pas été inclus dans le WAR « pour des raisons
+d'environnement de construction » et demande de le placer dans <code>$CATALINA_BASE/lib</code> (le dossier
+<code>lib</code> de Tomcat), puis de modifier <code>db.properties</code>. Autrement dit, le WAR fourni n'est pas
+directement exécutable : il faut à la fois fournir le pilote et renseigner le mot de passe. J'ai également
+remarqué que les vues du WAR s'appuient sur un fragment <code>_common.jspf</code> absent de l'arborescence source
+fournie, et que les classes compilées ne sont pas compatibles avec l'API Servlet de Tomcat 11 (paragraphe 5.3).
+Le binaire fourni ne correspond donc pas exactement au code source livré à côté.
+</p>
+
+<!-- ================= 5. DEPLOIEMENT ================= -->
+<h1 id="difficultes">5. Déploiement du WAR fourni et difficultés rencontrées</h1>
+<p>
+J'ai copié le WAR fourni dans <code>C:\apache-tomcat-11.0.27\webapps\</code>, démarré Tomcat, puis appelé
+l'URL <code>http://localhost:8081/UniShop/produits</code> avec <code>curl.exe</code>. La première réponse est une
+erreur HTTP 500. Comme le navigateur n'affiche qu'une page d'erreur générique, j'ai lu les journaux de Tomcat
+(<code>logs\localhost.2026-12-17.log</code> et <code>logs\catalina.2026-12-17.log</code>) pour identifier la cause
+exacte. Les sous-sections suivantes reprennent les erreurs dans l'ordre où elles sont apparues : chaque
+correction a permis de passer à l'erreur suivante.
+</p>
+
+<h2 id="driver">5.1. Premier échec : pilote JDBC manquant</h2>
+<p>
+Après le déploiement du WAR fourni, la requête <code>GET /UniShop/produits</code> renvoie <b>HTTP 500</b>. Le
+journal <code>localhost</code> contient :
+</p>
+
+<pre><code>java.lang.ClassNotFoundException: com.mysql.cj.jdbc.Driver
+    at tn.unishop.util.DBUtil.&lt;clinit&gt;(DBUtil.java:17)</code></pre>
+
+<figure class="capture">
+  <img src="captures/05_erreur_driver_manquant.png" alt="Erreur 500 et ClassNotFoundException du pilote MySQL dans le journal de Tomcat">
+  <figcaption><span class="fig-label">Figure 5.</span> Déploiement du WAR fourni : réponse HTTP 500 et journal <code>localhost</code> montrant <code>ClassNotFoundException: com.mysql.cj.jdbc.Driver</code> au chargement de <code>DBUtil</code>.</figcaption>
+</figure>
+
+<p>
+La classe <code>DBUtil</code> charge explicitement le pilote dans son bloc statique
+(<code>Class.forName("com.mysql.cj.jdbc.Driver")</code>). Or aucun jar ne contient cette classe : ni le
+<code>WEB-INF/lib/</code> du WAR, ni le dossier <code>lib/</code> de Tomcat. L'erreur est levée dans le bloc
+<code>&lt;clinit&gt;</code>, ce qui explique l'<code>ExceptionInInitializerError</code> visible dans le journal
+complet. J'ai donc copié <code>mysql-connector-j-9.4.0.jar</code> depuis le dépôt local Maven vers
+<code>C:\apache-tomcat-11.0.27\lib\</code>, arrêté puis redémarré Tomcat. Le pilote devient ainsi visible pour
+toutes les applications Web du serveur.
+</p>
+
+<h2 id="acces">5.2. Deuxième échec : accès MySQL refusé</h2>
+<p>
+Avec le pilote dans <code>lib/</code>, le déploiement du WAR fourni progresse, mais la requête renvoie toujours
+<b>HTTP 500</b>. Cette fois le journal indique :
+</p>
+
+<pre><code>java.sql.SQLException: Access denied for user 'unishop_user'@'localhost' (using password: YES)</code></pre>
+
+<figure class="capture">
+  <img src="captures/06_erreur_acces_refuse.png" alt="Erreur 500 et SQLException Access denied après ajout du pilote dans Tomcat">
+  <figcaption><span class="fig-label">Figure 6.</span> Après ajout du pilote dans <code>lib/</code> de Tomcat : HTTP 500 et <code>SQLException: Access denied for user 'unishop_user'@'localhost' (using password: YES)</code>.</figcaption>
+</figure>
+
+<p>
+Le serveur MySQL répond et refuse les identifiants : le compte existe, mais le mot de passe envoyé par
+l'application n'est pas le bon. En effet, le <code>db.properties</code> du WAR fourni contient encore la valeur
+<code>CHANGE_ME</code>, alors que le compte MySQL a été créé avec <code>unishop123</code>. Pour tester la suite du
+déploiement sans reconstruire immédiatement le WAR, j'ai corrigé le fichier <code>db.properties</code> dans
+l'archive avec <code>jar --update</code>, après avoir arrêté Tomcat, supprimé le dossier déployé
+<code>webapps\UniShop</code> et le cache <code>work\Catalina\localhost\UniShop</code>. La figure 7 montre la
+préparation du fichier, la mise à jour du WAR, sa vérification avec <code>tar -xOf</code>, puis le redémarrage.
+</p>
+
+<div class="note">
+  <b>Remarque :</b> modifier une archive binaire est un dépannage ponctuel, pas une méthode de travail. La même
+  correction doit être reportée dans <code>src\main\resources\db.properties</code> avant de reconstruire le WAR.
+  C'est ce qui sera fait au paragraphe 5.4.
+</div>
+
+<h2 id="nosuchmethod">5.3. Troisième échec : incompatibilité binaire de Servlet</h2>
+<p>
+Avec le mot de passe corrigé dans le WAR, la requête renvoie encore <b>HTTP 500</b>, mais avec une erreur très
+différente :
+</p>
+
+<pre><code>java.lang.NoSuchMethodError: 'void jakarta.servlet.RequestDispatcher.forward(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)'</code></pre>
+
+<figure class="capture">
+  <img src="captures/07_erreur_nosuchmethod.png" alt="Mise à jour de db.properties dans le WAR, redéploiement et erreur NoSuchMethodError">
+  <figcaption><span class="fig-label">Figure 7.</span> Mot de passe mis à jour dans le WAR (<code>jar --update</code> et vérification <code>tar -xOf</code>), redéploiement, puis HTTP 500 avec <code>NoSuchMethodError</code> sur <code>RequestDispatcher.forward(HttpServletRequest, HttpServletResponse)</code>.</figcaption>
+</figure>
+
+<p>
+Cette erreur n'est pas un problème de configuration : c'est une <b>incompatibilité binaire</b> entre les classes
+compilées du WAR et l'API Servlet fournie par Tomcat 11. Pour le prouver, j'ai désassemblé la classe du catalogue
+avec <code>javap -c</code> et j'ai comparé l'appel qu'elle contient avec la signature de
+<code>RequestDispatcher</code> dans <code>servlet-api.jar</code> de Tomcat 11.
+</p>
+
+<figure class="capture">
+  <img src="captures/08_incompatibilite_servlet.png" alt="Comparaison javap de l'appel forward dans le WAR fourni et de l'API de Tomcat 11">
+  <figcaption><span class="fig-label">Figure 8.</span> Preuve par <code>javap</code> : la classe du WAR fourni appelle <code>forward(HttpServletRequest, HttpServletResponse)</code>, alors que <code>jakarta.servlet.RequestDispatcher</code> de Tomcat 11 ne déclare que <code>forward(ServletRequest, ServletResponse)</code>.</figcaption>
+</figure>
+
+<table class="grid">
+  <tr><th>Source</th><th>Signature de <code>forward</code></th></tr>
+  <tr><td>Classe <code>CatalogueServlet</code> du WAR fourni</td><td><code>forward(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)</code></td></tr>
+  <tr><td>API <code>jakarta.servlet.RequestDispatcher</code> (Tomcat 11, Servlet 6.1)</td><td><code>forward(ServletRequest, ServletResponse)</code></td></tr>
+</table>
+
+<p>
+En Java, ce type d'erreur n'empêche pas le chargement de la classe : la JVM ne vérifie la méthode invoquée
+qu'au moment de l'exécution. C'est pourquoi l'application se déploie correctement, puis échoue à la première
+requête. Les classes du WAR ont été compilées contre une génération plus ancienne de l'API Servlet, où la
+surcharge avec <code>HttpServletRequest</code> et <code>HttpServletResponse</code> existait encore. Tomcat 11
+implémente Jakarta Servlet 6.1, qui ne propose plus que la signature générique. On ne peut pas corriger cela par
+un réglage de Tomcat : il faut <b>recompiler les sources</b> avec la bonne version de l'API
+(<code>jakarta.servlet-api 6.1.0</code> en portée <code>provided</code> dans le <code>pom.xml</code>), pour que
+le compilateur génère un appel vers <code>forward(ServletRequest, ServletResponse)</code>.
+</p>
+
+<h2 id="compilation">5.4. Quatrième difficulté : erreur de compilation du code source</h2>
+<p>
+Je me suis donc tourné vers l'arborescence source <code>UniShop_Servlets_JSP_MySQL</code> et j'ai lancé la
+construction Maven :
+</p>
+
+<pre><code>cd /d "D:\iit\2eme\architecture\Evaluations\Evatuation 1\UniShop_Servlets_JSP_MySQL"
+mvn -B clean package</code></pre>
+
+<p>
+La construction échoue en moins d'une seconde avec l'erreur suivante :
+</p>
+
+<pre><code>[ERROR] ...\src\main\java\tn\unishop\web\CommandeServlet.java:[34,99] illegal escape character
+[INFO] BUILD FAILURE
+[INFO] Total time:  0.971 s</code></pre>
+
+<figure class="capture">
+  <img src="captures/09_erreur_compilation_source.png" alt="Échec de la compilation Maven avec illegal escape character dans CommandeServlet.java">
+  <figcaption><span class="fig-label">Figure 9.</span> Première compilation Maven des sources : échec avec <code>illegal escape character</code> dans <code>CommandeServlet.java</code> à la ligne 34, colonne 99.</figcaption>
+</figure>
+
+<p>
+La ligne 34 valide l'adresse e-mail avec l'expression régulière <code>^[^\s@]+@[^\s@]+\.[^\s@]+$</code>. Dans
+un littéral de chaîne Java, les séquences <code>\s</code> et <code>\.</code> ne sont pas des séquences
+d'échappement valides : en Java, il faut écrire <code>\\s</code> et <code>\\.</code> pour que la chaîne envoyée
+à <code>String.matches()</code> contienne réellement <code>\s</code> et <code>\.</code>. Il manquait un niveau
+de doublement des antislashs. J'ai corrigé la condition ainsi, et j'ai aussi renseigné le mot de passe MySQL dans
+<code>src/main/resources/db.properties</code> :
+</p>
+
+<pre><code>if (nom == null || nom.isBlank() || email == null || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {</code></pre>
+
+<h2 id="reconstruction">5.5. Reconstruction et redéploiement du WAR corrigé</h2>
+<p>
+Après correction, j'ai relancé <code>mvn -B clean package</code>. Le build réussit en 3,996 secondes et produit
+<code>target\UniShop.war</code> (7 689 122 octets). Contrairement au WAR fourni, cette archive embarque ses
+dépendances dans <code>WEB-INF/lib/</code> : l'API JSTL 3, l'implémentation GlassFish JSTL 3.0.1, le pilote
+<code>mysql-connector-j-9.4.0.jar</code>, <code>protobuf-java-4.31.1.jar</code> et <code>jakarta.el-api-5.0.0.jar</code>.
+L'API Servlet reste en portée <code>provided</code> : elle est fournie par Tomcat et ne doit pas être incluse dans
+le WAR pour éviter un conflit de classes.
+</p>
+
+<figure class="capture">
+  <img src="captures/10_build_war_reconstruit.png" alt="Build Maven réussi et contenu du WAR reconstruit avec ses bibliothèques">
+  <figcaption><span class="fig-label">Figure 10.</span> Code corrigé, configuration <code>db.properties</code>, build Maven réussi (<code>BUILD SUCCESS</code>) et contenu de <code>WEB-INF/lib/</code> du WAR reconstruit (JSTL 3, MySQL Connector/J 9.4.0, protobuf, EL API).</figcaption>
+</figure>
+
+<p>
+Pour un redéploiement propre, j'ai arrêté Tomcat, supprimé le pilote que j'avais copié dans
+<code>C:\apache-tomcat-11.0.27\lib\</code> (pour vérifier que le nouveau WAR est autonome), supprimé l'ancien
+WAR, le dossier déployé <code>webapps\UniShop</code> et le cache <code>work\Catalina\localhost\UniShop</code>,
+puis copié le WAR reconstruit dans <code>webapps</code>. Au redémarrage, le port 8081 est en écoute, la requête
+<code>GET /UniShop/produits</code> renvoie <b>HTTP 200</b> et le journal <code>catalina</code> confirme le
+déploiement de l'archive.
+</p>
+
+<figure class="capture">
+  <img src="captures/11_deploiement_war_reconstruit.png" alt="Redéploiement propre du WAR reconstruit, port 8081 en écoute et réponse HTTP 200">
+  <figcaption><span class="fig-label">Figure 11.</span> Déploiement propre du WAR reconstruit : port 8081 en écoute, <code>GET /UniShop/produits</code> en HTTP 200 et lignes du journal <code>catalina</code> confirmant le déploiement terminé en 1 530 ms.</figcaption>
+</figure>
+
+<div class="ok">
+  <b>Résultat :</b> l'application construite depuis les sources corrigées démarre sur Tomcat 11 sans bibliothèque
+  supplémentaire dans le dossier <code>lib</code> de Tomcat et répond correctement. Le tableau de synthèse du
+  paragraphe 8 reprend ces quatre difficultés.
+</div>
+
+<!-- ================= 6. FONCTIONNEL ================= -->
+<h1 id="fonctionnel">6. Vérification fonctionnelle dans le navigateur</h1>
+<p>
+Une fois le serveur opérationnel, j'ai testé les parcours réels de l'application dans Google Chrome, à l'adresse
+<code>http://localhost:8081/UniShop/produits</code>, puis j'ai contrôlé les effets en base de données avec le client
+MySQL. Les captures de cette section sont des captures d'écran du navigateur, prises après le chargement complet
+des pages.
+</p>
+
+<table class="grid">
+  <tr><th>Fonctionnalité</th><th>Méthode et URL</th><th>Résultat attendu</th></tr>
+  <tr><td>Catalogue</td><td><code>GET /produits</code></td><td>Liste des 4 produits avec prix et stock</td></tr>
+  <tr><td>Recherche</td><td><code>GET /recherche?q=Accessoires</code></td><td>Produits dont le nom ou la catégorie contient le mot</td></tr>
+  <tr><td>Détail d'un produit</td><td><code>GET /produit?id=1</code></td><td>Fiche du produit et bouton Commander</td></tr>
+  <tr><td>Formulaire de commande</td><td><code>GET /commande?id=2</code></td><td>Formulaire nom, e-mail, quantité</td></tr>
+  <tr><td>Enregistrement d'une commande</td><td><code>POST /commande</code></td><td>Confirmation, création du client et de la commande, stock décrémenté</td></tr>
+  <tr><td>Contrôles d'erreur</td><td>Paramètres invalides, stock insuffisant, e-mail invalide</td><td>Code 400/404 ou message d'erreur, aucune donnée incohérente</td></tr>
+</table>
+
+<h2 id="catalogue">6.1. Catalogue, recherche et détail d'un produit</h2>
+<p>
+La page d'accueil <code>/produits</code> affiche les quatre produits sous forme de cartes, avec la catégorie, le
+prix en dinars tunisiens et le stock disponible. La feuille de style <code>/UniShop/assets/style.css</code> est
+bien chargée (le journal des accès le confirme plus loin). Le lien « Voir le produit » mène au détail, et la barre
+de recherche effectue un <code>GET</code> vers <code>/recherche</code>. Pour la recherche <code>Accessoires</code>,
+seuls le Clavier USB et la Souris sans fil remontent, ce qui montre que le filtrage porte bien sur le nom et la
+catégorie. La fiche du produit 1 affiche son stock de 12 unités et le bouton « Commander ».
+</p>
+
+<figure class="capture">
+  <img src="captures/12_navigateur_catalogue.png" alt="Catalogue UniShop avec les quatre produits, leur prix et leur stock">
+  <figcaption><span class="fig-label">Figure 12.</span> Catalogue initial : les quatre produits, catégories, prix en TND et stocks (12, 40, 25, 18) au démarrage de l'application.</figcaption>
+</figure>
+
+<figure class="capture">
+  <img src="captures/13_navigateur_recherche.png" alt="Résultats de la recherche Accessoires">
+  <figcaption><span class="fig-label">Figure 13.</span> Recherche <code>?q=Accessoires</code> : deux résultats, Clavier USB et Souris sans fil, avec leurs prix.</figcaption>
+</figure>
+
+<figure class="capture">
+  <img src="captures/14_navigateur_detail_produit.png" alt="Fiche détaillée de l'ordinateur portable">
+  <figcaption><span class="fig-label">Figure 14.</span> Fiche détaillée du produit <code>?id=1</code> : Ordinateur portable, 1899.00 TND, stock 12 et bouton « Commander ».</figcaption>
+</figure>
+
+<h2 id="commande">6.2. Passer une commande et mise à jour du stock</h2>
+<p>
+J'ai ensuite ouvert le formulaire de commande de la Souris sans fil (produit 2, prix unitaire 49,90 TND, stock
+40). J'ai saisi le nom <b>Amélie Élève</b> (avec deux accents, pour vérifier l'encodage UTF-8 de bout en bout), une
+adresse e-mail valide et une quantité de <b>2</b>. Après soumission, l'application affiche la page de confirmation
+avec le numéro de commande <b>#1</b> et le message « Le stock a été mis à jour. ».
+</p>
+
+<figure class="capture">
+  <img src="captures/15_navigateur_formulaire_commande.png" alt="Formulaire de commande de la Souris sans fil rempli avec le nom Amélie Élève et une quantité de 2">
+  <figcaption><span class="fig-label">Figure 15.</span> Formulaire de commande de la Souris sans fil (stock 40) : nom « Amélie Élève », e-mail valide, quantité 2.</figcaption>
+</figure>
+
+<figure class="capture">
+  <img src="captures/16_navigateur_confirmation.png" alt="Page de confirmation de la commande numéro 1">
+  <figcaption><span class="fig-label">Figure 16.</span> Confirmation après soumission : commande <b>#1</b> enregistrée pour Amélie Élève, le stock est annoncé comme mis à jour.</figcaption>
+</figure>
+
+<p>
+La vérification en base confirme que l'enregistrement est complet et transactionnel : le client est créé avec
+son nom accentué intact (<code>Amélie Élève</code>), la commande #1 a le statut <code>EN_ATTENTE</code> et un
+montant total de <code>99.80</code> (2 x 49,90), la ligne de commande correspondante est présente et le stock de
+la Souris sans fil est passé de 40 à <b>38</b>. Le stock du Clavier USB et celui de l'Ordinateur portable n'ont
+pas changé.
+</p>
+
+<figure class="capture">
+  <img src="captures/17_bdd_apres_commandes.png" alt="Tables Client, Commande, LigneCommande et Produit après les commandes">
+  <figcaption><span class="fig-label">Figure 17.</span> Contrôle en base après les commandes : deux clients (<code>Amélie Élève</code>, <code>Ranim Koubaa</code>), commandes #1 (99.80 TND) et #2 (2151.00 TND), lignes associées, stocks mis à jour (Souris 38, Casque 0).</figcaption>
+</figure>
+
+<h2 id="stock">6.3. Cas du stock insuffisant</h2>
+<p>
+Pour tester le contrôle de stock, j'ai simulé deux formulaires ouverts en même temps sur le Casque audio
+(produit 4, stock initial 18, prix 119,50 TND). Un premier formulaire a commandé la totalité du stock restant
+(quantité 18) : la commande <b>#2</b> a été enregistrée pour Ranim Koubaa et le stock est passé à 0. Ensuite, le
+second formulaire, resté ouvert avec une quantité de 1 pour Karim Ben Ali, a été soumis à son tour. Le serveur
+relit le stock en base au moment de la validation, constate qu'il est insuffisant et réaffiche le formulaire avec
+le message d'erreur « Stock insuffisant pour la quantité demandée. » et le stock actualisé à 0. La base confirme
+qu'aucun client ni aucune commande supplémentaire n'a été créé pour cette tentative : on reste bien à deux clients
+et deux commandes.
+</p>
+
+<figure class="capture">
+  <img src="captures/18_navigateur_stock_insuffisant.png" alt="Formulaire de commande réaffiché avec le message Stock insuffisant pour la quantité demandée">
+  <figcaption><span class="fig-label">Figure 18.</span> Contrôle serveur du stock : le formulaire soumis après épuisement du stock affiche « Stock insuffisant pour la quantité demandée. » et le stock à 0, sans créer de commande.</figcaption>
+</figure>
+
+<div class="info">
+  <b>Pourquoi ce contrôle est côté serveur :</b> le formulaire HTML contient déjà un attribut <code>max</code>
+  égal au stock affiché, mais cette limite est calculée au chargement de la page et peut être contournée ou
+  devenir obsolète. Seule la vérification dans la Servlet, au moment de l'enregistrement, garantit que le stock
+  ne devient pas négatif en cas de commandes simultanées.
+</div>
+
+<h2 id="email">6.4. Cas de l'adresse e-mail invalide</h2>
+<p>
+J'ai aussi testé la validation de l'adresse e-mail avec la valeur <code>test@example</code>, qui est acceptée par
+le contrôle HTML5 <code>type="email"</code> du navigateur (car elle a la forme <code>local@domaine</code>) mais
+qui ne respecte pas l'expression régulière serveur, laquelle exige un point dans le domaine. Le serveur refuse
+la commande et réaffiche le formulaire avec le message « Veuillez saisir un nom et une adresse e-mail valide. ».
+Après ce test, la base contient toujours deux clients et deux commandes, et le stock du Clavier USB reste à 25 :
+aucune donnée n'a été modifiée. C'est le test qui valide directement la correction de l'expression régulière de
+la ligne 34.
+</p>
+
+<figure class="capture">
+  <img src="captures/24_navigateur_email_invalide.png" alt="Formulaire de commande réaffiché avec le message Veuillez saisir un nom et une adresse e-mail valide">
+  <figcaption><span class="fig-label">Figure 19.</span> Validation serveur de l'e-mail : <code>test@example</code> est refusé, le formulaire est réaffiché avec un message d'erreur et le stock du Clavier USB reste inchangé (25).</figcaption>
+</figure>
+
+<!-- ================= 7. LOGS ================= -->
+<h1 id="logs">7. Gestion des erreurs, journaux et supervision</h1>
+<p>
+Un déploiement ne s'arrête pas au moment où la page d'accueil répond 200. J'ai vérifié les cas d'erreur des
+routes, simulé une panne de la base de données, consulté les journaux de Tomcat et utilisé le gestionnaire
+d'applications pour contrôler l'état déployé.
+</p>
+
+<h2 id="http">7.1. Codes HTTP des différentes routes</h2>
+<p>
+Avec <code>curl.exe -s -o NUL -w "%{http_code}"</code>, j'ai relevé les codes de réponse des routes valides et de
+plusieurs cas invalides. Les routes normales renvoient 200. Un identifiant inexistant (<code>?id=99</code> ou
+<code>?id=999</code>) renvoie 404, un identifiant non numérique (<code>?id=abc</code>) renvoie 400, et une
+quantité non numérique envoyée en POST renvoie également 400. Ces codes sont produits par les appels
+<code>response.sendError(...)</code> des Servlets, avec les messages « Produit introuvable. » pour le 404 et
+« Identifiant invalide. » ou « Identifiant ou quantité invalide. » pour le 400.
+</p>
+
+<figure class="capture">
+  <img src="captures/19_tests_curl_statuts.png" alt="Tests curl des différentes routes avec leurs codes HTTP 200, 404 et 400">
+  <figcaption><span class="fig-label">Figure 20.</span> Tests <code>curl</code> : 200 pour les routes valides, 404 pour un produit ou une commande inexistants, 400 pour un identifiant ou une quantité non numérique.</figcaption>
+</figure>
+
+<h2 id="panne">7.2. Panne de MySQL et retour à la normale</h2>
+<p>
+Pour observer le comportement de l'application lorsque la base n'est plus disponible, j'ai arrêté le processus
+<code>mysqld.exe</code> puis appelé de nouveau le catalogue. La réponse est <b>HTTP 500</b> ; le journal
+<code>localhost</code> montre que la Servlet a levé une exception « Impossible de charger le catalogue. » dont la
+cause est <code>java.net.ConnectException: Connection refused: connect</code>. Le pilote n'a pas pu ouvrir de
+connexion TCP sur le port 3306 puisque plus aucun processus n'écoute. La recherche de « Communications link
+failure » dans le journal ne renvoie rien : ce message du pilote MySQL apparaît lorsque la connexion TCP aboutit
+mais que le dialogue MySQL échoue, ce qui n'est pas le cas ici.
+</p>
+
+<figure class="capture">
+  <img src="captures/20_panne_bdd_500.png" alt="Requête HTTP 500 après arrêt de MySQL et ConnectException Connection refused dans le journal">
+  <figcaption><span class="fig-label">Figure 21.</span> Panne de MySQL : <code>GET /UniShop/produits</code> renvoie HTTP 500 et le journal <code>localhost</code> contient <code>java.net.ConnectException: Connection refused: connect</code>.</figcaption>
+</figure>
+
+<p>
+J'ai ensuite redémarré MariaDB et attendu que le port 3306 soit de nouveau en écoute. La même requête renvoie
+<b>HTTP 200</b> sans avoir besoin de redémarrer Tomcat : la classe <code>DBUtil</code> ouvre une connexion
+<code>DriverManager.getConnection(...)</code> à chaque requête, il n'y a pas de pool contenant des connexions
+mortes à recycler. L'application retrouve donc son fonctionnement dès que la base revient.
+</p>
+
+<figure class="capture">
+  <img src="captures/21_retour_normal.png" alt="Processus mysqld redémarré, port 3306 en écoute et catalogue de nouveau en HTTP 200">
+  <figcaption><span class="fig-label">Figure 22.</span> Redémarrage de MySQL : le processus <code>mysqld.exe</code> est de nouveau présent, le port 3306 est en écoute et le catalogue répond HTTP 200.</figcaption>
+</figure>
+
+<h2 id="journaux">7.3. Journaux de Tomcat et journal des accès</h2>
+<p>
+Tomcat écrit plusieurs journaux complémentaires dans <code>C:\apache-tomcat-11.0.27\logs\</code> :
+</p>
+<ul>
+  <li><code>catalina.2026-12-17.log</code> : démarrage et arrêt du serveur, déploiement des archives ;</li>
+  <li><code>localhost.2026-12-17.log</code> : erreurs des applications Web et piles d'appels des Servlets ;</li>
+  <li><code>localhost_access_log.2026-12-17.txt</code> : une ligne par requête HTTP avec l'adresse cliente, la date, la méthode, l'URL, le protocole, le code de statut et le nombre d'octets renvoyés.</li>
+</ul>
+<p>
+Le journal des accès permet de reconstituer la chronologie complète des tests. On y retrouve les trois erreurs
+500 du début (14:07:33, 14:07:58, 14:08:14), le premier succès à 14:09:21 après le redéploiement du WAR
+reconstruit, les requêtes du navigateur (feuille de style, recherche, détail, formulaire, POST de commande), les
+codes 404 et 400 des tests <code>curl</code>, puis le 500 de la panne MySQL à 14:11:01 et le retour à 200 à
+14:12:50. Les trois journaux sont copiés dans le dossier <code>logs/</code> du dépôt pour archivage.
+</p>
+
+<figure class="capture">
+  <img src="captures/22_logs_acces.png" alt="Extrait du journal des accès HTTP de Tomcat avec les codes 200, 400, 404 et 500">
+  <figcaption><span class="fig-label">Figure 23.</span> Journal des accès HTTP de Tomcat : chronologie des requêtes avec les codes 200, 400, 404 et 500 et la taille des réponses.</figcaption>
+</figure>
+
+<h2 id="manager">7.4. Supervision avec Tomcat Manager</h2>
+<p>
+L'application <code>manager</code> de Tomcat est activée dans cet environnement avec un compte administrateur
+local défini dans <code>conf/tomcat-users.xml</code> (rôle <code>manager-gui</code>). La page
+<code>http://localhost:8081/manager/html</code> affiche la liste des applications déployées : la ligne
+<code>/UniShop</code> est marquée fonctionnelle (<i>true</i>) et plusieurs sessions sont actives. Le gestionnaire
+permet de recharger, arrêter ou retirer une application sans passer par le système de fichiers, ce qui est
+pratique en développement. En production, ce compte et cette interface devraient être désactivés ou protégés
+( mot de passe fort, accès restreint par adresse IP, voire désinstallation de <code>manager</code>).
+</p>
+
+<figure class="capture">
+  <img src="captures/23_tomcat_manager.png" alt="Gestionnaire d'applications Web de Tomcat montrant l'application UniShop fonctionnelle">
+  <figcaption><span class="fig-label">Figure 24.</span> Tomcat Manager : l'application <code>/UniShop</code> apparaît fonctionnelle avec ses sessions actives, aux côtés des applications par défaut de Tomcat.</figcaption>
+</figure>
+
+<!-- ================= 8. SYNTHESE ================= -->
+<h1 id="synthese" class="page-break">8. Synthèse des difficultés, causes et solutions</h1>
+<p>
+Le tableau ci-dessous récapitule les difficultés réellement rencontrées pendant ce déploiement, dans l'ordre
+chronologique, avec la preuve correspondante dans les journaux ou les captures.
+</p>
+
+<table class="grid">
+  <tr>
+    <th style="width:17%;">Difficulté</th>
+    <th style="width:22%;">Manifestation et preuve</th>
+    <th style="width:21%;">Cause</th>
+    <th style="width:25%;">Solution appliquée</th>
+    <th style="width:15%;">Leçon retenue</th>
+  </tr>
+  <tr>
+    <td>Port HTTP différent de la documentation</td>
+    <td>Le README indique <code>localhost:8080</code>, <code>server.xml</code> écoute sur 8081 (figure 1)</td>
+    <td>Environnement local adapté pour cohabiter avec le TP précédent</td>
+    <td>Utiliser <code>localhost:8081/UniShop/...</code> et vérifier le port avec <code>netstat</code></td>
+    <td>Toujours confronter le README à la configuration réelle du serveur</td>
+  </tr>
+  <tr>
+    <td>Pilote JDBC absent</td>
+    <td>HTTP 500, <code>ClassNotFoundException: com.mysql.cj.jdbc.Driver</code> dans <code>localhost</code> (figure 5)</td>
+    <td>WAR sans <code>WEB-INF/lib</code>, pilote absent de Tomcat</td>
+    <td>Copie du pilote dans <code>lib/</code> de Tomcat pour le WAR fourni, puis inclusion via Maven dans le WAR reconstruit</td>
+    <td>Une dépendance d'exécution doit être packagée dans le WAR ou fournie par le conteneur</td>
+  </tr>
+  <tr>
+    <td>Accès MySQL refusé</td>
+    <td>HTTP 500, <code>SQLException: Access denied for user 'unishop_user'@'localhost' (using password: YES)</code> (figure 6)</td>
+    <td><code>db.properties</code> du WAR contient <code>CHANGE_ME</code> au lieu du mot de passe du compte</td>
+    <td>Mise à jour de <code>db.properties</code> dans les sources et test temporaire par <code>jar --update</code> (figure 7)</td>
+    <td>La configuration de connexion doit être alignée sur le compte créé ; ne pas laisser de valeur d'exemple</td>
+  </tr>
+  <tr>
+    <td>Incompatibilité binaire Servlet</td>
+    <td>HTTP 500, <code>NoSuchMethodError</code> sur <code>RequestDispatcher.forward(HttpServletRequest, HttpServletResponse)</code> (figures 7 et 8)</td>
+    <td>Classes du WAR compilées contre une ancienne API ; Tomcat 11 = Jakarta Servlet 6.1 avec <code>forward(ServletRequest, ServletResponse)</code></td>
+    <td>Reconstruction du WAR depuis les sources avec <code>jakarta.servlet-api 6.1.0</code> en portée <code>provided</code></td>
+    <td>Un WAR doit être compilé contre l'API du conteneur cible ; le binaire n'est pas portable entre générations de Servlet</td>
+  </tr>
+  <tr>
+    <td>Erreur de compilation des sources</td>
+    <td><code>BUILD FAILURE</code>, <code>CommandeServlet.java:[34,99] illegal escape character</code> (figure 9)</td>
+    <td>Expression régulière écrite avec <code>\s</code> et <code>\.</code> dans un littéral Java, échappement invalide</td>
+    <td>Doublement des antislashs : <code>^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$</code></td>
+    <td>Compiler et tester localement avant de déployer ; lire précisément le message d'erreur</td>
+  </tr>
+  <tr>
+    <td>Archive fournie différente des sources</td>
+    <td>Le WAR contient <code>_common.jspf</code> (absent des sources) et des classes incompatibles (figure 4)</td>
+    <td>Archive compilée à partir d'une autre version du code</td>
+    <td>Rebâtir le WAR depuis l'arborescence source fournie</td>
+    <td>Préférer un build reproductible à partir des sources au bricolage d'un binaire fourni</td>
+  </tr>
+  <tr>
+    <td>Base de données indisponible</td>
+    <td>HTTP 500, <code>ConnectException: Connection refused: connect</code> (figure 21), puis retour à 200 après redémarrage (figure 22)</td>
+    <td>Processus MySQL arrêté, aucun service sur le port 3306</td>
+    <td>Redémarrage de MySQL ; reprise automatique car <code>DBUtil</code> ouvre une connexion par requête</td>
+    <td>Superviser la base et les journaux ; en production, prévoir un pool et une page d'erreur 503</td>
+  </tr>
+  <tr>
+    <td>Validation métier des commandes</td>
+    <td>Messages « Stock insuffisant... » (figure 18) et « ... adresse e-mail valide. » (figure 19), base inchangée</td>
+    <td>Un contrôle côté navigateur ne suffit pas (données obsolètes, contournement possible)</td>
+    <td>Contrôles serveur dans <code>CommandeServlet</code>, expression régulière corrigée</td>
+    <td>La validation métier doit être faite côté serveur, avec des messages clairs</td>
+  </tr>
+</table>
+
+<p>
+Ces difficultés couvrent les points demandés dans le descriptif de l'évaluation : la <b>configuration</b>
+(<code>db.properties</code>, port 8081), les <b>dépendances</b> (pilote JDBC, JSTL 3), l'<b>environnement
+d'exécution</b> (Tomcat 11 / Servlet 6.1 contre classes compilées pour une API plus ancienne), l'<b>accès à la
+base</b> (compte dédié, droits limités, mot de passe, panne du serveur MySQL), les <b>ports</b> (8081 pour Tomcat,
+3306 pour MySQL), les <b>journaux</b> (<code>catalina</code>, <code>localhost</code>, journal des accès) et la
+<b>gestion des erreurs</b> (codes 400, 404, 500, messages de validation, formulaire réaffiché).
+</p>
+
+<!-- ================= 9. CONCLUSION ================= -->
+<h1 id="conclusion">9. Conclusion</h1>
+<p>
+Le déploiement d'UniShop sur Tomcat 11 a demandé plus que la simple copie d'un fichier WAR dans
+<code>webapps</code>. Le WAR fourni ne démarre pas tel quel : il cumule une dépendance manquante (le pilote
+MySQL), une configuration incomplète (mot de passe <code>CHANGE_ME</code>) et surtout une incompatibilité binaire
+avec l'API Servlet de Tomcat 11. En lisant les journaux à chaque étape, j'ai identifié précisément chaque cause.
+La reconstruction depuis les sources a elle-même révélé une erreur de compilation dans la validation des e-mails,
+corrigée en doublant les antislashs de l'expression régulière. Le WAR reconstruit, qui embarque ses bibliothèques
+dans <code>WEB-INF/lib</code>, se déploie alors proprement et l'application répond en HTTP 200.
+</p>
+<p>
+Les tests dans le navigateur confirment le fonctionnement du catalogue, de la recherche, du détail produit et du
+tunnel de commande : la commande #1 crée le client <code>Amélie Élève</code> avec ses accents, enregistre une
+ligne de 2 Souris sans fil pour 99,80 TND et décrémente le stock de 40 à 38. Les cas limites (stock épuisé entre
+deux formulaires, e-mail invalide, identifiant inexistant ou non numérique) sont bien traités côté serveur, avec
+des codes HTTP ou des messages adaptés et sans incohérence en base. Enfin, la panne de MySQL provoque bien une
+erreur 500 journalisée, et l'application retrouve son état normal dès le redémarrage de la base.
+</p>
+<p>
+Les choix techniques retenus sont simples et justifiés : Tomcat 11 pour l'API Jakarta Servlet 6.1 utilisée par les
+sources, JDK 21 pour l'exécution et la compilation Maven, compte MySQL dédié avec droits limités, pilote JDBC
+embarqué dans le WAR plutôt que dans <code>lib/</code> de Tomcat pour que l'archive soit autonome, et port 8081
+pour ne pas entrer en conflit avec les services du TP précédent. Pour une mise en production, il faudrait encore
+externaliser le mot de passe (variable d'environnement ou source de données JNDI), remplacer le gestionnaire
+Tomcat par défaut par une interface protégée, et ajouter une page d'erreur conviviale pour les indisponibilités
+de la base.
+</p>
+
+<div class="repo">
+  <b>Lien du dépôt GitHub :</b> <code>https://github.com/ranimkoubaa/unishop-evaluations</code><br>
+  Le dépôt contient les sources corrigées, ce rapport aux formats PDF et DOCX, les 24 captures et les journaux
+  de Tomcat.
+</div>
+
+<!-- ================= ANNEXE ================= -->
+<h1 id="annexe" class="page-break">Annexe : captures, journaux et dépôt GitHub</h1>
+
+<h2>A. Liste des captures</h2>
+<table class="grid">
+  <tr><th style="width:8%;">Figure</th><th style="width:38%;">Fichier</th><th>Contenu</th></tr>
+  <tr><td>1</td><td><code>01_outils_environnement.png</code></td><td>Versions Java, Maven, MariaDB, Tomcat, ports 8081 et 3306</td></tr>
+  <tr><td>2</td><td><code>02_creation_base.png</code></td><td>Création de la base <code>unishop_db</code> et vérification des tables et produits</td></tr>
+  <tr><td>3</td><td><code>03_utilisateur_droits.png</code></td><td>Compte <code>unishop_user</code>, droits accordés et refus du <code>DROP DATABASE</code></td></tr>
+  <tr><td>4</td><td><code>04_war_fourni.png</code></td><td>Contenu du WAR fourni, <code>db.properties</code> et README de déploiement</td></tr>
+  <tr><td>5</td><td><code>05_erreur_driver_manquant.png</code></td><td>HTTP 500 et <code>ClassNotFoundException</code> du pilote MySQL</td></tr>
+  <tr><td>6</td><td><code>06_erreur_acces_refuse.png</code></td><td>HTTP 500 et <code>Access denied</code> pour <code>unishop_user</code></td></tr>
+  <tr><td>7</td><td><code>07_erreur_nosuchmethod.png</code></td><td>Correction du mot de passe dans le WAR puis <code>NoSuchMethodError</code></td></tr>
+  <tr><td>8</td><td><code>08_incompatibilite_servlet.png</code></td><td>Comparaison <code>javap</code> de la signature de <code>forward</code></td></tr>
+  <tr><td>9</td><td><code>09_erreur_compilation_source.png</code></td><td>Échec Maven : <code>illegal escape character</code> dans <code>CommandeServlet.java</code></td></tr>
+  <tr><td>10</td><td><code>10_build_war_reconstruit.png</code></td><td>Build Maven réussi et bibliothèques incluses dans <code>WEB-INF/lib</code></td></tr>
+  <tr><td>11</td><td><code>11_deploiement_war_reconstruit.png</code></td><td>Déploiement du WAR reconstruit, port 8081 en écoute, HTTP 200</td></tr>
+  <tr><td>12</td><td><code>12_navigateur_catalogue.png</code></td><td>Catalogue des quatre produits avec prix et stock</td></tr>
+  <tr><td>13</td><td><code>13_navigateur_recherche.png</code></td><td>Résultats de la recherche « Accessoires »</td></tr>
+  <tr><td>14</td><td><code>14_navigateur_detail_produit.png</code></td><td>Fiche détail de l'Ordinateur portable</td></tr>
+  <tr><td>15</td><td><code>15_navigateur_formulaire_commande.png</code></td><td>Formulaire de commande rempli (Amélie Élève, quantité 2)</td></tr>
+  <tr><td>16</td><td><code>16_navigateur_confirmation.png</code></td><td>Confirmation de la commande #1</td></tr>
+  <tr><td>17</td><td><code>17_bdd_apres_commandes.png</code></td><td>Tables <code>Client</code>, <code>Commande</code>, <code>LigneCommande</code> et <code>Produit</code> après commandes</td></tr>
+  <tr><td>18</td><td><code>18_navigateur_stock_insuffisant.png</code></td><td>Message « Stock insuffisant pour la quantité demandée. »</td></tr>
+  <tr><td>19</td><td><code>24_navigateur_email_invalide.png</code></td><td>Message de validation de l'adresse e-mail côté serveur</td></tr>
+  <tr><td>20</td><td><code>19_tests_curl_statuts.png</code></td><td>Codes HTTP 200, 404 et 400 des différentes routes</td></tr>
+  <tr><td>21</td><td><code>20_panne_bdd_500.png</code></td><td>Panne MySQL : HTTP 500 et <code>Connection refused</code></td></tr>
+  <tr><td>22</td><td><code>21_retour_normal.png</code></td><td>Redémarrage de MySQL et retour à HTTP 200</td></tr>
+  <tr><td>23</td><td><code>22_logs_acces.png</code></td><td>Extrait du journal des accès HTTP de Tomcat</td></tr>
+  <tr><td>24</td><td><code>23_tomcat_manager.png</code></td><td>Tomcat Manager : application <code>/UniShop</code> fonctionnelle</td></tr>
+</table>
+
+<h2>B. Journaux et fichiers livrés</h2>
+<table class="grid">
+  <tr><th style="width:42%;">Élément</th><th>Description</th></tr>
+  <tr><td><code>logs/catalina.2026-12-17.log</code></td><td>Journal principal de Tomcat : démarrages, déploiements, arrêts</td></tr>
+  <tr><td><code>logs/localhost.2026-12-17.log</code></td><td>Journal des erreurs applicatives (pilote, accès MySQL, <code>NoSuchMethodError</code>, panne MySQL)</td></tr>
+  <tr><td><code>logs/localhost_access_log.2026-12-17.txt</code></td><td>Journal des requêtes HTTP avec code de statut et taille de réponse</td></tr>
+  <tr><td><code>UniShop_Servlets_JSP_MySQL/</code></td><td>Sources corrigées (<code>CommandeServlet.java</code>, <code>db.properties</code>) et <code>pom.xml</code></td></tr>
+  <tr><td><code>UniShop_Servlets_JSP_MySQL/target/UniShop.war</code></td><td>WAR reconstruit, prêt à être déployé dans <code>webapps</code></td></tr>
+  <tr><td><code>UniShop.war</code> (fourni)</td><td>Archive de départ, non modifiée dans le dépôt</td></tr>
+</table>
+
+<h2>C. Commandes de reproduction</h2>
+<pre><code># 1. Base de données
+"C:\xampp\mysql\bin\mysql.exe" -u root --default-character-set=utf8mb4 &lt; database\unishop_db.sql
+
+# 2. Construction du WAR
+cd UniShop_Servlets_JSP_MySQL
+mvn -B clean package
+
+# 3. Déploiement
+copy target\UniShop.war C:\apache-tomcat-11.0.27\webapps\UniShop.war
+C:\apache-tomcat-11.0.27\bin\startup.bat
+
+# 4. Vérification
+curl.exe -s -o NUL -w "%{http_code}" http://localhost:8081/UniShop/produits
+# puis ouvrir http://localhost:8081/UniShop/produits dans le navigateur</code></pre>
+
+<p class="small center" style="margin-top:24px;">Fin du compte rendu - Ranim Koubaa - Évaluation 1 : déploiement UniShop</p>
+
+</body>
+</html>
