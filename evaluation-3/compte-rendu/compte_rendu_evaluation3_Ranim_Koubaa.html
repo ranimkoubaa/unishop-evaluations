@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compte rendu Évaluation 3 - Architecture orientée services et orchestration BPMN UniShop - Ranim Koubaa</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    color: #1f1f1f;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 980px;
+    padding: 22px 26px 50px 26px;
+    background: #ffffff;
+  }
+  h1, h2, h3, h4 { color: #1f3864; font-family: "Calibri", "Segoe UI", Arial, sans-serif; page-break-after: avoid; break-after: avoid; }
+  h1 { font-size: 19pt; font-weight: 700; margin: 18px 0 8px 0; padding-bottom: 4px; border-bottom: 1.5px solid #1f3864; }
+  h2 { font-size: 14pt; margin: 22px 0 6px 0; padding-bottom: 2px; border-bottom: 1px solid #9db3d1; }
+  h3 { font-size: 12.3pt; margin: 15px 0 5px 0; }
+  h4 { font-size: 11.5pt; margin: 12px 0 4px 0; }
+  p { margin: 5px 0 8px 0; text-align: justify; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 24px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.8pt; background: #f2f2f2; color: #9c1f1f; padding: 0 3px; }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.2pt;
+    line-height: 1.4;
+    background: #f7f9fb;
+    color: #1f2328;
+    padding: 10px 13px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 7px 0 11px 0;
+    border: 1px solid #c9d3df;
+    border-left: 3px solid #1f3864;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: 9.2pt; }
+
+  /* ---------- Page de garde ---------- */
+  .cover { page-break-after: always; padding-top: 34px; text-align: center; }
+  .cover-band { padding: 0; color: #1f1f1f; }
+  .cover-band .kicker { font-size: 11pt; letter-spacing: 1px; text-transform: uppercase; color: #333333; margin-bottom: 34px; }
+  .cover-band h1 { color: #1f3864; border-bottom: none; font-size: 25pt; margin: 0 0 6px 0; line-height: 1.15; padding: 0; }
+  .cover-band .sub { font-size: 14pt; color: #333333; margin-top: 6px; }
+  .cover-band .sub2 { font-size: 11.5pt; color: #444444; margin-top: 8px; }
+  .cover-body { margin-top: 42px; }
+  .cover-table { width: 88%; border-collapse: collapse; margin: 34px auto 0 auto; text-align: left; }
+  .cover-table td { padding: 7px 10px; border-bottom: 1px solid #d0d7e2; font-size: 11.5pt; vertical-align: top; }
+  .cover-table td.lbl { width: 30%; color: #333333; font-weight: 700; }
+  .student-card { margin-top: 30px; padding: 0; background: transparent; border: none; }
+  .student-card .label { font-size: 10.5pt; letter-spacing: 0.5px; color: #555555; }
+  .student-card .name { font-size: 21pt; font-weight: 700; color: #1f3864; margin-top: 3px; }
+  .student-card .detail { font-size: 11.5pt; color: #333333; margin-top: 3px; }
+
+  /* ---------- Sommaire ---------- */
+  .toc { padding: 4px 0 2px 0; margin: 8px 0 4px 0; }
+  .toc h2 { margin-top: 0; font-size: 14pt; border-bottom: 1px solid #9db3d1; padding-bottom: 2px; }
+  .toc ol { margin: 6px 0 0 0; padding-left: 24px; }
+  .toc li { margin: 2px 0; }
+  .toc a { color: #1f3864; text-decoration: none; }
+  .toc ol ol { margin-top: 2px; }
+
+  /* ---------- Encadres ---------- */
+  .note { background: #fffaf0; border-left: 3px solid #c9971c; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .note b { color: #7a5a00; }
+  .info { background: #f0f5fb; border-left: 3px solid #2f5597; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .ok { background: #f1f8f1; border-left: 3px solid #2e7d32; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box { background: #fdf2f2; border-left: 3px solid #a32020; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box b { color: #8a1c1c; }
+
+  /* ---------- Tableaux ---------- */
+  table.grid { width: 100%; border-collapse: collapse; margin: 8px 0 13px 0; font-size: 10.3pt; }
+  table.grid thead { display: table-header-group; }
+  table.grid tr { page-break-inside: avoid; break-inside: avoid; }
+  table.grid th { background: #e8eef7; color: #1f1f1f; text-align: left; padding: 6px 8px; border: 1px solid #9db3d1; font-size: 10pt; }
+  table.grid td { padding: 5px 8px; border: 1px solid #b7c4d6; vertical-align: top; }
+  table.grid tr:nth-child(even) td { background: #f7f9fc; }
+  table.grid td.c { text-align: center; }
+  .badge-ok { color: #1b6e2a; font-weight: 700; font-size: 10pt; }
+  .badge-ko { color: #a32020; font-weight: 700; font-size: 10pt; }
+  .badge-info { color: #1f4e99; font-weight: 700; font-size: 10pt; }
+
+  /* ---------- Captures ---------- */
+  figure.capture { margin: 10px 0 2px 0; page-break-inside: avoid; }
+  figure.capture img { max-width: 100%; max-height: 220mm; width: auto; height: auto; display: block; margin: 0 auto; border: 1px solid #b7c4d6; }
+  .figcaption { font-size: 9.5pt; color: #333333; margin: 3px 0 14px 0; font-style: italic; text-align: center; page-break-before: avoid; break-before: avoid; page-break-inside: avoid; break-inside: avoid; }
+  .fig-label { font-style: normal; font-weight: 700; color: #1f3864; }
+
+  .page-break { page-break-before: always; }
+  .small { font-size: 10pt; color: #555555; }
+  .center { text-align: center; }
+  .repo { background: #f7f9fc; border: 1px solid #b7c4d6; padding: 9px 13px; margin: 10px 0 12px 0; font-size: 10.8pt; }
+  .repo b { color: #1f3864; }
+</style>
+</head>
+<body>
+
+<!-- ================= COUVERTURE ================= -->
+<div class="cover">
+  <div class="cover-band">
+    <div class="kicker">Institut International de Technologie (IIT)</div>
+    <h1>Évaluation 3<br>Architecture orientée services et orchestration BPMN</h1>
+    <div class="sub">UniShop : processus de commande exécutable avec Camunda BPMN 2.0</div>
+    <div class="sub2">Architecture Logicielle - Évaluations</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="student-card">
+      <div class="label">Réalisé par</div>
+      <div class="name">Ranim Koubaa</div>
+      <div class="detail">Génie Informatique, 2<sup>e</sup> année</div>
+    </div>
+
+    <table class="cover-table">
+      <tr><td class="lbl">Matière</td><td>Architecture Logicielle - Évaluations</td></tr>
+      <tr><td class="lbl">Évaluation</td><td>Évaluation 3 : évolution vers une architecture orientée services (SOA) et processus BPMN 2.0 exécutable</td></tr>
+      <tr><td class="lbl">Application</td><td>UniShop, catalogue de produits et prise de commande</td></tr>
+      <tr><td class="lbl">Technologies</td><td>Java 21 (cible 17) - Spring Boot 3.5.6 - Camunda Platform 7.24.0 - BPMN 2.0 - H2 - Spring RestClient - springdoc OpenAPI 2.8.9 - JUnit 5</td></tr>
+      <tr><td class="lbl">Dépôt GitHub</td><td>https://github.com/ranimkoubaa/unishop-evaluations</td></tr>
+      <tr><td class="lbl">Date</td><td>18 décembre 2026</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ================= SOMMAIRE ================= -->
+<div class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#objectif">Objectif et démarche</a></li>
+    <li><a href="#services">Les services Web UniShop consommés</a>
+      <ol>
+        <li><a href="#contrats-api">Contrats et ressources de l'API REST</a></li>
+        <li><a href="#limites-consommation">Limites d'une consommation directe</a></li>
+      </ol>
+    </li>
+    <li><a href="#soa">Démarche SOA et rôle de l'orchestrateur</a>
+      <ol>
+        <li><a href="#principes-soa">Principes SOA mis en œuvre</a></li>
+        <li><a href="#orchestration">Orchestration ou chorégraphie</a></li>
+        <li><a href="#role-orchestrateur">Rôle de l'orchestrateur</a></li>
+      </ol>
+    </li>
+    <li><a href="#bpmn">Modélisation BPMN 2.0 du processus de commande</a>
+      <ol>
+        <li><a href="#diagramme">Diagramme et éléments BPMN</a></li>
+        <li><a href="#deroulement">Déroulement détaillé du processus</a></li>
+        <li><a href="#variables">Variables du processus</a></li>
+        <li><a href="#issues">Issues possibles et chemins d'erreur</a></li>
+      </ol>
+    </li>
+    <li><a href="#implementation">Implémentation de l'orchestrateur</a>
+      <ol>
+        <li><a href="#choix-orchestrateur">Choix techniques et justification</a></li>
+        <li><a href="#architecture-code">Architecture du code</a></li>
+        <li><a href="#client-rest">Le client REST UniShopClient</a></li>
+        <li><a href="#delegues">Les délégués d'activités BPMN</a></li>
+        <li><a href="#api-orchestration">API d'orchestration exposée</a></li>
+        <li><a href="#resultat-trace">Reconstruction du résultat et trace d'exécution</a></li>
+      </ol>
+    </li>
+    <li><a href="#tests">Tests et construction</a>
+      <ol>
+        <li><a href="#tests-auto">Tests d'intégration automatisés</a></li>
+        <li><a href="#package">Construction du JAR et démarrage</a></li>
+      </ol>
+    </li>
+    <li><a href="#demonstration">Démonstration réelle de bout en bout</a>
+      <ol>
+        <li><a href="#protocole">Protocole et état initial</a></li>
+        <li><a href="#nominal">Scénario nominal : commande confirmée</a></li>
+        <li><a href="#stock-insuffisant">Scénario stock insuffisant</a></li>
+        <li><a href="#produit-introuvable">Scénario produit introuvable</a></li>
+        <li><a href="#service-indisponible">Scénario service indisponible</a></li>
+        <li><a href="#historique">Historique, validation et API du moteur</a></li>
+        <li><a href="#journal">Journal des appels de services</a></li>
+        <li><a href="#cockpit">Supervision avec Camunda Cockpit</a></li>
+      </ol>
+    </li>
+    <li><a href="#difficultes">Difficultés rencontrées et solutions</a></li>
+    <li><a href="#bilan">Bilan et lien avec le cours</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#annexe">Annexe : dépôt, relance et index des captures</a></li>
+  </ol>
+</div>
+
+<!-- ================= 1. OBJECTIF ================= -->
+<h1 id="objectif">1. Objectif et démarche</h1>
+<p>
+Dans l'évaluation 2, j'ai transformé l'application UniShop en une API REST organisée en couches. Cette API
+expose le catalogue et permet de créer et consulter des commandes, avec une gestion transactionnelle du stock.
+L'évaluation 3 demande d'aller plus loin : faire évoluer UniShop vers une <b>architecture orientée services
+(SOA)</b> et livrer un <b>processus BPMN exécutable</b> qui intègre les services Web de l'application, accompagné
+d'une explication de la logique d'orchestration et des principes SOA mis en œuvre.
+</p>
+<p>
+Pour répondre à cette demande, j'ai choisi de ne pas modifier l'API de l'évaluation 2. Elle joue désormais le rôle
+de <b>fournisseur de services</b> et reste inchangée. J'ai construit à côté un second projet Spring Boot,
+<b>UniShop Orchestrateur BPMN</b>, qui embarque le moteur <b>Camunda 7.24.0</b>. Ce projet déploie un processus
+BPMN 2.0 nommé <code>processus-commande-unishop</code> et expose une API ainsi qu'une console Web pour le piloter.
+Chaque activité de service du processus appelle une opération REST réelle d'UniShop.
+</p>
+<p>
+Ma démarche s'est déroulée en cinq étapes :
+</p>
+<ol>
+  <li>relever précisément les contrats, les codes HTTP et les règles métier des services Web disponibles ;</li>
+  <li>modéliser le processus de commande en BPMN 2.0, avec des activités de service, des passerelles exclusives et
+      des événements d'erreur bornés ;</li>
+  <li>implémenter les délégués Java associés aux activités, un client REST unique et la reconstruction du résultat
+      depuis l'historique du moteur ;</li>
+  <li>écrire des tests d'intégration automatisés avec un faux service UniShop local, afin de couvrir tous les
+      chemins du processus, y compris les pannes ;</li>
+  <li>démontrer le fonctionnement réel avec l'API UniShop de l'évaluation 2, MariaDB, Camunda Cockpit, une console
+      d'orchestration et des captures d'écran authentiques.</li>
+</ol>
+<div class="info">
+<b>Livrable :</b> un orchestrateur SOA exécutable autour d'un processus BPMN 2.0, 13 tests d'intégration
+réussis, 22 captures réelles et ce compte rendu. Le projet, les captures et le rapport sont publiés dans le dépôt
+GitHub indiqué en page de garde, dans le dossier <code>evaluation-3/</code>.
+</div>
+
+<!-- ================= 2. SERVICES ================= -->
+<h1 id="services">2. Les services Web UniShop consommés</h1>
+
+<h2 id="contrats-api">2.1 Contrats et ressources de l'API REST</h2>
+<p>
+L'API REST de l'évaluation 2 écoute sur le port <code>8083</code> et manipule des ressources JSON. Trois
+opérations sont utilisées directement par le processus de commande, une quatrième sert au contrôle de
+disponibilité :
+</p>
+<table class="grid">
+  <thead><tr><th style="width:10%">Méthode</th><th style="width:24%">Chemin</th><th style="width:17%">Codes utiles</th><th>Rôle pour l'orchestrateur</th></tr></thead>
+<tbody>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/produits/{id}</code></td><td>200, 400, 404, 503</td><td>Vérifier l'existence du produit et récupérer son nom, son prix et son stock courant. Sert aussi à relire le stock restant après la création.</td></tr>
+<tr><td><span class="badge-info">POST</span></td><td><code>/api/commandes</code></td><td>201, 400, 404, 409, 503</td><td>Créer la commande, enregistrer le client et la ligne, décrémenter le stock dans une transaction et renvoyer la commande créée.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/commandes/{id}</code></td><td>200, 400, 404, 503</td><td>Relire la commande créée pour vérifier sa cohérence (statut, montant, date) avant la notification.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/produits</code></td><td>200, 503</td><td>Contrôler la disponibilité du fournisseur pour l'endpoint <code>/api/orchestration/sante</code> et la pastille de la console.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 1. Opérations REST UniShop consommées par l'orchestrateur.</p>
+<p>
+La création de commande est l'opération la plus sensible. Côté UniShop, elle verrouille la ligne du produit
+(<code>SELECT ... FOR UPDATE</code>), vérifie le stock, insère le client, la commande et la ligne, puis décrémente
+le stock. Toute anomalie annule la transaction. Les erreurs sont normalisées : un produit inconnu renvoie 404,
+un stock insuffisant renvoie 409, une requête invalide renvoie 400 et une base indisponible renvoie 503.
+</p>
+<figure class="capture">
+  <img src="captures/05_swagger_unishop.png" alt="Swagger UI de l'API UniShop">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 1.</span> Swagger UI de l'API UniShop sur <code>http://localhost:8083/swagger-ui.html</code> : ressources Commandes et Produits, document OpenAPI 3.1 généré par springdoc.</p>
+
+<h2 id="limites-consommation">2.2 Limites d'une consommation directe</h2>
+<p>
+Un client qui appellerait directement <code>GET /api/produits/{id}</code> puis <code>POST /api/commandes</code>
+devrait décider lui-même de l'enchaînement : que faire si le produit n'existe pas, si le stock est insuffisant,
+si l'API répond 409 ou tombe en panne ? Cette logique de décision serait dupliquée dans chaque client et
+resterait invisible pour l'exploitation. Il n'y aurait ni trace homogène des étapes, ni moyen simple de savoir
+pourquoi une commande a été refusée, ni distinction claire entre un refus métier et une panne technique.
+</p>
+<p>
+C'est exactement le problème que traite une architecture orientée services : les fonctionnalités sont exposées
+comme des services réutilisables, et un <b>processus métier</b> les compose. Le processus BPMN devient le lieu
+unique où l'enchaînement et les règles de décision sont décrits, tandis que les services restent autonomes et
+responsables de leur propre logique.
+</p>
+
+<!-- ================= 3. SOA ================= -->
+<h1 id="soa">3. Démarche SOA et rôle de l'orchestrateur</h1>
+
+<h2 id="principes-soa">3.1 Principes SOA mis en œuvre</h2>
+<p>
+Le cours insiste sur le fait qu'une architecture orientée services n'est pas seulement un ensemble d'appels
+HTTP : elle repose sur des principes de conception. Le tableau suivant associe chaque principe à une preuve
+concrète dans le projet.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:23%">Principe SOA</th><th>Mise en œuvre dans l'évaluation 3</th></tr></thead>
+<tbody>
+<tr><td><b>Contrat explicite</b></td><td>Chaque service est défini par un contrat HTTP documenté en OpenAPI : chemins, méthodes, corps JSON, codes de retour. L'orchestrateur possède lui aussi son propre contrat Swagger.</td></tr>
+<tr><td><b>Autonomie</b></td><td>UniShop gère seul le catalogue, les commandes, le stock et ses transactions. L'orchestrateur n'accède jamais à la base <code>unishop_db</code> et ne duplique aucune règle de stock.</td></tr>
+<tr><td><b>Abstraction</b></td><td>Le client <code>UniShopClient</code> masque les URL, le JSON et les codes HTTP. Les délégués BPMN ne manipulent que des objets métier (<code>ProduitApi</code>, <code>CommandeApi</code>) et des exceptions explicites.</td></tr>
+<tr><td><b>Faible couplage</b></td><td>La communication se fait uniquement par HTTP et JSON. Si l'implémentation d'UniShop change, seul l'adaptateur client serait à adapter ; le modèle BPMN reste identique.</td></tr>
+<tr><td><b>Réutilisation</b></td><td>L'API REST de l'évaluation 2 est réutilisée telle quelle, sans réécriture. Les mêmes activités de service servent à tous les scénarios et pourraient être appelées par un autre processus.</td></tr>
+<tr><td><b>Composabilité</b></td><td>Le processus BPMN compose trois services (consulter un produit, créer une commande, relire une commande) en un enchaînement métier avec décisions et notifications.</td></tr>
+<tr><td><b>Interopérabilité</b></td><td>Le recours à REST, JSON, HTTP et BPMN 2.0 rend les échanges indépendants des langages et des plates-formes. Le document OpenAPI joue le rôle de contrat partagé.</td></tr>
+<tr><td><b>Gouvernance et traçabilité</b></td><td>Une seule définition de processus est déployée, versionnée et visible dans Cockpit. Toutes les instances, activités, variables et durées sont enregistrées dans l'historique Camunda et exposées par l'API d'orchestration.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 2. Principes SOA et preuves dans le projet.</p>
+
+<h2 id="orchestration">3.2 Orchestration ou chorégraphie</h2>
+<p>
+En SOA, deux styles de composition coexistent. Dans la <b>chorégraphie</b>, chaque service sait quand réagir à un
+événement ou à un message et le scénario global émerge des interactions, sans coordinateur central. Dans
+l'<b>orchestration</b>, un processus central pilote les services dans l'ordre prévu, porte les décisions et
+centralise la gestion des erreurs.
+</p>
+<p>
+J'ai retenu l'orchestration pour plusieurs raisons liées au contexte. D'abord, l'API de l'évaluation 2 est une API
+REST synchrone sans bus d'événements ni mécanisme de souscription : une chorégraphie demanderait de la modifier,
+ce qui irait à l'encontre de la réutilisation. Ensuite, le processus de commande comporte des décisions métier
+bien identifiables (produit trouvé, stock suffisant, commande créée) et des cas de panne à isoler : les rendre
+explicites dans un diagramme BPMN 2.0 les rend lisibles par un non-informaticien et directement exécutables.
+Enfin, l'orchestrateur apporte la traçabilité et la supervision dont un simple client ne dispose pas.
+</p>
+<div class="note">
+<b>Point important :</b> l'orchestrateur n'est pas un ESB lourd. C'est un coordinateur léger qui exécute un
+processus formalisé. Toute la logique métier (prix, stock, transaction, numéro de commande) reste dans les
+services UniShop. Le processus ne contient que la <b>logique d'orchestration</b> : ordre des appels, conditions,
+notifications et gestion des erreurs.
+</div>
+
+<h2 id="role-orchestrateur">3.3 Rôle de l'orchestrateur</h2>
+<p>
+Le rôle de l'orchestrateur est central dans cette évaluation. Concrètement, il assure quatre fonctions :
+</p>
+<table class="grid">
+  <thead><tr><th style="width:23%">Fonction</th><th>Manifestation concrète</th></tr></thead>
+<tbody>
+<tr><td><b>Pilote du processus</b></td><td>Il reçoit la demande de commande, la valide, crée une instance du processus <code>processus-commande-unishop</code> avec une clé métier <code>CMD-...</code> et lui transmet les variables d'entrée.</td></tr>
+<tr><td><b>Médiateur et adaptateur</b></td><td>Il traduit chaque activité de service en appel HTTP vers UniShop, convertit les réponses JSON en variables BPMN et transforme les codes d'erreur (404, 409, 400, 503) en décisions ou en erreurs BPMN.</td></tr>
+<tr><td><b>Aiguilleur</b></td><td>Il exécute les passerelles exclusives à partir des variables du processus et capture les erreurs techniques grâce aux événements d'erreur bornés, sans laisser d'instance bloquée.</td></tr>
+<tr><td><b>Mémorialiste</b></td><td>Il relit l'historique Camunda pour reconstruire le statut final, la trace ordonnée des activités, les durées et les variables, puis les expose à la console et à l'API.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 3. Les quatre fonctions de l'orchestrateur.</p>
+<p>
+Ce que l'orchestrateur <b>ne fait pas</b> est tout aussi important : il ne stocke aucun produit, ne calcule aucun
+prix, ne décrémente jamais le stock et ne connaît pas le schéma SQL d'UniShop. Quand une commande est confirmée,
+c'est le service <code>POST /api/commandes</code> qui a réellement écrit dans la base et mis à jour le stock. Le
+rôle de l'orchestrateur est de <b>coordonner, décider et tracer</b>, pas de refaire le métier des services.
+</p>
+
+<!-- ================= 4. BPMN ================= -->
+<h1 id="bpmn">4. Modélisation BPMN 2.0 du processus de commande</h1>
+
+<h2 id="diagramme">4.1 Diagramme et éléments BPMN</h2>
+<p>
+Le processus est décrit dans le fichier <code>src/main/resources/bpmn/processus-commande-unishop.bpmn</code>.
+Il s'agit d'un processus BPMN 2.0 <b>exécutable</b> (<code>isExecutable="true"</code>), identifié par la clé
+<code>processus-commande-unishop</code>, avec une durée de rétention d'historique de 180 jours. Le diagramme
+comporte des coordonnées BPMN DI, ce qui permet son affichage dans Camunda Cockpit.
+</p>
+<figure class="capture">
+  <img src="captures/15_cockpit_diagramme_bpmn.png" alt="Diagramme BPMN du processus déployé dans Camunda Cockpit">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 2.</span> Diagramme du processus <code>processus-commande-unishop</code> déployé dans Camunda Cockpit (vue Runtime, version 1).</p>
+<p>
+Les éléments utilisés sont les suivants :
+</p>
+<ul>
+  <li><b>Événement de départ</b> <code>debutCommande</code> (« Commande reçue ») : déclenche l'instance ;</li>
+  <li><b>Activités de service</b> (<code>serviceTask</code>) : <code>verifierProduit</code>,
+      <code>creerCommande</code>, <code>verifierCommande</code>, <code>notifierClient</code> et
+      <code>notifierRefus</code>. Chacune est reliée à un délégué Java par
+      <code>camunda:delegateExpression</code> ;</li>
+  <li><b>Passerelles exclusives</b> (<code>exclusiveGateway</code>) : <code>gwProduit</code>,
+      <code>gwStock</code> et <code>gwCommande</code>. Une seule branche est prise, selon une expression
+      <code>${...}</code> ou le flux par défaut ;</li>
+  <li><b>Événements d'erreur bornés</b> (<code>boundaryEvent</code> avec <code>errorEventDefinition</code>) :
+      <code>errServiceProduit</code>, <code>errServiceCommande</code> et <code>errServiceVerif</code>, rattachés
+      aux trois activités qui appellent UniShop et référençant la même erreur <code>ErreurService</code> ;</li>
+  <li><b>Événements de fin</b> : <code>finConfirmee</code>, <code>finRefusee</code>,
+      <code>finProduitIntrouvable</code> et <code>finServiceIndisponible</code> ;</li>
+  <li><b>Flux de séquence</b> <code>flux_01</code> à <code>flux_15</code>, portant les conditions
+      <code>${produitExiste}</code>, <code>${stockDisponible &gt;= quantite}</code> et
+      <code>${commandeCreee}</code>.</li>
+</ul>
+<div class="info">
+<b>Pourquoi des flux par défaut ?</b> Chaque passerelle déclare un flux par défaut vers la branche négative.
+Ainsi, si une variable attendue est absente ou fausse, le processus ne s'arrête pas sur une erreur
+d'évaluation : il suit la branche de refus prévue. Les cas techniques sont traités séparément par les
+événements d'erreur bornés.
+</div>
+
+<h2 id="deroulement">4.2 Déroulement détaillé du processus</h2>
+<p>
+Le processus démarre avec quatre variables d'entrée : <code>produitId</code>, <code>nom</code>,
+<code>email</code> et <code>quantite</code>. Son déroulement nominal est le suivant :
+</p>
+<table class="grid">
+  <thead><tr><th style="width:20%">Nœud BPMN</th><th style="width:17%">Type</th><th>Rôle et service consommé</th></tr></thead>
+<tbody>
+<tr><td><code>debutCommande</code></td><td>Événement de départ</td><td>Reçoit la demande et les variables d'entrée.</td></tr>
+<tr><td><code>verifierProduit</code></td><td>Activité de service</td><td>Appelle <code>GET /api/produits/{id}</code>. Si le produit existe, enregistre <code>nomProduit</code>, <code>prixUnitaire</code>, <code>stockDisponible</code> et <code>prixTotal</code>. Un 404 positionne <code>produitExiste = false</code>.</td></tr>
+<tr><td><code>gwProduit</code></td><td>Passerelle exclusive</td><td>Si <code>${produitExiste}</code> est vrai, continue vers le contrôle du stock ; sinon termine sur <code>finProduitIntrouvable</code>.</td></tr>
+<tr><td><code>gwStock</code></td><td>Passerelle exclusive</td><td>Si <code>${stockDisponible &gt;= quantite}</code>, lance la création ; sinon va vers <code>notifierRefus</code> avec le motif <code>STOCK_INSUFFISANT</code>.</td></tr>
+<tr><td><code>creerCommande</code></td><td>Activité de service</td><td>Appelle <code>POST /api/commandes</code>. En cas de succès, enregistre <code>commandeCreee = true</code>, l'identifiant, le statut, la date et le montant. Un 409, 404 ou 400 positionne <code>commandeCreee = false</code> et un motif de refus.</td></tr>
+<tr><td><code>gwCommande</code></td><td>Passerelle exclusive</td><td>Si <code>${commandeCreee}</code> est vrai, passe à la vérification ; sinon notifie le refus.</td></tr>
+<tr><td><code>verifierCommande</code></td><td>Activité de service</td><td>Appelle <code>GET /api/commandes/{id}</code> puis <code>GET /api/produits/{id}</code> pour contrôler la cohérence de la commande et relever le stock restant.</td></tr>
+<tr><td><code>notifierClient</code></td><td>Activité de service</td><td>Construit une notification de confirmation simulée et la place dans la variable <code>notification</code>.</td></tr>
+<tr><td><code>finConfirmee</code></td><td>Événement de fin</td><td>Termine l'instance avec le statut <code>CONFIRMEE</code>.</td></tr>
+<tr><td><code>notifierRefus</code></td><td>Activité de service</td><td>Construit une notification de refus à partir de <code>motifRefus</code> et <code>messageRefus</code>, puis mène à <code>finRefusee</code>.</td></tr>
+<tr><td><code>finRefusee</code></td><td>Événement de fin</td><td>Termine l'instance avec le statut <code>REFUSEE</code>.</td></tr>
+<tr><td><code>finServiceIndisponible</code></td><td>Événement de fin</td><td>Termine l'instance avec le statut <code>SERVICE_INDISPONIBLE</code> lorsque le chemin d'erreur a été emprunté.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 4. Nœuds principaux du processus et actions réalisées.</p>
+<p>
+Les trois événements d'erreur bornés <code>errServiceProduit</code>, <code>errServiceCommande</code> et
+<code>errServiceVerif</code> convergent vers <code>finServiceIndisponible</code> par les flux
+<code>flux_03</code>, <code>flux_12</code> et <code>flux_15</code>. Ils représentent la « sortie de secours »
+technique du processus.
+</p>
+
+<h2 id="variables">4.3 Variables du processus</h2>
+<p>
+Les variables sont créées au démarrage ou par les délégués. Elles constituent le contrat interne entre les
+activités et les passerelles.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:26%">Variable</th><th style="width:17%">Origine</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>produitId</code>, <code>nom</code>, <code>email</code>, <code>quantite</code></td><td>Entrée</td><td>Paramètres de la demande de commande validés par le contrôleur.</td></tr>
+<tr><td><code>produitExiste</code>, <code>nomProduit</code>, <code>prixUnitaire</code>, <code>stockDisponible</code>, <code>prixTotal</code></td><td><code>verifierProduit</code></td><td>Résultat de la consultation du produit et montant attendu.</td></tr>
+<tr><td><code>commandeCreee</code>, <code>commandeId</code>, <code>statutCommande</code>, <code>dateCommande</code>, <code>montantTotal</code>, <code>ligneResume</code></td><td><code>creerCommande</code></td><td>Résultat de la création de la commande dans UniShop.</td></tr>
+<tr><td><code>commandeVerifiee</code>, <code>stockRestant</code></td><td><code>verifierCommande</code></td><td>Résultat de la relecture de la commande et du stock restant.</td></tr>
+<tr><td><code>notification</code></td><td><code>notifierClient</code>, <code>notifierRefus</code></td><td>Message de confirmation ou de refus destiné au client (simulation).</td></tr>
+<tr><td><code>motifRefus</code>, <code>messageRefus</code>, <code>serviceDisponible</code></td><td>Délégués, selon le cas</td><td>Explication du refus ou de la panne, reprise dans le résultat final.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 5. Variables manipulées par le processus.</p>
+
+<h2 id="issues">4.4 Issues possibles et chemins d'erreur</h2>
+<p>
+Un même processus conduit à cinq issues fonctionnelles, auxquelles s'ajoute un rejet avant démarrage :
+</p>
+<table class="grid">
+  <thead><tr><th style="width:22%">Issue</th><th style="width:31%">Chemin dans le processus</th><th style="width:19%">Statut orchestrateur</th><th>HTTP</th></tr></thead>
+<tbody>
+<tr><td>Commande confirmée</td><td>Chemin nominal complet jusqu'à <code>finConfirmee</code></td><td><span class="badge-ok">CONFIRMEE</span></td><td>201</td></tr>
+<tr><td>Stock insuffisant</td><td><code>gwStock</code> vers <code>notifierRefus</code>, ou 409 de l'API après <code>gwCommande</code></td><td><span class="badge-ko">REFUSEE</span> (<code>STOCK_INSUFFISANT</code>)</td><td>200</td></tr>
+<tr><td>Produit introuvable</td><td><code>gwProduit</code> vers <code>finProduitIntrouvable</code></td><td><span class="badge-ko">PRODUIT_INTROUVABLE</span></td><td>200</td></tr>
+<tr><td>Service indisponible</td><td>Erreur bornée sur l'une des trois activités de service, vers <code>finServiceIndisponible</code></td><td><span class="badge-ko">SERVICE_INDISPONIBLE</span></td><td>503</td></tr>
+<tr><td>Refus de création par l'API</td><td>400 ou 404 sur <code>POST /api/commandes</code>, puis <code>gwCommande</code> vers <code>notifierRefus</code></td><td><span class="badge-ko">REFUSEE</span> (<code>CREATION_REFUSEE</code> ou <code>PRODUIT_INTROUVABLE</code>)</td><td>200</td></tr>
+<tr><td>Requête invalide</td><td>Aucun démarrage d'instance : rejet avant le processus</td><td>Erreur de validation</td><td>400</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 6. Issues du processus et traduction HTTP.</p>
+<div class="err-box">
+<b>Distinction refus métier et panne technique :</b> un produit inconnu, un stock insuffisant ou une requête
+refusée par l'API sont des <b>réponses métier</b> : le service a répondu, le processus se termine normalement sur
+<code>finProduitIntrouvable</code> ou <code>finRefusee</code>. Une connexion refusée, un délai dépassé ou une
+réponse 5xx sont des <b>pannes techniques</b> : le délégué lève une <code>BpmnError</code>
+(<code>ERREUR_SERVICE</code>), l'événement borné intercepte l'erreur et le processus se termine sur
+<code>finServiceIndisponible</code> avec un HTTP 503.
+</div>
+<p>
+Le test de cohérence réalisé par <code>verifierCommande</code> est volontairement non bloquant : il relit la
+commande et le produit, enregistre le booléen <code>commandeVerifiee</code> et le stock restant dans
+l'historique. En cas d'échec de lecture (commande ou produit introuvable, service indisponible), il lève une
+erreur BPMN et bascule sur le chemin technique.
+</p>
+
+<!-- ================= 5. IMPLEMENTATION ================= -->
+<h1 id="implementation">5. Implémentation de l'orchestrateur</h1>
+
+<h2 id="choix-orchestrateur">5.1 Choix techniques et justification</h2>
+<table class="grid">
+  <thead><tr><th style="width:26%">Choix</th><th>Justification</th></tr></thead>
+<tbody>
+<tr><td>Camunda Platform 7.24.0</td><td>Moteur BPMN 2.0 mature, embarquable dans Spring Boot, compatible Java 21 et Spring Boot 3.5. Il fournit l'exécution des processus, l'historique complet, une API REST (<code>/engine-rest</code>) et les interfaces web Cockpit, Tasklist et Admin.</td></tr>
+<tr><td>Spring Boot 3.5.6</td><td>Cohérent avec l'API de l'évaluation 2. Facilite l'injection des services Camunda (<code>RuntimeService</code>, <code>HistoryService</code>, <code>RepositoryService</code>) et fournit <code>RestClient</code> pour les appels sortants.</td></tr>
+<tr><td>Java 17 (exécuté sur JDK 21)</td><td>Le <code>pom.xml</code> cible Java 17, ce qui reste compatible avec l'environnement JDK 21.0.11 utilisé pour les tests et l'exécution.</td></tr>
+<tr><td>Base H2 fichier</td><td>Le moteur stocke ses définitions, instances et historiques dans <code>./data/camunda-db</code>. Ce choix évite une dépendance à MariaDB pour le moteur tout en conservant les données entre deux redémarrages. MariaDB reste la base métier d'UniShop.</td></tr>
+<tr><td>Spring RestClient</td><td>Client HTTP moderne et synchrone de Spring, avec des délais explicites : 3 secondes pour la connexion et 8 secondes pour la lecture. Un service trop lent ne bloque donc pas indéfiniment le processus.</td></tr>
+<tr><td>springdoc OpenAPI 2.8.9</td><td>Documente l'API d'orchestration dans Swagger UI, comme pour l'évaluation 2. Les métadonnées (titre, version 3.0.0, description) sont définies dans <code>OpenApiConfig</code>.</td></tr>
+<tr><td>Console HTML / CSS / JavaScript</td><td>Servie par Spring Boot sous <code>/console.html</code>, elle permet de lancer les scénarios et d'afficher la trace BPMN sans outil supplémentaire. Elle montre concrètement le rôle de l'orchestrateur.</td></tr>
+<tr><td>Port 8084</td><td>L'API UniShop occupe déjà le port 8083 et les autres ports usuels sont occupés dans mon environnement. Le port 8084 isole l'orchestrateur.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 7. Choix techniques de l'orchestrateur.</p>
+
+<h2 id="architecture-code">5.2 Architecture du code</h2>
+<p>
+Le projet <code>UniShop_Orchestrateur_BPMN</code> est organisé par responsabilités, dans le paquet
+<code>tn.unishop.orchestrateur</code> :
+</p>
+<pre><code>src/main/java/tn/unishop/orchestrateur
+  OrchestrateurApplication.java          application Spring Boot
+  client/
+    UniShopClient.java                   adaptateur HTTP vers l'API REST UniShop
+    dto/                                 ProduitApi, CommandeApi, CommandeRequeteApi, LigneCommandeApi...
+    exception/                           ProduitIntrouvable, StockInsuffisant, ServiceIndisponible...
+  config/
+    RestClientConfig.java                URL cible et délais de connexion / lecture
+    OpenApiConfig.java                   métadonnées OpenAPI
+  delegate/
+    VerifierProduitDelegate.java         activité "Vérifier le produit"
+    CreerCommandeDelegate.java           activité "Créer la commande"
+    VerifierCommandeDelegate.java        activité "Vérifier la commande"
+    NotifierClientDelegate.java          activité "Notifier le client"
+    NotifierRefusDelegate.java           activité "Notifier le refus"
+  service/
+    OrchestrationService.java            démarrage des instances, listes, santé
+    ResultatService.java                 reconstruction du résultat et de la trace
+  web/
+    OrchestrationController.java         API /api/orchestration
+    GlobalExceptionHandler.java          erreurs normalisées (400, 404, 500)
+    dto/                                 requêtes, réponses, étapes, santé
+src/main/resources
+  bpmn/processus-commande-unishop.bpmn   processus BPMN 2.0 exécutable
+  static/console.html                    console d'orchestration
+  application.yml                        port, H2, Camunda, UniShop, logs UTF-8</code></pre>
+<p>
+Le flux d'une demande est le suivant : <code>OrchestrationController</code> valide la requête et appelle
+<code>OrchestrationService</code>, qui démarre une instance via <code>RuntimeService</code>. Le moteur exécute
+alors le processus : chaque activité de service appelle le délégué correspondant, qui utilise
+<code>UniShopClient</code> pour joindre l'API UniShop. À la fin, <code>ResultatService</code> relit l'historique
+Camunda et retourne le résultat complet avec la trace.
+</p>
+<p>
+La configuration (<code>application.yml</code>) précise notamment :
+</p>
+<pre><code>server:
+  port: 8084
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/camunda-db;DB_CLOSE_ON_EXIT=FALSE
+camunda:
+  bpm:
+    history-level: full
+    auto-deployment-enabled: true
+    deployment-resource-pattern: classpath:/bpmn/*.bpmn
+    admin-user:
+      id: demo
+      password: demo
+      first-name: Ranim
+      last-name: Koubaa
+    webapp:
+      application-path: /camunda
+unishop:
+  api:
+    base-url: http://localhost:8083
+    connect-timeout-ms: 3000
+    read-timeout-ms: 8000
+logging:
+  charset:
+    console: UTF-8
+    file: UTF-8</code></pre>
+<p>
+Le niveau d'historique <code>full</code> est nécessaire pour conserver les variables et les activités passées.
+Le motif <code>deployment-resource-pattern</code> restreint le déploiement automatique au dossier
+<code>bpmn/</code> et évite un double déploiement du processus.
+</p>
+
+<h2 id="client-rest">5.3 Le client REST UniShopClient</h2>
+<p>
+<code>UniShopClient</code> est le seul composant qui connaît l'URL d'UniShop, les chemins REST et le format JSON.
+Il expose trois opérations métier (<code>trouverProduit</code>, <code>creerCommande</code>,
+<code>trouverCommande</code>) et un contrôle de santé (<code>verifierSante</code>). Chaque appel est journalisé
+en niveau INFO avec le service appelé et la réponse obtenue ; les anomalies sont journalisées en WARN ou ERROR.
+</p>
+<pre><code>public ProduitApi trouverProduit(int produitId) {
+    log.info("Appel du service Web UniShop : GET /api/produits/{}", produitId);
+    try {
+        ProduitApi produit = restClient.get()
+                .uri("/api/produits/{id}", produitId)
+                .retrieve()
+                .body(ProduitApi.class);
+        if (produit == null) {
+            throw new ServiceIndisponibleException("Réponse vide pour le produit " + produitId + ".");
+        }
+        log.info("Réponse UniShop : produit {} '{}', prix {} TND, stock {}",
+                produit.id(), produit.nom(), produit.prix(), produit.stock());
+        return produit;
+    } catch (RestClientResponseException ex) {
+        int status = ex.getStatusCode().value();
+        String message = extraireMessage(ex);
+        if (status == 404) throw new ProduitIntrouvableException(message);
+        if (status == 400) throw new RequeteRefuseeException(message);
+        throw new ServiceIndisponibleException(
+                "Le service UniShop a répondu en erreur (HTTP " + status + ") : " + message);
+    } catch (ResourceAccessException ex) {
+        throw serviceInjoignable(ex);
+    }
+}</code></pre>
+<p>
+Les codes HTTP sont traduits en exceptions typées, ce qui évite aux délégués de manipuler des codes numériques :
+</p>
+<table class="grid">
+  <thead><tr><th style="width:24%">Réponse d'UniShop</th><th style="width:29%">Exception levée par le client</th><th>Traitement dans le processus</th></tr></thead>
+<tbody>
+<tr><td>200 / 201</td><td>Aucune : objet <code>ProduitApi</code> ou <code>CommandeApi</code></td><td>Les variables sont enregistrées et la passerelle suit la branche positive.</td></tr>
+<tr><td>404 sur un produit</td><td><code>ProduitIntrouvableException</code></td><td><code>produitExiste = false</code> ou <code>commandeCreee = false</code> avec motif <code>PRODUIT_INTROUVABLE</code>.</td></tr>
+<tr><td>409 sur la création</td><td><code>StockInsuffisantException</code></td><td><code>commandeCreee = false</code>, motif <code>STOCK_INSUFFISANT</code>, passage par <code>notifierRefus</code>.</td></tr>
+<tr><td>400</td><td><code>RequeteRefuseeException</code></td><td><code>commandeCreee = false</code>, motif <code>CREATION_REFUSEE</code>.</td></tr>
+<tr><td>5xx, connexion refusée, timeout</td><td><code>ServiceIndisponibleException</code></td><td>Le délégué lève <code>BpmnError("ERREUR_SERVICE")</code> : chemin d'erreur vers <code>finServiceIndisponible</code>.</td></tr>
+<tr><td>404 sur <code>GET /api/commandes/{id}</code></td><td><code>CommandeIntrouvableException</code></td><td>Traitée comme une vérification impossible, donc erreur BPMN.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 8. Traduction des réponses HTTP d'UniShop en exceptions et en comportement BPMN.</p>
+
+<h2 id="delegues">5.4 Les délégués d'activités BPMN</h2>
+<p>
+Les activités de service sont implémentées par des classes Java qui implémentent <code>JavaDelegate</code> et
+sont déclarées comme beans Spring. Le lien entre le BPMN et le code se fait par expression :
+<code>camunda:delegateExpression="${verifierProduitDelegate}"</code>. Chaque délégué lit les variables dont il a
+besoin, appelle <code>UniShopClient</code>, écrit ses résultats dans l'exécution et journalise l'étape avec
+l'identifiant de l'instance.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:22%">Délégué</th><th style="width:13%">Bean BPMN</th><th style="width:27%">Appels effectués</th><th>Variables produites et gestion d'erreur</th></tr></thead>
+<tbody>
+<tr><td><code>VerifierProduitDelegate</code></td><td><code>verifierProduitDelegate</code></td><td><code>GET /api/produits/{id}</code></td><td><code>produitExiste</code>, <code>nomProduit</code>, <code>prixUnitaire</code>, <code>stockDisponible</code>, <code>prixTotal</code>, <code>serviceDisponible</code>. Un 404 donne <code>produitExiste = false</code> ; le 503 ou le timeout lève <code>ERREUR_SERVICE</code>.</td></tr>
+<tr><td><code>CreerCommandeDelegate</code></td><td><code>creerCommandeDelegate</code></td><td><code>POST /api/commandes</code></td><td><code>commandeCreee</code>, <code>commandeId</code>, <code>statutCommande</code>, <code>dateCommande</code>, <code>montantTotal</code>, <code>ligneResume</code>. Les 409, 404 et 400 sont des refus métier ; le reste lève <code>ERREUR_SERVICE</code>.</td></tr>
+<tr><td><code>VerifierCommandeDelegate</code></td><td><code>verifierCommandeDelegate</code></td><td><code>GET /api/commandes/{id}</code> puis <code>GET /api/produits/{id}</code></td><td><code>commandeVerifiee</code>, <code>statutCommande</code>, <code>montantTotal</code>, <code>dateCommande</code>, <code>stockRestant</code>. Toute lecture impossible lève <code>ERREUR_SERVICE</code>.</td></tr>
+<tr><td><code>NotifierClientDelegate</code></td><td><code>notifierClientDelegate</code></td><td>Aucun appel externe</td><td>Construit le message de confirmation à partir du nom, de l'e-mail, de la commande et du montant, puis l'enregistre dans <code>notification</code>.</td></tr>
+<tr><td><code>NotifierRefusDelegate</code></td><td><code>notifierRefusDelegate</code></td><td>Aucun appel externe</td><td>Détermine le motif et le message de refus à partir des variables, puis construit la notification de refus.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 9. Rôle des cinq délégués BPMN.</p>
+<p>
+La notification est volontairement simulée : elle est enregistrée dans l'historique du processus et affichée
+dans le résultat. L'objectif pédagogique est de montrer une activité de service terminale sans dépendre d'un
+serveur de messagerie réel.
+</p>
+
+<h2 id="api-orchestration">5.5 API d'orchestration exposée</h2>
+<p>
+L'orchestrateur expose sa propre API REST, documentée par Swagger UI sur
+<code>http://localhost:8084/swagger-ui.html</code> :
+</p>
+<table class="grid">
+  <thead><tr><th style="width:10%">Méthode</th><th style="width:31%">Chemin</th><th style="width:17%">Codes</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><span class="badge-info">POST</span></td><td><code>/api/orchestration/commandes</code></td><td>201, 200, 400, 503</td><td>Valider la demande, démarrer le processus et retourner le résultat complet avec la trace. 201 si la commande est confirmée, 200 pour un refus métier, 400 si la requête est invalide, 503 si UniShop est indisponible.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/orchestration/instances?limite=10</code></td><td>200</td><td>Lister les dernières instances orchestrées, de la plus récente à la plus ancienne (limite entre 1 et 50).</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/orchestration/instances/{id}</code></td><td>200, 404</td><td>Détail d'une instance : résultat, trace ordonnée et variables du processus.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/orchestration/processus</code></td><td>200</td><td>Définitions du processus déployées dans le moteur (clé, version, déploiement, ressource, suspension).</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/orchestration/sante</code></td><td>200</td><td>Disponibilité de l'API UniShop vue par l'orchestrateur, avec latence en millisecondes.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 10. Endpoints de l'API d'orchestration.</p>
+<p>
+La requête de commande reprend exactement le contrat de l'évaluation 2 :
+</p>
+<pre><code>{
+  "produitId": 2,
+  "nom": "Ranim Koubaa",
+  "email": "ranim.koubaa@example.tn",
+  "quantite": 1
+}</code></pre>
+<p>
+La validation est effectuée avant le démarrage du processus : produit obligatoire et positif, nom non vide
+(120 caractères maximum), e-mail valide (180 caractères maximum), quantité au moins égale à 1. Une requête
+invalide ne crée donc aucune instance et renvoie un HTTP 400 avec le détail par champ, dans le même format
+normalisé que l'évaluation 2. Le contrôleur et le gestionnaire global d'exceptions produisent également des 404
+normalisés pour une instance inconnue.
+</p>
+<figure class="capture">
+  <img src="captures/11_swagger_orchestrateur.png" alt="Swagger UI de l'orchestrateur BPMN">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 3.</span> Swagger UI de l'orchestrateur sur <code>http://localhost:8084/swagger-ui.html</code> : document OpenAPI 3.1 « UniShop Orchestrateur BPMN » version 3.0.0 et cinq endpoints d'orchestration.</p>
+
+<h2 id="resultat-trace">5.6 Reconstruction du résultat et trace d'exécution</h2>
+<p>
+Toutes les activités du processus sont synchrones : quand l'appel HTTP de l'API d'orchestration se termine,
+l'instance est déjà terminée. C'est pourquoi <code>OrchestrationService.lancer()</code> démarre l'instance,
+récupère son identifiant, puis demande à <code>ResultatService</code> de reconstruire le résultat à partir de
+l'historique Camunda.
+</p>
+<p>
+<code>ResultatService</code> interroge l'instance historique, ses variables et ses activités. Le statut final est
+déduit de l'événement de fin atteint :
+</p>
+<pre><code>finConfirmee          -> CONFIRMEE
+finRefusee            -> REFUSEE
+finProduitIntrouvable -> PRODUIT_INTROUVABLE
+finServiceIndisponible -> SERVICE_INDISPONIBLE
+(instance non terminee) -> EN_COURS</code></pre>
+<p>
+La trace est la liste des activités exécutées, avec leur type, leur nom, leur durée et leur horodatage. Camunda
+enregistre certaines activités avec le même horodatage au milliseconde près, notamment les passerelles
+exclusives. Trier uniquement par date de début donnerait donc un ordre instable. Pour garantir une trace
+déterministe, <code>ResultatService</code> calcule pour chaque nœud son <b>rang topologique</b> (plus long
+chemin depuis l'événement de départ) à partir du graphe BPMN déployé, puis trie par date de début et, en cas
+d'égalité, par rang. Le résultat contient aussi les variables et les informations métier utiles à l'affichage :
+nom du produit, quantité, prix, montant, numéro de commande, stock restant, notification et motif de refus.
+</p>
+
+<!-- ================= 6. TESTS ================= -->
+<h1 id="tests">6. Tests et construction</h1>
+
+<h2 id="tests-auto">6.1 Tests d'intégration automatisés</h2>
+<p>
+La suite <code>OrchestrateurIntegrationTest</code> contient <b>13 tests</b>. Elle démarre le contexte Spring Boot
+complet sur un port aléatoire, avec une base H2 en mémoire pour Camunda. Pour ne pas dépendre de l'API de
+l'évaluation 2, un faux service UniShop est exposé par le serveur HTTP intégré au JDK
+(<code>com.sun.net.httpserver.HttpServer</code>). Ce stub répond aux requêtes attendues, peut simuler un 404, un
+409 ou un 503, et enregistre chaque appel reçu dans une liste (<code>StubUniShop.APPELS</code>). Les tests
+vérifient ainsi à la fois le résultat HTTP, le statut du processus, la trace des activités et les appels réseau
+réellement émis.
+</p>
+<figure class="capture">
+  <img src="captures/01_tests_maven.png" alt="Résultat des 13 tests Maven">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 4.</span> <code>mvn -B test</code> sur l'état final du code : 13 tests, 0 échec, 0 erreur, 0 test ignoré, BUILD SUCCESS en 10,3 secondes.</p>
+<table class="grid">
+  <thead><tr><th style="width:33%">Test</th><th>Comportement vérifié</th></tr></thead>
+<tbody>
+<tr><td><code>leProcessusBpmnEstDeployeDansLeMoteur</code></td><td>Le processus <code>processus-commande-unishop</code> est déployé, non suspendu, version 1 au minimum.</td></tr>
+<tr><td><code>commandeNominaleConfirmeeEtTracee</code></td><td>HTTP 201, statut <code>CONFIRMEE</code>, commande 101, montant 99,80 TND pour 2 souris, trace complète jusqu'à <code>finConfirmee</code>.</td></tr>
+<tr><td><code>stockInsuffisantRefuseSansAppelerLaCreation</code></td><td>HTTP 200, statut <code>REFUSEE</code>, motif <code>STOCK_INSUFFISANT</code>, aucun <code>POST /api/commandes</code> émis.</td></tr>
+<tr><td><code>produitIntrouvableTermineLeProcessusSansCreation</code></td><td>HTTP 200, statut <code>PRODUIT_INTROUVABLE</code>, trace limitée à <code>debutCommande</code>, <code>verifierProduit</code>, <code>gwProduit</code>, <code>finProduitIntrouvable</code>, seul le GET produit est appelé.</td></tr>
+<tr><td><code>serviceIndisponiblePendantLaVerificationDuProduitSuitLeCheminDErreur</code></td><td>HTTP 503, statut <code>SERVICE_INDISPONIBLE</code>, chemin par <code>errServiceProduit</code> et <code>finServiceIndisponible</code>.</td></tr>
+<tr><td><code>conflitDeStockDetecteParLApiApresLaPasserelleEstRefuse</code></td><td>La passerelle laisse passer, l'API répond 409 : trace <code>creerCommande</code>, <code>gwCommande</code>, <code>notifierRefus</code>, <code>finRefusee</code>.</td></tr>
+<tr><td><code>serviceIndisponiblePendantLaCreationSuitLeCheminDErreur</code></td><td>HTTP 503 après <code>POST /api/commandes</code> : trace <code>errServiceCommande</code> vers <code>finServiceIndisponible</code>, pas de notification de confirmation.</td></tr>
+<tr><td><code>serviceIndisponiblePendantLaVerificationDeLaCommandeSuitLeCheminDErreur</code></td><td>HTTP 503 après <code>GET /api/commandes/{id}</code> : trace <code>verifierCommande</code>, <code>errServiceVerif</code>, <code>finServiceIndisponible</code>.</td></tr>
+<tr><td><code>requeteInvalideRetourne400AvecDetailsSansLancerLeProcessus</code></td><td>HTTP 400, détails pour <code>email</code> et <code>quantite</code>, aucun appel vers UniShop, aucune instance créée.</td></tr>
+<tr><td><code>detailEtHistoriqueDesInstances</code></td><td>Les endpoints <code>/instances</code> et <code>/instances/{id}</code> retournent l'instance, ses variables et sa trace ordonnée.</td></tr>
+<tr><td><code>instanceInconnueRetourne404</code></td><td>HTTP 404 avec message normalisé pour un identifiant d'instance inexistant.</td></tr>
+<tr><td><code>santeRefleteLaDisponibiliteDuServiceUniShop</code></td><td>Disponible quand le stub répond 200, indisponible quand il est arrêté, avec latence mesurée.</td></tr>
+<tr><td><code>consoleEtDocumentationOpenApiSontExposees</code></td><td>La console <code>/console.html</code> et le document <code>/v3/api-docs</code> sont servis et contiennent les endpoints attendus.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 11. Les 13 tests d'intégration et leur objectif.</p>
+
+<h2 id="package">6.2 Construction du JAR et démarrage</h2>
+<p>
+La construction se fait avec Maven : <code>mvn -B clean package</code>. Elle produit le JAR exécutable
+<code>target/unishop-orchestrateur-bpmn-3.0.0.jar</code> (environ 62 Mo, moteur et interfaces Camunda inclus).
+Le démarrage se fait simplement par <code>java -jar target/unishop-orchestrateur-bpmn-3.0.0.jar</code>.
+</p>
+<figure class="capture">
+  <img src="captures/02_demarrage_orchestrateur.png" alt="Journal de démarrage de l'orchestrateur">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 5.</span> Démarrage réel de l'orchestrateur : Spring Boot 3.5.6, Camunda Platform 7.24.0, Tomcat sur le port 8084, création du moteur, déploiement automatique du processus et contrôle de santé d'UniShop.</p>
+<p>
+Au démarrage, le journal confirme la création du moteur (<code>ENGINE-00001 Process Engine default created</code>),
+le déploiement de la ressource <code>processus-commande-unishop.bpmn</code>, l'écoute sur le port 8084 et la
+réponse du contrôle de santé UniShop. Les logs sont configurés en UTF-8 pour éviter les caractères altérés dans
+les accents français.
+</p>
+<p>
+Le moteur expose également son API REST standard sous <code>/engine-rest</code>. La figure suivante vérifie le
+moteur, le processus déployé et l'API de l'orchestrateur :
+</p>
+<figure class="capture">
+  <img src="captures/03_moteur_camunda_engine_rest.png" alt="Vérification du moteur Camunda en REST">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 6.</span> Vérification par curl : moteur Camunda <code>default</code>, processus <code>processus-commande-unishop</code> version 1 déployé (ressource <code>processus-commande-unishop.bpmn</code>), et endpoint <code>/api/orchestration/processus</code>.</p>
+
+<!-- ================= 7. DEMONSTRATION ================= -->
+<h1 id="demonstration">7. Démonstration réelle de bout en bout</h1>
+
+<h2 id="protocole">7.1 Protocole et état initial</h2>
+<p>
+Pour la démonstration, j'ai utilisé l'environnement réel complet : MariaDB sur le port 3306 avec la base
+<code>unishop_db</code>, l'API REST de l'évaluation 2 sur le port 8083 et l'orchestrateur sur le port 8084. J'ai
+d'abord vérifié l'état du produit 2 (« Souris sans fil », 49,90 TND) et des commandes existantes dans UniShop.
+Le stock était de 38 unités et deux commandes étaient déjà présentes : la n°1 (Amélie Élève, 2 souris, 99,80
+TND) et la n°2 (Ranim Koubaa, 3 claviers, 207,00 TND). Aucune donnée n'a été réinitialisée avant la
+démonstration.
+</p>
+<figure class="capture">
+  <img src="captures/04_stock_uni_shop_avant.png" alt="État du service UniShop avant les scénarios">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 7.</span> État d'UniShop avant les scénarios : produit 2 « Souris sans fil » à 49,90 TND avec un stock de 38, commandes n°1 et n°2 existantes.</p>
+<p>
+La console d'orchestration, servie à l'adresse <code>http://localhost:8084/console.html</code>, présente le
+formulaire de commande, quatre scénarios prêts à l'emploi (commande nominale, stock insuffisant, produit
+introuvable, test de disponibilité), la pastille de santé d'UniShop et l'historique des instances.
+</p>
+<figure class="capture">
+  <img src="captures/06_console_accueil.png" alt="Console d'orchestration au démarrage">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 8.</span> Console d'orchestration à l'ouverture : formulaire de commande, scénarios prêts à l'emploi, pastille « UniShop disponible » et historique vide.</p>
+
+<h2 id="nominal">7.2 Scénario nominal : commande confirmée</h2>
+<p>
+J'ai cliqué sur le scénario « Commande nominale » (Ranim Koubaa, produit 2, quantité 1). La console a affiché
+le résultat de l'orchestration : badge « Commande confirmée - HTTP 201 », commande n°3, montant 49,90 TND, stock
+restant 37 et durée totale 215 ms. La trace d'exécution montre les neuf étapes dans l'ordre : événement de
+départ, vérification du produit, passerelle produit, passerelle stock, création de la commande, passerelle
+commande, vérification de la commande, notification du client et événement de fin.
+</p>
+<figure class="capture">
+  <img src="captures/07_scenario_nominal.png" alt="Scénario nominal dans la console d'orchestration">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 9.</span> Scénario nominal : HTTP 201, statut CONFIRMEE, commande n°3, Souris sans fil x 1, 49,90 TND, stock restant 37, durée 215 ms et trace complète des 9 activités.</p>
+<p>
+La création est réelle côté UniShop. La figure suivante montre la commande n°3 telle qu'elle a été enregistrée
+par <code>POST /api/commandes</code> : cliente Ranim Koubaa, date 18 décembre 2026 à 02:27:12, statut
+<code>EN_ATTENTE</code>, une ligne « Souris sans fil » à 49,90 TND, et le stock du produit 2 passé de 38 à 37.
+</p>
+<figure class="capture">
+  <img src="captures/18_verification_commande_stock.png" alt="Vérification de la commande créée et du stock restant dans UniShop">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 10.</span> Vérification dans UniShop après le scénario nominal : commande n°3 créée avec sa ligne, et stock du produit 2 décrémenté de 38 à 37.</p>
+<div class="ok">
+<b>Preuve du rôle de l'orchestrateur :</b> la commande n°3 n'a pas été écrite par l'orchestrateur. Elle l'a été
+par le service <code>POST /api/commandes</code> d'UniShop, appelé par l'activité BPMN <code>creerCommande</code>.
+L'orchestrateur a déclenché cette activité, transmis le produit et la quantité, puis relu la commande et le stock
+pour construire la trace et le résultat.
+</div>
+
+<h2 id="stock-insuffisant">7.3 Scénario stock insuffisant</h2>
+<p>
+J'ai ensuite cliqué sur le scénario « Stock insuffisant » (Amélie Élève, produit « Ordinateur portable »,
+quantité 999). La vérification du produit réussit, mais la passerelle <code>gwStock</code> évalue
+<code>${stockDisponible &gt;= quantite}</code> à faux. Le processus saute la création de commande, passe par
+<code>notifierRefus</code> et se termine sur <code>finRefusee</code> avec le motif <code>STOCK_INSUFFISANT</code>.
+La réponse HTTP est 200, car il s'agit d'un refus métier et non d'une erreur technique.
+</p>
+<figure class="capture">
+  <img src="captures/08_scenario_stock_insuffisant.png" alt="Scénario stock insuffisant dans la console">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 11.</span> Scénario stock insuffisant : HTTP 200, statut REFUSEE, motif STOCK_INSUFFISANT, durée 9 ms. La trace s'arrête à la passerelle stock puis passe par la notification de refus.</p>
+<p>
+Ce scénario illustre un intérêt de l'orchestration : aucun appel <code>POST /api/commandes</code> n'est émis
+lorsque le contrôle préalable suffit. Le journal des appels (section 7.7) le confirme. Pour autant, cette
+passerelle n'est pas la seule protection : si le stock change entre la vérification et la création, l'API
+transactionnelle d'UniShop renvoie 409 et le processus emprunte quand même la branche de refus. Ce cas est couvert
+par le test <code>conflitDeStockDetecteParLApiApresLaPasserelleEstRefuse</code>.
+</p>
+
+<h2 id="produit-introuvable">7.4 Scénario produit introuvable</h2>
+<p>
+Avec le scénario « Produit introuvable » (produit n°99), l'activité <code>verifierProduit</code> reçoit un 404
+de l'API UniShop. Le délégué positionne <code>produitExiste = false</code> et la passerelle <code>gwProduit</code>
+dirige l'instance vers <code>finProduitIntrouvable</code>. Le processus se termine en 14 ms avec le statut
+<code>PRODUIT_INTROUVABLE</code>, sans aucune création de commande. Seul un <code>GET /api/produits/99</code> a
+été émis.
+</p>
+<figure class="capture">
+  <img src="captures/09_scenario_produit_introuvable.png" alt="Scénario produit introuvable dans la console">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 12.</span> Scénario produit introuvable : HTTP 200, statut PRODUIT_INTROUVABLE, message « Produit introuvable : id 99. », durée 14 ms.</p>
+
+<h2 id="service-indisponible">7.5 Scénario service indisponible</h2>
+<p>
+Pour démontrer le chemin d'erreur technique, j'ai arrêté volontairement l'API UniShop (port 8083) puis lancé
+une commande avec <code>curl</code>. L'orchestrateur reste disponible : son contrôle de santé indique
+<code>unishopDisponible=false</code> et « Service UniShop injoignable. ». Le <code>POST
+/api/orchestration/commandes</code> renvoie un HTTP 503 avec le statut <code>SERVICE_INDISPONIBLE</code>, le
+motif <code>SERVICE_INDISPONIBLE</code> et le message « Le service UniShop est injoignable (Connection refused:
+getsockopt). ».
+</p>
+<figure class="capture">
+  <img src="captures/17_curl_service_indisponible.png" alt="Appel curl pendant la panne de l'API UniShop">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 13.</span> Panne réelle de l'API UniShop : santé à indisponible, POST d'orchestration en HTTP 503, trace BPMN <code>debutCommande -> verifierProduit -> errServiceProduit -> finServiceIndisponible</code> en 17 ms.</p>
+<p>
+Dans la console, la pastille passe à « UniShop indisponible » et la trace montre l'activité
+<code>verifierProduit</code> suivie de l'événement d'erreur borné <code>errServiceProduit</code> puis de la fin
+<code>finServiceIndisponible</code>. Aucune instance ne reste bloquée en erreur et aucune commande n'est créée.
+J'ai ensuite redémarré l'API UniShop : la santé de l'orchestrateur est redevenue disponible et les scénarios
+suivants ont fonctionné normalement.
+</p>
+<figure class="capture">
+  <img src="captures/10_scenario_service_indisponible.png" alt="Scénario service indisponible dans la console">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 14.</span> Console après la panne : message « Le service UniShop est injoignable », instance en SERVICE_INDISPONIBLE et trace passant par <code>errServiceProduit</code> vers <code>finServiceIndisponible</code>.</p>
+
+<h2 id="historique">7.6 Historique, validation et API du moteur</h2>
+<p>
+Après les quatre scénarios, la console affiche l'historique complet des instances orchestrées, de la plus récente
+à la plus ancienne : service indisponible, produit introuvable, refus pour stock insuffisant et commande
+confirmée. Chaque ligne peut être cliquée pour réafficher le résultat et la trace correspondants.
+</p>
+<figure class="capture">
+  <img src="captures/12_console_historique_complet.png" alt="Historique complet dans la console">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 15.</span> Historique complet de la console après les quatre scénarios, avec le détail de la commande confirmée affiché : commande n°3, 49,90 TND, 215 ms et trace des 9 activités.</p>
+<p>
+J'ai également testé la validation de l'API d'orchestration avec un e-mail invalide et une quantité nulle. La
+réponse est un HTTP 400 au format normalisé, avec deux entrées dans <code>details</code> (les champs
+<code>email</code> et <code>quantite</code>). Aucun processus n'est démarré et aucun appel n'est envoyé à
+UniShop.
+</p>
+<figure class="capture">
+  <img src="captures/19_curl_validation_400.png" alt="Validation 400 de l'API d'orchestration">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 16.</span> Requête invalide envoyée à l'orchestrateur : HTTP 400, message « Un ou plusieurs champs sont invalides. » et détail pour les champs <code>email</code> et <code>quantite</code>.</p>
+<p>
+L'endpoint <code>GET /api/orchestration/instances?limite=10</code> retourne les mêmes informations sous forme
+JSON, avec les identifiants d'instance, les clés métier et les motifs de refus. La liste ci-dessous montre les
+quatre instances avec leurs durées respectives : 17 ms, 14 ms, 9 ms et 215 ms.
+</p>
+<figure class="capture">
+  <img src="captures/20_api_instances_historique.png" alt="Historique des instances via l'API d'orchestration">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 17.</span> Réponse de <code>GET /api/orchestration/instances?limite=10</code> : les quatre instances, leurs statuts, motifs, durées et identifiants Camunda.</p>
+<p>
+Enfin, j'ai interrogé directement l'API REST du moteur Camunda pour vérifier que l'historique est bien conservé
+par le moteur et pas seulement recalculé par l'application. La requête sur les instances terminées retourne les
+quatre instances au statut <code>COMPLETED</code>, avec leur clé métier et leur durée. La requête sur les
+activités de l'instance nominale retourne les neuf activités avec leur type BPMN, leur nom et leur durée.
+</p>
+<figure class="capture">
+  <img src="captures/22_camunda_rest_historique.png" alt="Historique Camunda interrogé en REST">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 18.</span> API REST du moteur Camunda : quatre instances terminées dans l'historique et détail des neuf activités de l'instance nominale (de <code>debutCommande</code> à <code>finConfirmee</code>).</p>
+
+<h2 id="journal">7.7 Journal des appels de services</h2>
+<p>
+Le journal applicatif de l'orchestrateur montre la médiation réalisée par l'adaptateur REST. Pour le scénario
+nominal, on lit successivement l'appel <code>GET /api/produits/2</code> (« produit 2 'Souris sans fil', prix
+49.90 TND, stock 38 »), l'appel <code>POST /api/commandes</code> (« commande n°3 créée, statut EN_ATTENTE,
+montant 49.90 TND »), l'appel <code>GET /api/commandes/3</code>, puis un nouvel appel <code>GET
+/api/produits/2</code> pour le stock restant. Pour le scénario stock insuffisant, seul le <code>GET</code> du
+produit apparaît. Pour la panne, l'orchestrateur journalise l'échec de connexion et la levée de l'erreur BPMN.
+</p>
+<figure class="capture">
+  <img src="captures/21_journal_orchestrateur.png" alt="Journal des appels de services de l'orchestrateur">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 19.</span> Extrait du journal de l'orchestrateur : appels <code>UniShopClient</code> et réponses d'UniShop pour les quatre scénarios, avec les messages de refus et de panne.</p>
+
+<h2 id="cockpit">7.8 Supervision avec Camunda Cockpit</h2>
+<p>
+Camunda Cockpit est accessible à l'adresse <code>http://localhost:8084/camunda/app/cockpit/default/</code>
+avec le compte administrateur <code>demo / demo</code> configuré pour l'évaluation. Le tableau de bord confirme
+qu'une définition de processus et un déploiement sont enregistrés, et qu'aucune instance n'est en cours ni en
+incident après les scénarios.
+</p>
+<figure class="capture">
+  <img src="captures/13_cockpit_tableau_bord.png" alt="Tableau de bord Camunda Cockpit">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 20.</span> Tableau de bord Camunda Cockpit : 1 définition de processus déployée, 1 déploiement, 0 instance en cours, 0 incident ouvert, 0 tâche humaine ouverte. Le bandeau supérieur est le message standard de Camunda invitant à migrer vers Camunda 8.</p>
+<p>
+La liste des processus présente la définition déployée avec son état (vert), zéro incident et son nom
+« Processus de commande UniShop ».
+</p>
+<figure class="capture">
+  <img src="captures/14_cockpit_processus.png" alt="Liste des processus dans Camunda Cockpit">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 21.</span> Liste des processus dans Cockpit : la définition <code>processus-commande-unishop</code> est déployée, sans incident.</p>
+<p>
+La vue du dépôt montre le déploiement automatique effectué par Spring Boot (<code>SpringAutoDeployment</code>),
+la ressource <code>processus-commande-unishop.bpmn</code> téléchargeable et le diagramme du processus avec ses
+activités, ses passerelles et ses événements. La définition déployée est unique : le motif de déploiement limité
+au dossier <code>bpmn/</code> a bien évité le double déploiement constaté lors des premiers essais.
+</p>
+<figure class="capture">
+  <img src="captures/16_cockpit_deploiement.png" alt="Dépôt et ressource BPMN dans Camunda Cockpit">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 22.</span> Dépôt Camunda Cockpit : déploiement <code>SpringAutoDeployment</code>, ressource <code>processus-commande-unishop.bpmn</code> version 1 et diagramme du processus.</p>
+<div class="note">
+<b>Remarque sur l'historique dans Cockpit :</b> dans cette configuration, lorsqu'on ouvre l'URL d'une instance
+déjà terminée, Cockpit redirige vers la définition du processus car la vue historique détaillée des instances
+n'est pas disponible. C'est pourquoi j'ai consulté l'historique des instances et des activités via l'API REST du
+moteur (figure 18) et via la console de l'orchestrateur (figure 15), qui s'appuient toutes deux sur les mêmes
+tables d'historique Camunda.
+</div>
+
+<!-- ================= 8. DIFFICULTES ================= -->
+<h1 id="difficultes">8. Difficultés rencontrées et solutions</h1>
+<table class="grid">
+  <thead><tr><th style="width:29%">Difficulté</th><th>Solution retenue</th></tr></thead>
+<tbody>
+<tr><td>Double déploiement du processus au démarrage</td><td>Le déploiement automatique de Camunda et le chargement des ressources se combinaient et créaient deux définitions. J'ai limité le motif à <code>classpath:/bpmn/*.bpmn</code> dans <code>application.yml</code> : une seule définition et un seul déploiement subsistent.</td></tr>
+<tr><td>Ordre de la trace non déterministe</td><td>Plusieurs activités partagent le même horodatage à la milliseconde. J'ai ajouté un tri secondaire par rang topologique calculé à partir du graphe BPMN, ce qui rend la trace stable et conforme au déroulement réel.</td></tr>
+<tr><td>Instance déjà terminée quand l'API répond</td><td>Les activités étant synchrones, l'instance n'existe plus dans le service d'exécution au moment de construire le résultat. J'ai activé l'historique complet et reconstruit le résultat depuis <code>HistoryService</code> (événement de fin, variables, activités).</td></tr>
+<tr><td>Distinguer un refus métier d'une panne</td><td>Le client REST traduit les codes HTTP en exceptions typées. Les délégués transforment les refus en variables BPMN et les pannes en <code>BpmnError</code>, interceptée par les événements d'erreur bornés. Résultat : HTTP 200 pour un refus, HTTP 503 pour une panne.</td></tr>
+<tr><td>Conflit de stock entre la vérification et la création</td><td>La passerelle stock est un contrôle rapide, pas une garantie. Si l'API renvoie 409 au moment du <code>POST</code>, le délégué positionne <code>commandeCreee = false</code> et le processus passe quand même par <code>notifierRefus</code>. Un test dédié couvre ce cas.</td></tr>
+<tr><td>Accents mal affichés dans les journaux</td><td>La console Windows n'est pas en UTF-8 par défaut. J'ai forcé l'encodage des journaux dans <code>application.yml</code> (<code>logging.charset.console/file: UTF-8</code>) et vérifié les réponses JSON ainsi que Swagger.</td></tr>
+<tr><td>Tester sans dépendre de l'API réelle</td><td>Les tests d'intégration utilisent un stub HTTP local qui simule les réponses et enregistre les appels. Ils vérifient le résultat, la trace et les appels émis, sans base MySQL et sans l'évaluation 2 lancée.</td></tr>
+<tr><td>Captures de l'historique Camunda</td><td>La vue historique d'une instance terminée n'étant pas disponible dans Cockpit pour cette configuration, j'ai utilisé l'API REST <code>/engine-rest/history</code> et la console, toutes deux alimentées par le même historique.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 12. Difficultés rencontrées et solutions.</p>
+
+<!-- ================= 9. BILAN ================= -->
+<h1 id="bilan">9. Bilan et lien avec le cours</h1>
+<p>
+Cette évaluation m'a permis de mettre en pratique la partie du cours consacrée aux architectures orientées
+services. J'ai vérifié qu'un service Web n'est pas seulement un endpoint HTTP : c'est un composant avec un
+contrat, une autonomie et une responsabilité propres. L'API UniShop de l'évaluation 2, une fois stabilisée, a pu
+être réutilisée telle quelle dans un nouveau scénario métier, sans modifier son code ni sa base.
+</p>
+<p>
+Le cours présente aussi la composition de services et la différence entre orchestration et chorégraphie. Le
+choix d'un moteur BPMN 2.0 comme Camunda illustre concretement l'orchestration : le processus est un artefact
+lisible, versionné et exécutable, qui pilote les appels, porte les décisions et trace chaque étape. Les
+événements d'erreur bornés montrent comment un modèle BPMN peut traiter les pannes sans code de secours dispersé
+dans les activités.
+</p>
+<p>
+Les résultats obtenus sont conformes aux attentes : un processus unique et exécutable, cinq activités de service
+reliées à trois opérations REST réelles, cinq issues fonctionnelles, trois chemins d'erreur techniques, 13 tests
+d'intégration réussis et quatre scénarios réels exécutés contre l'API UniShop avec des preuves dans l'historique
+Camunda, les journaux et la base de données.
+</p>
+<p>
+J'ai aussi identifié les limites de la solution, qui ouvrent naturellement sur la suite :
+</p>
+<ul>
+  <li><b>Point central</b> : l'orchestrateur reste un composant unique dont dépend le déroulement des commandes ;
+      en contrepartie, il centralise la logique d'orchestration et la supervision ;</li>
+  <li><b>Idempotence</b> : si le <code>POST /api/commandes</code> réussit côté UniShop mais que la réponse dépasse
+      le délai de lecture, l'orchestrateur conclura à une panne alors que la commande existe. Une clé
+      d'idempotence transmise au service serait nécessaire en production ;</li>
+  <li><b>Résilience</b> : les délais sont configurables, mais il n'y a ni nouvelle tentative, ni disjoncteur, ni
+      file d'attente pour les pannes prolongées ;</li>
+  <li><b>Notifications simulées</b> : la notification est enregistrée dans le processus ; un connecteur SMTP ou un
+      service de messagerie pourrait être branché plus tard ;</li>
+  <li><b>Sécurité</b> : l'API d'orchestration et Cockpit restent sans authentification métier dans ce cadre
+      pédagogique ;</li>
+  <li><b>Affichage mineur</b> : dans la console, la ligne d'historique d'un produit introuvable affiche un tiret
+      à la place du nom du produit, car le nom n'est pas disponible lorsque le produit n'existe pas. C'est un
+      simple point cosmétique à améliorer.</li>
+</ul>
+<p>
+Dans la perspective de l'évaluation 4, la décomposition en microservices pourra répartir les responsabilités
+aujourd'hui portées par l'API UniShop (produits, commandes, stock) en services indépendants. Le processus BPMN et
+le client REST resteraient un moyen efficace de coordonner ces services, avec des mécanismes de résilience et
+d'idempotence adaptés.
+</p>
+
+<!-- ================= 10. CONCLUSION ================= -->
+<h1 id="conclusion">10. Conclusion</h1>
+<p>
+L'évaluation 3 m'a fait passer d'une API REST exposée à un véritable scénario métier orchestré. Le processus
+BPMN 2.0 <code>processus-commande-unishop</code> décrit de façon lisible la vérification du produit, le contrôle
+du stock, la création de la commande, sa vérification et la notification du client, tout en isolant les refus
+métier et les pannes techniques. Les services Web de l'évaluation 2 sont consommés à travers un adaptateur REST
+unique, ce qui respecte les principes SOA de contrat, d'autonomie, d'abstraction et de faible couplage.
+</p>
+<p>
+Les tests automatisés et la démonstration réelle avec MariaDB, l'API UniShop et Camunda Cockpit montrent que le
+processus fonctionne de bout en bout, y compris lorsque le service est arrêté. L'orchestrateur apporte la
+traçabilité, la supervision et la gestion homogène des erreurs, sans se substituer au métier des services. Le
+rapport, les captures, les journaux et le projet sont disponibles dans le dossier <code>evaluation-3/</code> du
+dépôt GitHub.
+</p>
+
+<!-- ================= ANNEXE ================= -->
+<h1 id="annexe">Annexe : dépôt, relance et index des captures</h1>
+
+<h2>A.1 Dépôt GitHub</h2>
+<div class="repo">
+<b>Dépôt :</b> https://github.com/ranimkoubaa/unishop-evaluations<br>
+<b>Dossier de l'évaluation :</b> <code>evaluation-3/</code><br>
+<b>Contenu :</b> projet <code>UniShop_Orchestrateur_BPMN</code> (code, BPMN, configuration, tests), JAR exécutable,
+rapport PDF et DOCX, captures et journaux. Les dossiers <code>evaluation-1/</code> et <code>evaluation-2/</code>
+sont conservés dans le même dépôt.
+</div>
+
+<h2>A.2 Relancer l'application</h2>
+<p>
+La démonstration suppose MariaDB avec la base <code>unishop_db</code>, l'API REST de l'évaluation 2 sur le port
+8083 et l'orchestrateur sur le port 8084.
+</p>
+<pre><code># 1. API REST UniShop (évaluation 2)
+cd "Evaluation 2/UniShop_REST"
+java -jar target/unishop-rest-2.0.0.jar
+
+# 2. Orchestrateur BPMN (évaluation 3)
+cd "Evaluation 3/UniShop_Orchestrateur_BPMN"
+mvn -B clean package
+java -jar target/unishop-orchestrateur-bpmn-3.0.0.jar
+
+# 3. Points d'accès
+# Console          : http://localhost:8084/console.html
+# Swagger          : http://localhost:8084/swagger-ui.html
+# REST orchestration : http://localhost:8084/api/orchestration/processus
+# Moteur Camunda   : http://localhost:8084/engine-rest/engine
+# Cockpit          : http://localhost:8084/camunda/app/cockpit/default/  (demo / demo)
+
+# 4. Exemple de lancement en ligne de commande
+curl -X POST http://localhost:8084/api/orchestration/commandes ^
+  -H "Content-Type: application/json" ^
+  -d "{\"produitId\":2,\"nom\":\"Ranim Koubaa\",\"email\":\"ranim.koubaa@example.tn\",\"quantite\":1}"</code></pre>
+<p>
+Le port et l'URL d'UniShop peuvent être adaptés dans <code>src/main/resources/application.yml</code>. La base H2
+du moteur se trouve dans <code>./data/camunda-db</code> ; la supprimer réinitialise l'historique et les
+déploiements.
+</p>
+
+<h2>A.3 Index des captures</h2>
+<table class="grid">
+  <thead><tr><th style="width:8%">N°</th><th style="width:41%">Fichier</th><th>Contenu</th></tr></thead>
+<tbody>
+<tr><td class="c">01</td><td><code>01_tests_maven.png</code></td><td>13 tests Maven réussis sur l'état final du code.</td></tr>
+<tr><td class="c">02</td><td><code>02_demarrage_orchestrateur.png</code></td><td>Démarrage réel de l'orchestrateur sur le port 8084.</td></tr>
+<tr><td class="c">03</td><td><code>03_moteur_camunda_engine_rest.png</code></td><td>Moteur Camunda et processus déployé en REST.</td></tr>
+<tr><td class="c">04</td><td><code>04_stock_uni_shop_avant.png</code></td><td>Stock et commandes d'UniShop avant les scénarios.</td></tr>
+<tr><td class="c">05</td><td><code>05_swagger_unishop.png</code></td><td>Swagger UI de l'API UniShop.</td></tr>
+<tr><td class="c">06</td><td><code>06_console_accueil.png</code></td><td>Console d'orchestration à l'ouverture.</td></tr>
+<tr><td class="c">07</td><td><code>07_scenario_nominal.png</code></td><td>Scénario nominal : commande confirmée et trace.</td></tr>
+<tr><td class="c">08</td><td><code>08_scenario_stock_insuffisant.png</code></td><td>Scénario stock insuffisant : commande refusée.</td></tr>
+<tr><td class="c">09</td><td><code>09_scenario_produit_introuvable.png</code></td><td>Scénario produit introuvable.</td></tr>
+<tr><td class="c">10</td><td><code>10_scenario_service_indisponible.png</code></td><td>Console après la panne de l'API UniShop.</td></tr>
+<tr><td class="c">11</td><td><code>11_swagger_orchestrateur.png</code></td><td>Swagger UI de l'orchestrateur BPMN.</td></tr>
+<tr><td class="c">12</td><td><code>12_console_historique_complet.png</code></td><td>Historique complet de la console après les scénarios.</td></tr>
+<tr><td class="c">13</td><td><code>13_cockpit_tableau_bord.png</code></td><td>Tableau de bord Camunda Cockpit.</td></tr>
+<tr><td class="c">14</td><td><code>14_cockpit_processus.png</code></td><td>Liste des processus dans Camunda Cockpit.</td></tr>
+<tr><td class="c">15</td><td><code>15_cockpit_diagramme_bpmn.png</code></td><td>Diagramme BPMN du processus déployé.</td></tr>
+<tr><td class="c">16</td><td><code>16_cockpit_deploiement.png</code></td><td>Dépôt, ressource BPMN et diagramme dans Cockpit.</td></tr>
+<tr><td class="c">17</td><td><code>17_curl_service_indisponible.png</code></td><td>POST en échec pendant la panne : HTTP 503 et trace d'erreur.</td></tr>
+<tr><td class="c">18</td><td><code>18_verification_commande_stock.png</code></td><td>Commande n°3 et stock restant dans UniShop.</td></tr>
+<tr><td class="c">19</td><td><code>19_curl_validation_400.png</code></td><td>Validation de l'orchestrateur : HTTP 400 détaillé.</td></tr>
+<tr><td class="c">20</td><td><code>20_api_instances_historique.png</code></td><td>Instances orchestrées vues par l'API.</td></tr>
+<tr><td class="c">21</td><td><code>21_journal_orchestrateur.png</code></td><td>Journal des appels de services de l'orchestrateur.</td></tr>
+<tr><td class="c">22</td><td><code>22_camunda_rest_historique.png</code></td><td>Historique des instances et activités via l'API Camunda.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 13. Index des 22 captures réelles du dossier <code>captures/</code>.</p>
+<p>
+Les journaux complets utilisés pour ce rapport sont dans le dossier <code>logs/</code> :
+<code>orchestrateur-2026-12-18.log</code>, <code>unishop-rest-2026-12-18.log</code> et
+<code>tests-maven-2026-12-18.log</code>.
+</p>
+
+</body>
+</html>

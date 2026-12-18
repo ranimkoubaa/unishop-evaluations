@@ -1,0 +1,157 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< tn.unishop:unishop-orchestrateur-bpmn >----------------
+[INFO] Building UniShop Orchestrateur BPMN 3.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ unishop-orchestrateur-bpmn ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ unishop-orchestrateur-bpmn ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ unishop-orchestrateur-bpmn ---
+[INFO] skip non existing resourceDirectory D:\iit\2eme\architecture\Evaluations\Evaluation 3\UniShop_Orchestrateur_BPMN\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ unishop-orchestrateur-bpmn ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ unishop-orchestrateur-bpmn ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tn.unishop.orchestrateur.OrchestrateurIntegrationTest
+02:36:49.170 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.unishop.orchestrateur.OrchestrateurIntegrationTest]: OrchestrateurIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+02:36:49.275 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.unishop.orchestrateur.OrchestrateurApplication for test class tn.unishop.orchestrateur.OrchestrateurIntegrationTest
+
+ ____                                 _         ____  _       _    __                      
+/ ___| __ _ _ __ ___  _   _ _ __   __| | __ _  |  _ \| | __ _| |_ / _| ___  _ __ _ __ ___  
+| |   / _` | '_ ` _ \| | | | '_ \ / _` |/ _` | | |_) | |/ _` | __| |_ / _ \| '__| '_ ` _ \ 
+| |__| (_| | | | | | | |_| | | | | (_| | (_| | |  __/| | (_| | |_|  _| (_) | |  | | | | | |
+\____/\__,_|_| |_| |_|\__,_|_| |_|\__,_|\__,_| |_|   |_|\__,_|\__|_|  \___/|_|  |_| |_| |_|
+
+  Spring-Boot:  (v3.5.6)
+  Camunda Platform: (v7.24.0)
+  Camunda Platform Spring Boot Starter: (v7.24.0)
+
+2026-12-18T02:36:49.716+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] t.u.o.OrchestrateurIntegrationTest       : Starting OrchestrateurIntegrationTest using Java 21.0.11 with PID 26956 (started by pc in D:\iit\2eme\architecture\Evaluations\Evaluation 3\UniShop_Orchestrateur_BPMN)
+2026-12-18T02:36:49.717+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] t.u.o.OrchestrateurIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-18T02:36:51.059+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-18T02:36:51.072+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-18T02:36:51.073+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-12-18T02:36:51.133+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-18T02:36:51.134+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1400 ms
+2026-12-18T02:36:51.159+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] .c.b.s.b.s.r.CamundaJerseyResourceConfig : Configuring camunda rest api.
+2026-12-18T02:36:51.178+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] .c.b.s.b.s.r.CamundaJerseyResourceConfig : Finished configuring camunda rest api.
+2026-12-18T02:36:51.681+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.spring.boot              : STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2026-12-18T02:36:51.749+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.cfg               : ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, camundaDeploymentConfiguration, createAdminUserConfiguration, failedJobConfiguration, CreateFilterConfiguration[filterName=All tasks], eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2026-12-18T02:36:51.755+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.spring.boot              : STARTER-SB021 Auto-Deploying resources: [file [D:\iit\2eme\architecture\Evaluations\Evaluation 3\UniShop_Orchestrateur_BPMN\target\classes\bpmn\processus-commande-unishop.bpmn]]
+2026-12-18T02:36:51.759+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.c.b.s.b.s.event.EventPublisherPlugin   : EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2026-12-18T02:36:51.760+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.c.b.s.b.s.event.EventPublisherPlugin   : EVENTING-003: Task events will be published as Spring Events.
+2026-12-18T02:36:51.760+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.c.b.s.b.s.event.EventPublisherPlugin   : EVENTING-005: Execution events will be published as Spring Events.
+2026-12-18T02:36:51.760+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.c.b.s.b.s.event.EventPublisherPlugin   : EVENTING-009: Listeners will not be invoked if a skipCustomListeners API parameter is set to true by user.
+2026-12-18T02:36:51.766+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.c.b.s.b.s.event.EventPublisherPlugin   : EVENTING-007: History events will be published as Spring events.
+2026-12-18T02:36:51.926+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-18T02:36:52.094+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:unishop-eval3-test user=SA
+2026-12-18T02:36:52.097+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-18T02:36:53.415+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03016 Performing database operation 'create' on component 'engine' with resource 'org/camunda/bpm/engine/db/create/activiti.h2.create.engine.sql'
+2026-12-18T02:36:53.441+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03016 Performing database operation 'create' on component 'history' with resource 'org/camunda/bpm/engine/db/create/activiti.h2.create.history.sql'
+2026-12-18T02:36:53.448+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03016 Performing database operation 'create' on component 'identity' with resource 'org/camunda/bpm/engine/db/create/activiti.h2.create.identity.sql'
+2026-12-18T02:36:53.457+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03016 Performing database operation 'create' on component 'case.engine' with resource 'org/camunda/bpm/engine/db/create/activiti.h2.create.case.engine.sql'
+2026-12-18T02:36:53.460+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03016 Performing database operation 'create' on component 'case.history' with resource 'org/camunda/bpm/engine/db/create/activiti.h2.create.case.history.sql'
+2026-12-18T02:36:53.463+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03016 Performing database operation 'create' on component 'decision.engine' with resource 'org/camunda/bpm/engine/db/create/activiti.h2.create.decision.engine.sql'
+2026-12-18T02:36:53.468+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03016 Performing database operation 'create' on component 'decision.history' with resource 'org/camunda/bpm/engine/db/create/activiti.h2.create.decision.history.sql'
+2026-12-18T02:36:53.490+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03067 No history level property found in database
+2026-12-18T02:36:53.493+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.persistence       : ENGINE-03065 Creating historyLevel property in database for level: HistoryLevelFull(name=full, id=3)
+2026-12-18T02:36:53.509+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine                   : ENGINE-00001 Process Engine default created.
+2026-12-18T02:36:53.637+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.spring.boot              : STARTER-SB015 Create initial filter: id=80f4262b-fa83-11f1-8728-bceca044c0b8 name=All tasks
+2026-12-18T02:36:53.958+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-18T02:36:54.167+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.c.b.s.b.s.w.f.LazyInitRegistration     : lazy initialized org.camunda.bpm.spring.boot.starter.webapp.filter.LazyProcessEnginesFilter@5a4c98d7
+2026-12-18T02:36:54.228+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.c.b.s.b.s.w.f.LazyInitRegistration     : lazy initialized org.camunda.bpm.spring.boot.starter.webapp.filter.LazySecurityFilter@15586843
+2026-12-18T02:36:54.313+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:unishop-eval3-test'
+2026-12-18T02:36:54.396+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 60766 (http) with context path '/'
+2026-12-18T02:36:54.405+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] t.u.o.OrchestrateurIntegrationTest       : Started OrchestrateurIntegrationTest in 4.992 seconds (process running for 5.834)
+2026-12-18T02:36:54.410+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [           main] org.camunda.bpm.engine.jobexecutor       : ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2026-12-18T02:36:54.412+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [ingJobExecutor]] org.camunda.bpm.engine.jobexecutor       : ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\DEV\SOA\outils\Maven\depot_local\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-18T02:36:55.010+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18T02:36:55.010+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-18T02:36:55.011+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-18T02:36:55.162+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:55.200+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 2 'Souris sans fil', prix 49.90 TND, stock 38
+2026-12-18T02:36:55.201+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] t.u.o.delegate.VerifierProduitDelegate   : [81d892bf-fa83-11f1-8728-bceca044c0b8] Produit 2 trouvé : Souris sans fil (stock 38, total attendu 49.90 TND)
+2026-12-18T02:36:55.207+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : POST /api/commandes (produit 2, quantité 1)
+2026-12-18T02:36:55.224+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] t.u.orchestrateur.client.UniShopClient   : Le service Web UniShop a répondu 503 sur POST /api/commandes : La base de données est momentanément indisponible.
+2026-12-18T02:36:55.226+01:00 ERROR 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-1] t.u.o.delegate.CreerCommandeDelegate     : [81d892bf-fa83-11f1-8728-bceca044c0b8] Service indisponible pendant la création de la commande : Le service UniShop a répondu en erreur (HTTP 503) : La base de données est momentanément indisponible.
+2026-12-18T02:36:55.606+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:55.609+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 2 'Souris sans fil', prix 49.90 TND, stock 38
+2026-12-18T02:36:55.609+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.o.delegate.VerifierProduitDelegate   : [8220bf74-fa83-11f1-8728-bceca044c0b8] Produit 2 trouvé : Souris sans fil (stock 38, total attendu 99.80 TND)
+2026-12-18T02:36:55.611+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : POST /api/commandes (produit 2, quantité 2)
+2026-12-18T02:36:55.622+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : commande n°101 créée, statut EN_ATTENTE, montant 99.80 TND
+2026-12-18T02:36:55.623+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.o.delegate.CreerCommandeDelegate     : [8220bf74-fa83-11f1-8728-bceca044c0b8] Commande n°101 créée par le service UniShop pour 99.80 TND
+2026-12-18T02:36:55.624+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/commandes/101
+2026-12-18T02:36:55.626+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : commande n°101 retrouvée, statut EN_ATTENTE, montant 99.80 TND
+2026-12-18T02:36:55.626+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:55.628+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 2 'Souris sans fil', prix 49.90 TND, stock 36
+2026-12-18T02:36:55.628+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.o.delegate.VerifierCommandeDelegate  : [8220bf74-fa83-11f1-8728-bceca044c0b8] Commande n°101 vérifiée (statut EN_ATTENTE, montant 99.80 TND, cohérence true, stock restant du produit 2 : 36)
+2026-12-18T02:36:55.629+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.o.delegate.NotifierClientDelegate    : [8220bf74-fa83-11f1-8728-bceca044c0b8] Notification simulée : Confirmation envoyée à Ranim Koubaa (ranim.koubaa@example.tn) pour la commande n°101 d'un montant de 99.80 TND.
+2026-12-18T02:36:55.672+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:55.673+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 2 'Souris sans fil', prix 49.90 TND, stock 38
+2026-12-18T02:36:55.675+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.o.delegate.VerifierProduitDelegate   : [822ad1ca-fa83-11f1-8728-bceca044c0b8] Produit 2 trouvé : Souris sans fil (stock 38, total attendu 49.90 TND)
+2026-12-18T02:36:55.676+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : POST /api/commandes (produit 2, quantité 1)
+2026-12-18T02:36:55.679+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : commande n°101 créée, statut EN_ATTENTE, montant 49.90 TND
+2026-12-18T02:36:55.680+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.o.delegate.CreerCommandeDelegate     : [822ad1ca-fa83-11f1-8728-bceca044c0b8] Commande n°101 créée par le service UniShop pour 49.90 TND
+2026-12-18T02:36:55.680+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/commandes/101
+2026-12-18T02:36:55.683+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Le service Web UniShop a répondu 503 sur GET /api/commandes/101 : La base de données est momentanément indisponible.
+2026-12-18T02:36:55.683+01:00 ERROR 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.o.delegate.VerifierCommandeDelegate  : [822ad1ca-fa83-11f1-8728-bceca044c0b8] Service indisponible pendant la vérification de la commande : Le service UniShop a répondu en erreur (HTTP 503) : La base de données est momentanément indisponible.
+2026-12-18T02:36:56.188+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-7] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 406 ms
+2026-12-18T02:36:56.215+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-8] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/1
+2026-12-18T02:36:56.216+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-8] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 1 'Ordinateur portable', prix 1899.00 TND, stock 12
+2026-12-18T02:36:56.217+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-8] t.u.o.delegate.VerifierProduitDelegate   : [827dacec-fa83-11f1-8728-bceca044c0b8] Produit 1 trouvé : Ordinateur portable (stock 12, total attendu 1897101.00 TND)
+2026-12-18T02:36:56.219+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-8] t.u.o.delegate.NotifierRefusDelegate     : [827dacec-fa83-11f1-8728-bceca044c0b8] Notification simulée : Refus notifié à Amélie Élève (amelie.eleve@example.tn) : Stock insuffisant pour 'Ordinateur portable' : quantité demandée 999, stock disponible 12.
+2026-12-18T02:36:56.286+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/99
+2026-12-18T02:36:56.292+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.orchestrateur.client.UniShopClient   : Le service Web UniShop a répondu 404 sur GET /api/produits/99 : Produit introuvable : id 99.
+2026-12-18T02:36:56.293+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-3] t.u.o.delegate.VerifierProduitDelegate   : [8288a98e-fa83-11f1-8728-bceca044c0b8] Produit 99 introuvable : Produit introuvable : id 99.
+2026-12-18T02:36:56.321+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:56.323+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.orchestrateur.client.UniShopClient   : Le service Web UniShop a répondu 503 sur GET /api/produits/2 : La base de données est momentanément indisponible.
+2026-12-18T02:36:56.324+01:00 ERROR 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-2] t.u.o.delegate.VerifierProduitDelegate   : [828e00d2-fa83-11f1-8728-bceca044c0b8] Service indisponible pendant la vérification du produit : Le service UniShop a répondu en erreur (HTTP 503) : La base de données est momentanément indisponible.
+2026-12-18T02:36:56.350+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-4] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:56.351+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-4] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 2 'Souris sans fil', prix 49.90 TND, stock 38
+2026-12-18T02:36:56.352+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-4] t.u.o.delegate.VerifierProduitDelegate   : [829246a6-fa83-11f1-8728-bceca044c0b8] Produit 2 trouvé : Souris sans fil (stock 38, total attendu 99.80 TND)
+2026-12-18T02:36:56.353+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-4] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : POST /api/commandes (produit 2, quantité 2)
+2026-12-18T02:36:56.356+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-4] t.u.orchestrateur.client.UniShopClient   : Le service Web UniShop a répondu 409 sur POST /api/commandes : Stock insuffisant pour Souris sans fil : la dernière unité vient d'être réservée.
+2026-12-18T02:36:56.357+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-4] t.u.o.delegate.CreerCommandeDelegate     : [829246a6-fa83-11f1-8728-bceca044c0b8] Création refusée par UniShop (stock insuffisant) : Stock insuffisant pour Souris sans fil : la dernière unité vient d'être réservée.
+2026-12-18T02:36:56.358+01:00  WARN 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-4] t.u.o.delegate.NotifierRefusDelegate     : [829246a6-fa83-11f1-8728-bceca044c0b8] Notification simulée : Refus notifié à Ranim Koubaa (ranim.koubaa@example.tn) : Stock insuffisant pour Souris sans fil : la dernière unité vient d'être réservée.
+2026-12-18T02:36:56.395+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:56.397+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 2 'Souris sans fil', prix 49.90 TND, stock 38
+2026-12-18T02:36:56.398+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.o.delegate.VerifierProduitDelegate   : [8299239d-fa83-11f1-8728-bceca044c0b8] Produit 2 trouvé : Souris sans fil (stock 38, total attendu 49.90 TND)
+2026-12-18T02:36:56.399+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : POST /api/commandes (produit 2, quantité 1)
+2026-12-18T02:36:56.402+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : commande n°101 créée, statut EN_ATTENTE, montant 49.90 TND
+2026-12-18T02:36:56.403+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.o.delegate.CreerCommandeDelegate     : [8299239d-fa83-11f1-8728-bceca044c0b8] Commande n°101 créée par le service UniShop pour 49.90 TND
+2026-12-18T02:36:56.404+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/commandes/101
+2026-12-18T02:36:56.405+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : commande n°101 retrouvée, statut EN_ATTENTE, montant 49.90 TND
+2026-12-18T02:36:56.405+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Appel du service Web UniShop : GET /api/produits/2
+2026-12-18T02:36:56.406+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.orchestrateur.client.UniShopClient   : Réponse UniShop : produit 2 'Souris sans fil', prix 49.90 TND, stock 37
+2026-12-18T02:36:56.407+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.o.delegate.VerifierCommandeDelegate  : [8299239d-fa83-11f1-8728-bceca044c0b8] Commande n°101 vérifiée (statut EN_ATTENTE, montant 49.90 TND, cohérence true, stock restant du produit 2 : 37)
+2026-12-18T02:36:56.407+01:00  INFO 26956 --- [unishop-orchestrateur-bpmn] [o-auto-1-exec-5] t.u.o.delegate.NotifierClientDelegate    : [8299239d-fa83-11f1-8728-bceca044c0b8] Notification simulée : Confirmation envoyée à Ranim Koubaa (ranim.koubaa@example.tn) pour la commande n°101 d'un montant de 49.90 TND.
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.415 s -- in tn.unishop.orchestrateur.OrchestrateurIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.318 s
+[INFO] Finished at: 2026-12-18T02:36:57+01:00
+[INFO] ------------------------------------------------------------------------

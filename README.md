@@ -104,6 +104,49 @@ java -jar target/unishop-rest-2.0.0.jar
 # Catalogue JSON :   http://localhost:8083/api/produits
 ```
 
+## Évaluation 3 : architecture orientée services et orchestration BPMN de UniShop
+
+L'API REST de l'évaluation 2 est réutilisée telle quelle comme fournisseur de services Web. Un orchestrateur
+Spring Boot embarque **Camunda Platform 7.24.0** et exécute le processus BPMN 2.0 exécutable
+`processus-commande-unishop` : vérification du produit, contrôle du stock, création de la commande, vérification
+et notification, avec passerelles exclusives et événements d'erreur bornés vers `finServiceIndisponible`. Un
+client REST unique (`UniShopClient`) médiatise les appels et distingue les refus métier (404, 409, 400) des
+pannes techniques (5xx, timeout, connexion refusée). Le projet inclut une console d'orchestration, une API
+documentée avec OpenAPI, 13 tests d'intégration avec un stub HTTP local et une démonstration réelle avec Camunda
+Cockpit.
+
+### Livrables
+
+| Élément | Chemin |
+| --- | --- |
+| Rapport (PDF) | [`evaluation-3/compte-rendu/Compte_Rendu_Evaluation3_Orchestration_BPMN_UniShop_Ranim_Koubaa.pdf`](evaluation-3/compte-rendu/Compte_Rendu_Evaluation3_Orchestration_BPMN_UniShop_Ranim_Koubaa.pdf) |
+| Rapport (DOCX) | [`evaluation-3/compte-rendu/Compte_Rendu_Evaluation3_Orchestration_BPMN_UniShop_Ranim_Koubaa.docx`](evaluation-3/compte-rendu/Compte_Rendu_Evaluation3_Orchestration_BPMN_UniShop_Ranim_Koubaa.docx) |
+| Rapport (source HTML) | [`evaluation-3/compte-rendu/compte_rendu_evaluation3_Ranim_Koubaa.html`](evaluation-3/compte-rendu/compte_rendu_evaluation3_Ranim_Koubaa.html) |
+| Captures (22 images) | [`evaluation-3/compte-rendu/captures/`](evaluation-3/compte-rendu/captures/) |
+| Journaux | [`evaluation-3/compte-rendu/logs/`](evaluation-3/compte-rendu/logs/) |
+| Sources de l'orchestrateur | [`evaluation-3/UniShop_Orchestrateur_BPMN/`](evaluation-3/UniShop_Orchestrateur_BPMN/) |
+| JAR exécutable | [`evaluation-3/UniShop_Orchestrateur_BPMN/target/unishop-orchestrateur-bpmn-3.0.0.jar`](evaluation-3/UniShop_Orchestrateur_BPMN/target/unishop-orchestrateur-bpmn-3.0.0.jar) |
+
+Le détail du processus BPMN, des endpoints, des tests et la correspondance entre les captures et les figures du
+rapport sont décrits dans [`evaluation-3/README.md`](evaluation-3/README.md).
+
+### Lancer l'orchestrateur
+
+```bash
+# 1. Démarrer l'API UniShop (évaluation 2) sur le port 8083
+cd evaluation-2/UniShop_REST
+java -jar target/unishop-rest-2.0.0.jar
+
+# 2. Construire, tester et démarrer l'orchestrateur sur le port 8084
+cd evaluation-3/UniShop_Orchestrateur_BPMN
+mvn clean test
+java -jar target/unishop-orchestrateur-bpmn-3.0.0.jar
+
+# Console d'orchestration : http://localhost:8084/console.html
+# Swagger UI :              http://localhost:8084/swagger-ui.html
+# Camunda Cockpit :         http://localhost:8084/camunda/app/cockpit/default/  (demo / demo)
+```
+
 ## Évaluations suivantes
 
 Les prochaines évaluations seront ajoutées dans ce dépôt au fur et à mesure.

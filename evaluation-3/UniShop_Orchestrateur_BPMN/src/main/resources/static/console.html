@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>UniShop · Orchestrateur SOA BPMN</title>
+    <style>
+        :root {
+            --fond: #eef2f8;
+            --carte: #ffffff;
+            --encre: #14213d;
+            --texte: #33415c;
+            --discret: #6b7a99;
+            --bord: #dbe3f0;
+            --accent: #1d4ed8;
+            --accent-fonce: #16368f;
+            --accent-clair: #e8efff;
+            --vert: #0f7a4f;
+            --vert-clair: #e5f6ee;
+            --rouge: #b42318;
+            --rouge-clair: #fdecea;
+            --orange: #b54708;
+            --orange-clair: #fff4e5;
+            --mono: "Cascadia Code", "Consolas", "Courier New", monospace;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+            background: var(--fond);
+            color: var(--texte);
+            font-size: 14px;
+            line-height: 1.45;
+        }
+        .bandeau {
+            background: linear-gradient(120deg, #12224a 0%, #1d3f8f 55%, #2563eb 100%);
+            color: #ffffff;
+            padding: 20px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .marque { display: flex; align-items: center; gap: 14px; }
+        .logo {
+            width: 46px; height: 46px; border-radius: 12px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; font-weight: 700; letter-spacing: 0.5px;
+        }
+        .marque h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: 0.2px; }
+        .marque p { margin: 2px 0 0; font-size: 12.5px; color: #c9d8ff; }
+        .liens { display: flex; gap: 8px; flex-wrap: wrap; }
+        .liens a {
+            color: #ffffff; text-decoration: none; font-size: 12.5px;
+            padding: 8px 13px; border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: background 0.15s ease;
+        }
+        .liens a:hover { background: rgba(255, 255, 255, 0.24); }
+        main { max-width: 1240px; margin: 0 auto; padding: 24px 28px 36px; }
+        .presentation {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 20px; flex-wrap: wrap; margin-bottom: 20px;
+        }
+        .presentation h2 { margin: 0 0 4px; font-size: 18px; color: var(--encre); font-weight: 600; }
+        .presentation p { margin: 0; font-size: 13px; color: var(--discret); max-width: 760px; }
+        .pastille {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px; border-radius: 999px;
+            font-size: 12.5px; font-weight: 600;
+            background: #e9edf5; color: var(--discret);
+            border: 1px solid var(--bord);
+        }
+        .pastille::before {
+            content: ""; width: 8px; height: 8px; border-radius: 50%;
+            background: currentColor;
+        }
+        .pastille.ok { background: var(--vert-clair); color: var(--vert); border-color: #bfe6d3; }
+        .pastille.panne { background: var(--rouge-clair); color: var(--rouge); border-color: #f3c4bd; }
+        .grille {
+            display: grid; grid-template-columns: 1.02fr 0.98fr;
+            gap: 20px; align-items: start;
+        }
+        .carte {
+            background: var(--carte); border: 1px solid var(--bord);
+            border-radius: 14px; padding: 20px 22px;
+            box-shadow: 0 8px 22px rgba(20, 33, 61, 0.06);
+        }
+        .carte h2 { margin: 0 0 6px; font-size: 16px; color: var(--encre); font-weight: 600; }
+        .aide { margin: 0 0 14px; font-size: 12.5px; color: var(--discret); }
+        .scenarios {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            margin-bottom: 16px;
+        }
+        .scenario {
+            text-align: left; cursor: pointer;
+            border: 1px solid var(--bord); border-radius: 10px;
+            background: #f8faff; padding: 10px 12px;
+            display: flex; flex-direction: column; gap: 2px;
+            font-family: inherit; color: var(--texte);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+        }
+        .scenario strong { font-size: 13px; color: var(--encre); font-weight: 600; }
+        .scenario span { font-size: 11.5px; color: var(--discret); }
+        .scenario:hover { border-color: #9db7ee; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12); }
+        .scenario:active { transform: translateY(1px); }
+        .scenario:disabled { opacity: 0.55; cursor: wait; }
+        form .champs {
+            display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .champ { display: flex; flex-direction: column; gap: 4px; }
+        .champ.plein { grid-column: 1 / -1; }
+        .champ label { font-size: 11.5px; font-weight: 600; color: var(--discret); text-transform: uppercase; letter-spacing: 0.4px; }
+        .champ input {
+            border: 1px solid var(--bord); border-radius: 8px;
+            padding: 9px 11px; font-size: 13.5px; font-family: inherit;
+            color: var(--encre); background: #ffffff; outline: none;
+        }
+        .champ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+        .principal {
+            width: 100%; cursor: pointer;
+            background: var(--accent); color: #ffffff;
+            border: none; border-radius: 9px;
+            padding: 11px 16px; font-size: 14px; font-weight: 600;
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+        .principal:hover { background: var(--accent-fonce); }
+        .principal:disabled { opacity: 0.6; cursor: wait; }
+        .secondaire {
+            cursor: pointer; background: var(--accent-clair); color: var(--accent-fonce);
+            border: 1px solid #c3d4fb; border-radius: 8px;
+            padding: 7px 12px; font-size: 12.5px; font-weight: 600; font-family: inherit;
+        }
+        .secondaire:hover { background: #dbe7ff; }
+        .erreur { color: var(--rouge); font-size: 12.5px; margin: 10px 0 0; min-height: 18px; }
+        .vide { color: var(--discret); font-size: 13px; padding: 26px 8px; text-align: center; border: 1px dashed var(--bord); border-radius: 10px; }
+        .enteteResultat { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 10px 0 8px; }
+        .badge {
+            display: inline-flex; align-items: center; padding: 5px 11px;
+            border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.2px;
+            background: #e9edf5; color: var(--discret);
+        }
+        .badge.ok { background: var(--vert-clair); color: var(--vert); }
+        .badge.refus { background: var(--orange-clair); color: var(--orange); }
+        .badge.panne { background: var(--rouge-clair); color: var(--rouge); }
+        .mono { font-family: var(--mono); font-size: 11.5px; color: var(--discret); }
+        .message { margin: 0 0 14px; font-size: 13.5px; color: var(--encre); background: #f6f8fd; border-left: 3px solid var(--accent); padding: 9px 12px; border-radius: 0 8px 8px 0; }
+        .indicateurs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+        .indicateurs div { background: #f8faff; border: 1px solid var(--bord); border-radius: 9px; padding: 8px 9px; min-width: 0; }
+        .indicateurs span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--discret); margin-bottom: 3px; }
+        .indicateurs strong { display: block; font-size: 12.5px; color: var(--encre); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .resultat h3 { margin: 0 0 8px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--discret); font-weight: 700; }
+        .timeline { list-style: none; margin: 0 0 14px; padding: 0; position: relative; }
+        .timeline li {
+            display: flex; align-items: center; gap: 9px;
+            padding: 5px 0; font-size: 12.5px; border-bottom: 1px dashed #ecf0f7;
+        }
+        .timeline li:last-child { border-bottom: none; }
+        .puce {
+            flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%;
+            background: var(--accent);
+        }
+        .puce.start { background: #0f7a4f; }
+        .puce.gateway { background: #b54708; border-radius: 2px; transform: rotate(45deg); }
+        .puce.boundary { background: #b42318; }
+        .puce.end { background: var(--encre); }
+        .etape-nom { flex: 1; color: var(--encre); font-weight: 500; }
+        .etape-type { font-size: 10.5px; color: var(--discret); background: #f1f5fb; padding: 2px 7px; border-radius: 999px; }
+        .etape-duree { font-family: var(--mono); font-size: 10.5px; color: var(--discret); min-width: 52px; text-align: right; }
+        details { background: #f8faff; border: 1px solid var(--bord); border-radius: 9px; padding: 9px 12px; }
+        summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--accent-fonce); }
+        pre { margin: 10px 0 0; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: #1f2a44; white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto; }
+        .bloc-liste { margin-top: 20px; }
+        .enteteListe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        thead th {
+            text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px;
+            color: var(--discret); padding: 8px 10px; border-bottom: 1px solid var(--bord);
+        }
+        tbody td { padding: 9px 10px; border-bottom: 1px solid #eef2f8; vertical-align: middle; }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr { cursor: pointer; transition: background 0.12s ease; }
+        tbody tr:hover { background: #f7faff; }
+        td .sous { display: block; font-size: 11px; color: var(--discret); margin-top: 1px; }
+        .badge.petit { font-size: 10.5px; padding: 3px 8px; }
+        .pied { text-align: center; color: var(--discret); font-size: 11.5px; padding: 4px 0 24px; }
+        @media (max-width: 980px) {
+            .grille { grid-template-columns: 1fr; }
+            .indicateurs { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<header class="bandeau">
+    <div class="marque">
+        <div class="logo">U</div>
+        <div>
+            <h1>UniShop · Orchestrateur SOA</h1>
+            <p>Processus BPMN 2.0 Camunda sur les services Web REST UniShop · Génie Informatique, 2e année · Ranim Koubaa</p>
+        </div>
+    </div>
+    <nav class="liens">
+        <a href="/swagger-ui.html" target="_blank">API Orchestrateur</a>
+        <a href="http://localhost:8083/swagger-ui.html" target="_blank">API UniShop</a>
+        <a href="/camunda/app/cockpit/default/" target="_blank">Camunda Cockpit</a>
+    </nav>
+</header>
+
+<main>
+    <div class="presentation">
+        <div>
+            <h2>Console d'orchestration</h2>
+            <p>L'orchestrateur pilote le processus <span class="mono">processus-commande-unishop</span> : vérification du produit, contrôle du stock, création de la commande, vérification et notification. Chaque activité de service consomme l'API REST UniShop de l'Évaluation 2.</p>
+        </div>
+        <span id="pastilleSante" class="pastille">Vérification du service UniShop…</span>
+    </div>
+
+    <div class="grille">
+        <section class="carte">
+            <h2>Lancer un processus de commande</h2>
+            <p class="aide">Les boutons ci-dessous lancent immédiatement un scénario prêt à l'emploi. Le formulaire permet de saisir une commande libre.</p>
+            <div class="scenarios">
+                <button type="button" class="scenario" data-scenario="nominal">
+                    <strong>Commande nominale</strong>
+                    <span>Souris sans fil × 1 · Ranim Koubaa</span>
+                </button>
+                <button type="button" class="scenario" data-scenario="stock">
+                    <strong>Stock insuffisant</strong>
+                    <span>Ordinateur portable × 999</span>
+                </button>
+                <button type="button" class="scenario" data-scenario="introuvable">
+                    <strong>Produit introuvable</strong>
+                    <span>Produit n° 99</span>
+                </button>
+                <button type="button" class="scenario" data-scenario="disponibilite">
+                    <strong>Test de disponibilité</strong>
+                    <span>Relance la commande nominale (échoue si UniShop est arrêté)</span>
+                </button>
+            </div>
+            <form id="formulaire">
+                <div class="champs">
+                    <div class="champ">
+                        <label for="produitId">Produit (id)</label>
+                        <input id="produitId" name="produitId" type="number" min="1" value="2" required>
+                    </div>
+                    <div class="champ">
+                        <label for="quantite">Quantité</label>
+                        <input id="quantite" name="quantite" type="number" min="1" value="1" required>
+                    </div>
+                    <div class="champ plein">
+                        <label for="nom">Nom du client</label>
+                        <input id="nom" name="nom" type="text" maxlength="120" value="Ranim Koubaa" required>
+                    </div>
+                    <div class="champ plein">
+                        <label for="email">Adresse e-mail</label>
+                        <input id="email" name="email" type="email" maxlength="180" value="ranim.koubaa@example.tn" required>
+                    </div>
+                </div>
+                <button type="submit" class="principal" id="boutonLancer">Démarrer le processus BPMN</button>
+                <p id="erreurFormulaire" class="erreur" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="carte resultat">
+            <h2>Résultat de l'orchestration</h2>
+            <div id="resultatVide" class="vide">Aucun processus lancé pour le moment. Cliquez sur un scénario pour démarrer.</div>
+            <div id="resultat" hidden>
+                <div class="enteteResultat">
+                    <span id="badgeStatut" class="badge"></span>
+                    <span class="mono" id="idProcessus"></span>
+                </div>
+                <p id="messageResultat" class="message"></p>
+                <div class="indicateurs">
+                    <div><span>Commande</span><strong id="resCommande">-</strong></div>
+                    <div><span>Produit</span><strong id="resProduit">-</strong></div>
+                    <div><span>Montant</span><strong id="resMontant">-</strong></div>
+                    <div><span id="lblStock">Stock</span><strong id="resStock">-</strong></div>
+                    <div><span>Durée</span><strong id="resDuree">-</strong></div>
+                </div>
+                <h3>Trace d'exécution BPMN</h3>
+                <ol id="timeline" class="timeline"></ol>
+                <details>
+                    <summary>Variables et réponse JSON</summary>
+                    <pre id="jsonResultat"></pre>
+                </details>
+            </div>
+        </section>
+    </div>
+
+    <section class="carte bloc-liste">
+        <div class="enteteListe">
+            <div>
+                <h2>Instances orchestrées</h2>
+                <p class="aide" style="margin-bottom: 0;">Historique Camunda des dernières instances du processus. Cliquez sur une ligne pour afficher sa trace.</p>
+            </div>
+            <button type="button" class="secondaire" id="boutonRafraichir">Rafraîchir</button>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Statut</th>
+                <th>Client / Produit</th>
+                <th>Commande</th>
+                <th>Montant</th>
+                <th>Début</th>
+                <th>Durée</th>
+            </tr>
+            </thead>
+            <tbody id="historique">
+            <tr><td colspan="6" style="color: var(--discret); text-align: center; padding: 18px;">Chargement de l'historique…</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer class="pied">Évaluation 3 · Architecture orientée services et BPMN 2.0 · UniShop Orchestrateur</footer>
+
+<script>
+    const API = '/api/orchestration';
+    const SCENARIOS = {
+        nominal: { produitId: 2, nom: 'Ranim Koubaa', email: 'ranim.koubaa@example.tn', quantite: 1 },
+        stock: { produitId: 1, nom: 'Amélie Élève', email: 'amelie.eleve@example.tn', quantite: 999 },
+        introuvable: { produitId: 99, nom: 'Ranim Koubaa', email: 'ranim.koubaa@example.tn', quantite: 1 },
+        disponibilite: { produitId: 2, nom: 'Ranim Koubaa', email: 'ranim.koubaa@example.tn', quantite: 1 }
+    };
+    const STATUTS = {
+        CONFIRMEE: { libelle: 'Commande confirmée', classe: 'ok' },
+        REFUSEE: { libelle: 'Commande refusée', classe: 'refus' },
+        PRODUIT_INTROUVABLE: { libelle: 'Produit introuvable', classe: 'refus' },
+        SERVICE_INDISPONIBLE: { libelle: 'Service indisponible', classe: 'panne' },
+        EN_COURS: { libelle: 'En cours', classe: '' }
+    };
+    const TYPES = {
+        startEvent: 'Événement de départ',
+        serviceTask: 'Activité de service',
+        exclusiveGateway: 'Passerelle exclusive',
+        boundaryEvent: 'Événement frontière',
+        endEvent: 'Événement de fin',
+        noneEndEvent: 'Événement de fin'
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const formulaire = $('formulaire');
+    const boutonLancer = $('boutonLancer');
+    const boutonsScenario = Array.from(document.querySelectorAll('.scenario'));
+
+    function formatDuree(ms) {
+        if (ms === null || ms === undefined) return '-';
+        if (ms < 1000) return ms + ' ms';
+        return (ms / 1000).toFixed(2).replace('.', ',') + ' s';
+    }
+
+    function formatMontant(montant) {
+        if (montant === null || montant === undefined) return '-';
+        return Number(montant).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TND';
+    }
+
+    function formatDate(iso) {
+        if (!iso) return '-';
+        const date = new Date(iso);
+        return date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' ' +
+            date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function classePuce(type) {
+        if (type === 'startEvent') return 'start';
+        if (type === 'exclusiveGateway') return 'gateway';
+        if (type === 'boundaryEvent') return 'boundary';
+        if (type === 'endEvent' || type === 'noneEndEvent') return 'end';
+        return '';
+    }
+
+    function badge(statut, petit) {
+        const config = STATUTS[statut] || { libelle: statut, classe: '' };
+        const span = document.createElement('span');
+        span.className = 'badge ' + config.classe + (petit ? ' petit' : '');
+        span.textContent = config.libelle;
+        return span;
+    }
+
+    function occuper(actif) {
+        boutonLancer.disabled = actif;
+        boutonsScenario.forEach(b => b.disabled = actif);
+    }
+
+    function afficherErreur(message) {
+        $('erreurFormulaire').textContent = message || '';
+    }
+
+    function afficherResultat(resultat, httpStatus, variables) {
+        const config = STATUTS[resultat.statut] || { libelle: resultat.statut, classe: '' };
+        const badgeStatut = $('badgeStatut');
+        badgeStatut.className = 'badge ' + config.classe;
+        badgeStatut.textContent = config.libelle + (httpStatus ? ' · HTTP ' + httpStatus : '');
+        $('idProcessus').textContent = 'Instance ' + (resultat.processInstanceId || '').slice(0, 8) + '…';
+        $('idProcessus').title = resultat.processInstanceId || '';
+        $('messageResultat').textContent = resultat.message || '';
+        $('resCommande').textContent = resultat.commandeId ? 'n°' + resultat.commandeId : '-';
+        $('resProduit').textContent = resultat.nomProduit
+            ? resultat.nomProduit + (resultat.quantite ? ' × ' + resultat.quantite : '')
+            : '-';
+        $('resMontant').textContent = formatMontant(resultat.montantTotal);
+        if (resultat.stockRestant !== null && resultat.stockRestant !== undefined) {
+            $('lblStock').textContent = 'Stock restant';
+            $('resStock').textContent = resultat.stockRestant;
+        } else if (resultat.stockDisponible !== null && resultat.stockDisponible !== undefined) {
+            $('lblStock').textContent = 'Stock disponible';
+            $('resStock').textContent = resultat.stockDisponible;
+        } else {
+            $('lblStock').textContent = 'Stock';
+            $('resStock').textContent = '-';
+        }
+        $('resDuree').textContent = formatDuree(resultat.dureeMs);
+
+        const timeline = $('timeline');
+        timeline.innerHTML = '';
+        (resultat.etapes || []).forEach(etape => {
+            const li = document.createElement('li');
+            const puce = document.createElement('span');
+            puce.className = 'puce ' + classePuce(etape.type);
+            const nom = document.createElement('span');
+            nom.className = 'etape-nom';
+            nom.textContent = etape.nom || etape.activityId;
+            const type = document.createElement('span');
+            type.className = 'etape-type';
+            type.textContent = TYPES[etape.type] || etape.type;
+            const duree = document.createElement('span');
+            duree.className = 'etape-duree';
+            duree.textContent = formatDuree(etape.dureeMs);
+            li.append(puce, nom, type, duree);
+            timeline.appendChild(li);
+        });
+
+        const corpsJson = variables !== undefined
+            ? { resultat: resultat, variables: variables }
+            : resultat;
+        $('jsonResultat').textContent = JSON.stringify(corpsJson, null, 2);
+        $('resultatVide').hidden = true;
+        $('resultat').hidden = false;
+    }
+
+    async function lancer(requete) {
+        afficherErreur('');
+        occuper(true);
+        try {
+            const reponse = await fetch(API + '/commandes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(requete)
+            });
+            let donnees = null;
+            try { donnees = await reponse.json(); } catch (e) { donnees = null; }
+            if (donnees && donnees.statut) {
+                afficherResultat(donnees, reponse.status);
+                chargerHistorique();
+                chargerSante();
+            } else {
+                const message = donnees && donnees.message ? donnees.message : 'Erreur HTTP ' + reponse.status;
+                afficherErreur(message);
+            }
+        } catch (erreur) {
+            afficherErreur("Orchestrateur injoignable : " + erreur.message);
+        } finally {
+            occuper(false);
+        }
+    }
+
+    function remplirFormulaire(requete) {
+        $('produitId').value = requete.produitId;
+        $('nom').value = requete.nom;
+        $('email').value = requete.email;
+        $('quantite').value = requete.quantite;
+    }
+
+    boutonsScenario.forEach(bouton => {
+        bouton.addEventListener('click', () => {
+            const requete = SCENARIOS[bouton.dataset.scenario];
+            remplirFormulaire(requete);
+            lancer(requete);
+        });
+    });
+
+    formulaire.addEventListener('submit', (evenement) => {
+        evenement.preventDefault();
+        const requete = {
+            produitId: Number($('produitId').value),
+            nom: $('nom').value.trim(),
+            email: $('email').value.trim(),
+            quantite: Number($('quantite').value)
+        };
+        lancer(requete);
+    });
+
+    async function chargerSante() {
+        const pastille = $('pastilleSante');
+        try {
+            const reponse = await fetch(API + '/sante');
+            const sante = await reponse.json();
+            pastille.className = 'pastille ' + (sante.unishopDisponible ? 'ok' : 'panne');
+            pastille.textContent = sante.unishopDisponible
+                ? 'UniShop disponible · ' + sante.latenceMs + ' ms'
+                : 'UniShop indisponible';
+            pastille.title = sante.message || '';
+        } catch (erreur) {
+            pastille.className = 'pastille panne';
+            pastille.textContent = 'Orchestrateur injoignable';
+        }
+    }
+
+    async function chargerHistorique() {
+        const corps = $('historique');
+        try {
+            const reponse = await fetch(API + '/instances?limite=8');
+            const instances = await reponse.json();
+            corps.innerHTML = '';
+            if (!instances.length) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 6;
+                td.style.cssText = 'color: var(--discret); text-align: center; padding: 18px;';
+                td.textContent = 'Aucune instance pour le moment.';
+                tr.appendChild(td);
+                corps.appendChild(tr);
+                return;
+            }
+            instances.forEach(instance => {
+                const tr = document.createElement('tr');
+                tr.title = 'Afficher la trace de l\'instance ' + instance.processInstanceId;
+
+                const tdStatut = document.createElement('td');
+                tdStatut.appendChild(badge(instance.statut, true));
+                const tdClient = document.createElement('td');
+                tdClient.textContent = instance.nom || '-';
+                const sous = document.createElement('span');
+                sous.className = 'sous';
+                sous.textContent = (instance.nomProduit || '-') + (instance.quantite ? ' × ' + instance.quantite : '');
+                tdClient.appendChild(sous);
+                const tdCommande = document.createElement('td');
+                tdCommande.textContent = instance.commandeId ? 'n°' + instance.commandeId : '-';
+                const tdMontant = document.createElement('td');
+                tdMontant.textContent = formatMontant(instance.montantTotal);
+                const tdDebut = document.createElement('td');
+                tdDebut.textContent = formatDate(instance.debut);
+                const tdDuree = document.createElement('td');
+                tdDuree.textContent = formatDuree(instance.dureeMs);
+
+                tr.append(tdStatut, tdClient, tdCommande, tdMontant, tdDebut, tdDuree);
+                tr.addEventListener('click', () => afficherDetail(instance.processInstanceId));
+                corps.appendChild(tr);
+            });
+        } catch (erreur) {
+            corps.innerHTML = '<tr><td colspan="6" style="color: var(--rouge); text-align: center; padding: 18px;">Historique indisponible : ' + erreur.message + '</td></tr>';
+        }
+    }
+
+    async function afficherDetail(processInstanceId) {
+        try {
+            const reponse = await fetch(API + '/instances/' + encodeURIComponent(processInstanceId));
+            if (!reponse.ok) return;
+            const detail = await reponse.json();
+            afficherResultat(detail.resultat, null, detail.variables);
+        } catch (erreur) {
+            // Affichage silencieux : l'erreur eventuelle reste visible via le message du resultat.
+        }
+    }
+
+    $('boutonRafraichir').addEventListener('click', () => {
+        chargerSante();
+        chargerHistorique();
+    });
+
+    chargerSante();
+    chargerHistorique();
+</script>
+</body>
+</html>
