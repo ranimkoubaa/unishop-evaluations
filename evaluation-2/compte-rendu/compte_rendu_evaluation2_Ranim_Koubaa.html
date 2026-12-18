@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compte rendu Évaluation 2 - Refactoring et API REST UniShop - Ranim Koubaa</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    color: #1f1f1f;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 980px;
+    padding: 22px 26px 50px 26px;
+    background: #ffffff;
+  }
+  h1, h2, h3, h4 { color: #1f3864; font-family: "Calibri", "Segoe UI", Arial, sans-serif; page-break-after: avoid; break-after: avoid; }
+  h1 { font-size: 19pt; font-weight: 700; margin: 18px 0 8px 0; padding-bottom: 4px; border-bottom: 1.5px solid #1f3864; }
+  h2 { font-size: 14pt; margin: 22px 0 6px 0; padding-bottom: 2px; border-bottom: 1px solid #9db3d1; }
+  h3 { font-size: 12.3pt; margin: 15px 0 5px 0; }
+  h4 { font-size: 11.5pt; margin: 12px 0 4px 0; }
+  p { margin: 5px 0 8px 0; text-align: justify; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 24px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.8pt; background: #f2f2f2; color: #9c1f1f; padding: 0 3px; }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.2pt;
+    line-height: 1.4;
+    background: #f7f9fb;
+    color: #1f2328;
+    padding: 10px 13px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 7px 0 11px 0;
+    border: 1px solid #c9d3df;
+    border-left: 3px solid #1f3864;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: 9.2pt; }
+
+  /* ---------- Page de garde ---------- */
+  .cover { page-break-after: always; padding-top: 34px; text-align: center; }
+  .cover-band { padding: 0; color: #1f1f1f; }
+  .cover-band .kicker { font-size: 11pt; letter-spacing: 1px; text-transform: uppercase; color: #333333; margin-bottom: 34px; }
+  .cover-band h1 { color: #1f3864; border-bottom: none; font-size: 26pt; margin: 0 0 6px 0; line-height: 1.15; padding: 0; }
+  .cover-band .sub { font-size: 14pt; color: #333333; margin-top: 6px; }
+  .cover-band .sub2 { font-size: 11.5pt; color: #444444; margin-top: 8px; }
+  .cover-body { margin-top: 42px; }
+  .cover-table { width: 88%; border-collapse: collapse; margin: 34px auto 0 auto; text-align: left; }
+  .cover-table td { padding: 7px 10px; border-bottom: 1px solid #d0d7e2; font-size: 11.5pt; vertical-align: top; }
+  .cover-table td.lbl { width: 30%; color: #333333; font-weight: 700; }
+  .student-card { margin-top: 30px; padding: 0; background: transparent; border: none; }
+  .student-card .label { font-size: 10.5pt; letter-spacing: 0.5px; color: #555555; }
+  .student-card .name { font-size: 21pt; font-weight: 700; color: #1f3864; margin-top: 3px; }
+  .student-card .detail { font-size: 11.5pt; color: #333333; margin-top: 3px; }
+
+  /* ---------- Sommaire ---------- */
+  .toc { padding: 4px 0 2px 0; margin: 8px 0 4px 0; }
+  .toc h2 { margin-top: 0; font-size: 14pt; border-bottom: 1px solid #9db3d1; padding-bottom: 2px; }
+  .toc ol { margin: 6px 0 0 0; padding-left: 24px; }
+  .toc li { margin: 2px 0; }
+  .toc a { color: #1f3864; text-decoration: none; }
+  .toc ol ol { margin-top: 2px; }
+
+  /* ---------- Encadres ---------- */
+  .note { background: #fffaf0; border-left: 3px solid #c9971c; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .note b { color: #7a5a00; }
+  .info { background: #f0f5fb; border-left: 3px solid #2f5597; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .ok { background: #f1f8f1; border-left: 3px solid #2e7d32; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box { background: #fdf2f2; border-left: 3px solid #a32020; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box b { color: #8a1c1c; }
+
+  /* ---------- Tableaux ---------- */
+  table.grid { width: 100%; border-collapse: collapse; margin: 8px 0 13px 0; font-size: 10.3pt; }
+  table.grid th { background: #e8eef7; color: #1f1f1f; text-align: left; padding: 6px 8px; border: 1px solid #9db3d1; font-size: 10pt; }
+  table.grid td { padding: 5px 8px; border: 1px solid #b7c4d6; vertical-align: top; }
+  table.grid tr:nth-child(even) td { background: #f7f9fc; }
+  table.grid td.c { text-align: center; }
+  .badge-ok { color: #1b6e2a; font-weight: 700; font-size: 10pt; }
+  .badge-ko { color: #a32020; font-weight: 700; font-size: 10pt; }
+  .badge-info { color: #1f4e99; font-weight: 700; font-size: 10pt; }
+
+  /* ---------- Captures ---------- */
+  figure.capture { margin: 10px 0 14px 0; page-break-inside: avoid; }
+  figure.capture img { max-width: 100%; max-height: 220mm; width: auto; height: auto; display: block; margin: 0 auto; border: 1px solid #b7c4d6; }
+  figure.capture figcaption { font-size: 9.5pt; color: #333333; margin-top: 4px; font-style: italic; text-align: center; }
+  .fig-label { font-style: normal; font-weight: 700; color: #1f3864; }
+
+  .page-break { page-break-before: always; }
+  .small { font-size: 10pt; color: #555555; }
+  .center { text-align: center; }
+  .repo { background: #f7f9fc; border: 1px solid #b7c4d6; padding: 9px 13px; margin: 10px 0 12px 0; font-size: 10.8pt; }
+  .repo b { color: #1f3864; }
+</style>
+</head>
+<body>
+
+<!-- ================= COUVERTURE ================= -->
+<div class="cover">
+  <div class="cover-band">
+    <div class="kicker">Institut International de Technologie (IIT)</div>
+    <h1>Évaluation 2<br>Refactoring et mise en place d'une API REST</h1>
+    <div class="sub">UniShop : de Servlets/JSP vers une architecture en couches</div>
+    <div class="sub2">Architecture Logicielle - Évaluations</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="student-card">
+      <div class="label">Réalisé par</div>
+      <div class="name">Ranim Koubaa</div>
+      <div class="detail">Génie Informatique, 2<sup>e</sup> année</div>
+    </div>
+
+    <table class="cover-table">
+      <tr><td class="lbl">Matière</td><td>Architecture Logicielle - Évaluations</td></tr>
+      <tr><td class="lbl">Évaluation</td><td>Évaluation 2 : refactoring, séparation des responsabilités et API REST</td></tr>
+      <tr><td class="lbl">Application</td><td>UniShop, catalogue de produits et prise de commande</td></tr>
+      <tr><td class="lbl">Technologies</td><td>Java 21 - Spring Boot 3.5.6 - Maven 3.9.9 - MySQL/MariaDB - JdbcTemplate - springdoc OpenAPI - JUnit 5 / Mockito / MockMvc</td></tr>
+      <tr><td class="lbl">Dépôt GitHub</td><td>https://github.com/ranimkoubaa/unishop-evaluations</td></tr>
+      <tr><td class="lbl">Date</td><td>18 décembre 2026</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ================= SOMMAIRE ================= -->
+<div class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#objectif">Objectif et démarche</a></li>
+    <li><a href="#analyse">Analyse de la structure initiale</a>
+      <ol>
+        <li><a href="#organisation">Organisation existante</a></li>
+        <li><a href="#limites">Limites identifiées</a></li>
+      </ol>
+    </li>
+    <li><a href="#refactoring">Démarche de refactoring</a>
+      <ol>
+        <li><a href="#architecture-cible">Architecture cible en couches</a></li>
+        <li><a href="#principes">Principes appliqués</a></li>
+        <li><a href="#avant-apres">Illustration avant / après</a></li>
+      </ol>
+    </li>
+    <li><a href="#api">Mise en place de l'API REST</a>
+      <ol>
+        <li><a href="#choix">Choix techniques et justification</a></li>
+        <li><a href="#endpoints">Endpoints exposés</a></li>
+        <li><a href="#contrats">Contrats JSON et validation</a></li>
+        <li><a href="#transaction">Gestion transactionnelle du stock</a></li>
+        <li><a href="#erreurs">Gestion normalisée des erreurs</a></li>
+      </ol>
+    </li>
+    <li><a href="#tests">Tests et construction</a>
+      <ol>
+        <li><a href="#tests-auto">Tests automatisés</a></li>
+        <li><a href="#package">Construction du JAR et démarrage</a></li>
+      </ol>
+    </li>
+    <li><a href="#demonstration">Démonstration fonctionnelle de l'API</a>
+      <ol>
+        <li><a href="#catalogue">Catalogue et recherche</a></li>
+        <li><a href="#detail">Détail d'un produit et erreurs 400 / 404</a></li>
+        <li><a href="#commande">Création d'une commande et mise à jour du stock</a></li>
+        <li><a href="#stock">Stock insuffisant et validation</a></li>
+        <li><a href="#autres-erreurs">JSON mal formé, 404, 405 et route inconnue</a></li>
+        <li><a href="#liste-commandes">Consultation des commandes</a></li>
+        <li><a href="#openapi">Documentation OpenAPI et Swagger UI</a></li>
+        <li><a href="#base">État de la base de données</a></li>
+      </ol>
+    </li>
+    <li><a href="#interface">Interface web consommatrice de l'API</a></li>
+    <li><a href="#difficultes">Difficultés rencontrées et solutions</a></li>
+    <li><a href="#bilan">Bilan et lien avec le cours</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#annexe">Annexe : dépôt, relance et index des captures</a></li>
+  </ol>
+</div>
+
+<!-- ================= 1. OBJECTIF ================= -->
+<h1 id="objectif">1. Objectif et démarche</h1>
+<p>
+Cette deuxième évaluation demande de faire évoluer l'application <b>UniShop</b> par une démarche de
+<b>refactoring</b>, puis d'exposer ses fonctionnalités métier à travers une <b>API REST</b>. Le point de départ
+est le code source distribué au premier TP : quatre Servlets, cinq JSP, deux DAO, un modèle et une classe
+utilitaire de connexion JDBC. L'application fonctionne, mais son organisation reste fortement couplée à la
+couche Web et ne permet pas une réutilisation simple par un autre client.
+</p>
+<p>
+J'ai suivi une démarche progressive. J'ai d'abord relevé les responsabilités mélangées dans les Servlets et
+les DAO. J'ai ensuite réorganisé le code en couches : <code>controller</code>, <code>service</code>,
+<code>repository</code>, <code>domain</code>, <code>dto</code>, <code>exception</code> et
+<code>config</code>. Enfin, j'ai exposé les fonctionnalités sous forme de ressources REST, ajouté une
+validation centralisée, une gestion d'erreurs normalisée et des tests automatisés. Une petite interface web
+en HTML, CSS et JavaScript consomme l'API avec <code>fetch</code> et sert de preuve d'utilisation côté client.
+</p>
+<div class="info">
+<b>Livrable :</b> une version refactorisée et exécutable de UniShop, une API REST fonctionnelle, 29 tests
+automatisés, 26 captures réelles et ce compte rendu. Le code, les captures et le rapport sont publiés dans le
+dépôt GitHub indiqué en page de garde, dans le dossier <code>evaluation-2/</code>.
+</div>
+
+<!-- ================= 2. ANALYSE ================= -->
+<h1 id="analyse">2. Analyse de la structure initiale</h1>
+
+<h2 id="organisation">2.1 Organisation existante</h2>
+<p>
+La figure 1 montre l'arborescence du projet initial. Les Servlets sont dans le paquet <code>tn.unishop.web</code>,
+les accès JDBC dans <code>tn.unishop.dao</code>, le modèle dans <code>tn.unishop.model</code> et la connexion
+dans <code>tn.unishop.util</code>. Les vues JSP sont placées sous <code>WEB-INF/views</code>, ce qui empêche
+un accès direct et impose le passage par un Servlet. Le projet comporte 8 fichiers Java, 5 JSP et un fichier
+<code>db.properties</code>.
+</p>
+<figure class="capture">
+  <img src="captures/01_structure_initiale.png" alt="Arborescence du projet UniShop initial et nombre de fichiers">
+  <figcaption><span class="fig-label">Figure 1.</span> Structure initiale : Servlets, DAO, modèle, utilitaire JDBC et cinq vues JSP.</figcaption>
+</figure>
+<p>
+Le fonctionnement est classique : le navigateur appelle une URL, le Servlet correspondant interroge un DAO,
+place les résultats dans la requête puis transfère vers une JSP. Par exemple, <code>CatalogueServlet</code>
+appelle <code>ProduitDAO.lister()</code> et transmet la liste à <code>catalogue.jsp</code>. La commande suit
+le même principe, avec une transaction écrite directement dans <code>CommandeDAO.enregistrer()</code>.
+</p>
+
+<h2 id="limites">2.2 Limites identifiées</h2>
+<p>
+Le code initial n'est pas incorrect : il sépare déjà partiellement les DAO des Servlets et il utilise des
+requêtes préparées. Ses limites apparaissent lorsqu'on veut le faire évoluer vers une architecture orientée
+services. Le tableau 1 regroupe les points observés et leur conséquence.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:30%">Constat</th><th>Conséquence pour l'évolution</th></tr></thead>
+<tbody>
+<tr><td>Le Servlet de commande contient la lecture des paramètres HTTP, la validation de l'e-mail, les appels DAO et le choix des JSP.</td><td>La règle métier est difficile à réutiliser depuis un autre client et à tester sans conteneur Web.</td></tr>
+<tr><td>Les DAO ouvrent eux-mêmes les connexions et mélangent accès aux données et décision métier (vérification du stock, transaction).</td><td>Le code est fortement couplé à JDBC et les tests nécessitent une vraie base.</td></tr>
+<tr><td>Les réponses sont des pages JSP, pas des représentations JSON.</td><td>Un client mobile, un autre service ou un orchestrateur BPMN ne peut pas réutiliser les fonctionnalités.</td></tr>
+<tr><td>Les erreurs sont envoyées avec <code>sendError</code> ou un message dans la requête, sans format commun.</td><td>Chaque client doit deviner la structure des erreurs et les codes HTTP ne sont pas systématiques.</td></tr>
+<tr><td>La validation est dispersée dans les Servlets et dans le DAO.</td><td>Les règles sont dupliquées et les messages ne sont pas homogènes.</td></tr>
+<tr><td>Aucun test automatisé n'est fourni.</td><td>Les régressions lors du refactoring ne peuvent pas être détectées rapidement.</td></tr>
+<tr><td>Les dépendances sont créées avec <code>new</code> dans les Servlets.</td><td>Le remplacement d'un DAO ou l'injection d'un double de test est difficile.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 1. Limites de l'organisation initiale et conséquences architecturales.</p>
+
+<!-- ================= 3. REFACTORING ================= -->
+<h1 id="refactoring">3. Démarche de refactoring</h1>
+
+<h2 id="architecture-cible">3.1 Architecture cible en couches</h2>
+<p>
+La nouvelle organisation reprend le principe de séparation des responsabilités. Chaque couche ne dépend que
+de la couche inférieure, et les dépendances vers les repositories passent par des interfaces. Le schéma
+suivant résume le chemin d'une requête.
+</p>
+<pre><code>Navigateur ou client HTTP
+        |
+        | JSON / HTTP
+        v
+@RestController  (ProduitController, CommandeController)
+        |
+        v
+@Service         (ProduitService, CommandeService)  &lt;- règles métier, transactions
+        |
+        v
+Repository       (ProduitRepository, CommandeRepository)  &lt;- interfaces
+        |
+        v
+JdbcTemplate     (JdbcProduitRepository, JdbcCommandeRepository)
+        |
+        v
+MySQL / MariaDB  (Produit, Client, Commande, LigneCommande)</code></pre>
+<p>
+La figure 2 montre l'arborescence finale. Les contrôleurs sont isolés dans <code>controller</code>, les règles
+métier dans <code>service</code>, les accès SQL dans <code>repository.jdbc</code>, les objets exposés dans
+<code>dto</code>, les exceptions métier dans <code>exception</code> et la configuration OpenAPI dans
+<code>config</code>. Les ressources statiques de démonstration sont dans <code>src/main/resources/static</code>.
+</p>
+<figure class="capture">
+  <img src="captures/02_structure_refactorisee.png" alt="Arborescence du projet UniShop REST refactorisé">
+  <figcaption><span class="fig-label">Figure 2.</span> Structure refactorisée : couches controller, service, repository, domain, dto, exception et config, avec les tests associés.</figcaption>
+</figure>
+
+<h2 id="principes">3.2 Principes appliqués</h2>
+<table class="grid">
+  <thead><tr><th style="width:26%">Principe</th><th>Mise en oeuvre dans UniShop</th></tr></thead>
+<tbody>
+<tr><td>Séparation des responsabilités</td><td>Le contrôleur ne fait que traduire HTTP vers un DTO et appeler le service. Le service porte les règles métier. Le repository ne contient que le SQL.</td></tr>
+<tr><td>Inversion de dépendance</td><td>Les services dépendent des interfaces <code>ProduitRepository</code> et <code>CommandeRepository</code>, pas des classes JDBC concrètes.</td></tr>
+<tr><td>Objets de transfert</td><td><code>ProduitResponse</code>, <code>CommandeRequest</code>, <code>CommandeResponse</code> et <code>ErrorResponse</code> définissent le contrat public de l'API.</td></tr>
+<tr><td>Validation déclarative</td><td>Les annotations Jakarta Validation (<code>@NotBlank</code>, <code>@Email</code>, <code>@Min</code>, <code>@Positive</code>) sont appliquées sur <code>CommandeRequest</code> avec <code>@Valid</code>.</td></tr>
+<tr><td>Transactions</td><td><code>CommandeService.creer()</code> est annotée <code>@Transactional</code> : la création du client, de la commande, de la ligne et la décrémentation du stock forment une seule unité.</td></tr>
+<tr><td>Gestion centralisée des erreurs</td><td><code>GlobalExceptionHandler</code> transforme les exceptions en réponses JSON stables avec le bon code HTTP.</td></tr>
+<tr><td>Testabilité</td><td>Les services sont testés avec Mockito, les contrôleurs avec MockMvc et une base H2 en mémoire, sans dépendre de MySQL.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 2. Principes de conception appliqués pendant le refactoring.</p>
+
+<h2 id="avant-apres">3.3 Illustration avant / après</h2>
+<p>
+La figure 3 compare le coeur de la prise de commande. Dans la version initiale, <code>doPost</code> cumule la
+lecture des paramètres, la validation, l'appel au DAO et le transfert vers la JSP. Dans la version refactorisée,
+le contrôleur se limite à la frontière HTTP et délègue au service. Le service vérifie le stock, calcule le
+montant et pilote la transaction. Le repository applique le verrou SQL <code>SELECT ... FOR UPDATE</code>.
+</p>
+<figure class="capture">
+  <img src="captures/03_avant_apres_code.png" alt="Comparaison du code avant et après refactoring">
+  <figcaption><span class="fig-label">Figure 3.</span> Avant / après : le Servlet mélange HTTP, validation, DAO et vue ; le contrôleur délègue au service, qui s'appuie sur le repository.</figcaption>
+</figure>
+
+<!-- ================= 4. API ================= -->
+<h1 id="api">4. Mise en place de l'API REST</h1>
+
+<h2 id="choix">4.1 Choix techniques et justification</h2>
+<table class="grid">
+  <thead><tr><th style="width:24%">Choix</th><th>Justification</th></tr></thead>
+<tbody>
+<tr><td>Spring Boot 3.5.6</td><td>Fournit un conteneur Tomcat embarqué, la configuration automatique, l'injection de dépendances et une base solide pour une API REST, sans déployer un WAR externe.</td></tr>
+<tr><td>Java 21</td><td>Environnement disponible et compatible avec Spring Boot 3.5. Le projet cible Java 17 dans le <code>pom.xml</code>, ce qui laisse une marge de compatibilité.</td></tr>
+<tr><td>JDBC et JdbcTemplate</td><td>Le schéma MySQL existe déjà et les requêtes sont simples. JDBC reste transparent, proche du SQL du TP 1 et facile à expliquer, tout en évitant la complexité d'un mapping JPA complet.</td></tr>
+<tr><td>MySQL Connector/J 9.4.0</td><td>Pilote compatible avec MariaDB 10.4 et MySQL 8, utilisé pour la connexion réelle et la vérification du stock.</td></tr>
+<tr><td>springdoc OpenAPI 2.8.9</td><td>Génère automatiquement le document OpenAPI et l'interface Swagger UI, ce qui rend les endpoints testables et documentés.</td></tr>
+<tr><td>H2 en mémoire pour les tests</td><td>Les tests d'intégration s'exécutent sans MySQL, avec un schéma recréé avant chaque test. Les tests restent rapides et reproductibles.</td></tr>
+<tr><td>Interface HTML / CSS / JavaScript</td><td>Aucun outil de build front n'est nécessaire. Le client statique est servi par Spring Boot et appelle l'API avec <code>fetch</code>, ce qui démontre la réutilisation du service.</td></tr>
+<tr><td>Port 8083</td><td>Le port 8081 est déjà utilisé par le Tomcat de l'évaluation 1 et le port 8080 est occupé par un autre service local. Le port 8083 isole l'application REST.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 3. Choix techniques et raisons.</p>
+
+<h2 id="endpoints">4.2 Endpoints exposés</h2>
+<table class="grid">
+  <thead><tr><th style="width:9%">Méthode</th><th style="width:28%">Chemin</th><th style="width:18%">Codes</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/produits</code></td><td>200</td><td>Lister le catalogue ou rechercher avec le paramètre <code>q</code> (nom ou catégorie, insensible à la casse).</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/produits/{id}</code></td><td>200, 400, 404</td><td>Afficher un produit. Un identifiant non numérique produit un 400, un identifiant inconnu un 404.</td></tr>
+<tr><td><span class="badge-info">POST</span></td><td><code>/api/commandes</code></td><td>201, 400, 404, 409</td><td>Créer une commande, enregistrer le client et la ligne, décrémenter le stock et renvoyer l'en-tête <code>Location</code>.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/commandes</code></td><td>200</td><td>Lister les commandes, de la plus récente à la plus ancienne.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/api/commandes/{id}</code></td><td>200, 400, 404</td><td>Afficher une commande avec ses lignes et le nom du produit.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/v3/api-docs</code></td><td>200</td><td>Document OpenAPI 3.1 généré par springdoc.</td></tr>
+<tr><td><span class="badge-info">GET</span></td><td><code>/swagger-ui.html</code></td><td>200</td><td>Interface Swagger UI pour consulter et exécuter les endpoints.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 4. Contrat HTTP de l'API. Les méthodes non supportées, par exemple <code>DELETE /api/produits</code>, renvoient 405.</p>
+
+<h2 id="contrats">4.3 Contrats JSON et validation</h2>
+<p>
+Les entités internes ne sont pas exposées directement. Les DTO évitent de coupler le contrat public au schéma
+SQL et permettent d'ajouter des annotations de documentation et de validation. Le corps d'une création de
+commande est le suivant :
+</p>
+<pre><code>{
+  "produitId": 3,
+  "nom": "Ranim Koubaa",
+  "email": "ranim.koubaa@example.tn",
+  "quantite": 3
+}</code></pre>
+<p>
+La validation vérifie que le produit et la quantité sont présents, que la quantité est au moins égale à 1,
+que le nom n'est pas vide et que l'e-mail respecte une expression régulière simple. Les erreurs de validation
+sont regroupées dans un tableau <code>details</code> :
+</p>
+<pre><code>{
+  "timestamp": "2026-12-17T15:09:03.682",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Un ou plusieurs champs sont invalides.",
+  "path": "/api/commandes",
+  "details": [
+    { "champ": "email", "message": "L'adresse e-mail n'est pas valide." }
+  ]
+}</code></pre>
+<p>
+La réponse d'une commande créée contient l'identifiant, le client, la date, le statut, le montant total et la
+liste des lignes avec le nom du produit, la quantité, le prix unitaire et le sous-total.
+</p>
+
+<h2 id="transaction">4.4 Gestion transactionnelle du stock</h2>
+<p>
+La création d'une commande est l'opération la plus sensible. Elle doit éviter deux problèmes : vendre plus que
+le stock disponible et laisser une commande partielle si une insertion échoue. La méthode
+<code>CommandeService.creer()</code> est donc exécutée dans une transaction et commence par verrouiller la
+ligne du produit :
+</p>
+<pre><code>@Transactional
+public CommandeResponse creer(CommandeRequest requete) {
+    Produit produit = produitRepository.findByIdForUpdate(requete.produitId())
+            .orElseThrow(() -&gt; new ProduitIntrouvableException(requete.produitId()));
+
+    if (produit.getStock() &lt; requete.quantite()) {
+        throw new StockInsuffisantException(produit.getId(), requete.quantite(), produit.getStock());
+    }
+
+    int clientId = commandeRepository.insertClient(nom, email);
+    BigDecimal montantTotal = produit.getPrix().multiply(BigDecimal.valueOf(requete.quantite()));
+    int commandeId = commandeRepository.insertCommande(clientId, montantTotal);
+    commandeRepository.insertLigne(commandeId, produit.getId(), requete.quantite(), produit.getPrix());
+
+    if (!produitRepository.decrementerStock(produit.getId(), requete.quantite())) {
+        throw new StockInsuffisantException(produit.getId(), requete.quantite(), 0);
+    }
+    return CommandeResponse.from(commandeRepository.findById(commandeId).orElseThrow());
+}</code></pre>
+<p>
+Le verrou <code>SELECT ... FOR UPDATE</code> empêche deux transactions concurrentes de lire le même stock avant
+la mise à jour. La décrémentation utilise en plus une condition <code>stock &gt;= ?</code>, ce qui constitue une
+seconde barrière. Toute exception provoque le rollback : aucune commande partielle n'est conservée.
+</p>
+
+<h2 id="erreurs">4.5 Gestion normalisée des erreurs</h2>
+<p>
+Le contrôleur <code>GlobalExceptionHandler</code> centralise la traduction des exceptions. Il évite de répéter
+des blocs <code>try / catch</code> dans chaque endpoint et garantit un format de réponse stable.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:12%">Code</th><th style="width:34%">Situation</th><th>Réponse</th></tr></thead>
+<tbody>
+<tr><td>400</td><td>Données invalides, identifiant non numérique, JSON mal formé, paramètre de type incorrect</td><td><code>Bad Request</code> avec <code>message</code> et éventuellement <code>details</code>.</td></tr>
+<tr><td>404</td><td>Produit ou commande inexistant, route inconnue</td><td><code>Not Found</code> avec le chemin demandé.</td></tr>
+<tr><td>405</td><td>Méthode HTTP non supportée</td><td><code>Method Not Allowed</code>.</td></tr>
+<tr><td>409</td><td>Stock insuffisant</td><td><code>Conflict</code> avec la quantité demandée et le stock disponible.</td></tr>
+<tr><td>503</td><td>Base de données indisponible</td><td><code>Service Unavailable</code> avec un message utilisateur, sans exposer la pile Java.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 5. Correspondance entre situations et codes HTTP.</p>
+<div class="note">
+<b>Point important :</b> une panne MySQL peut survenir avant l'exécution du SQL, lorsque le gestionnaire de
+transaction n'arrive pas à obtenir une connexion. Spring lève alors une
+<code>CannotCreateTransactionException</code>, qui n'hérite pas de <code>DataAccessException</code>. Ce cas a
+été ajouté au gestionnaire pour renvoyer un 503 au lieu d'un 500 générique.
+</div>
+
+<!-- ================= 5. TESTS ================= -->
+<h1 id="tests">5. Tests et construction</h1>
+
+<h2 id="tests-auto">5.1 Tests automatisés</h2>
+<p>
+La suite de tests comporte <b>29 tests</b> et s'exécute avec Maven. Les tests d'intégration utilisent MockMvc,
+une base H2 en mémoire, un schéma recréé avant chaque test et un jeu de quatre produits. Les tests de service
+utilisent Mockito pour isoler les règles métier. Les deux tests du gestionnaire d'erreurs vérifient le passage
+en 503 lors d'une panne de base et lors d'un échec d'ouverture de transaction.
+</p>
+<figure class="capture">
+  <img src="captures/04_tests_maven.png" alt="Résultats des 29 tests Maven">
+  <figcaption><span class="fig-label">Figure 4.</span> <code>mvn test</code> : 29 tests, 0 échec. Les 18 tests d'intégration couvrent le catalogue, la recherche, les commandes et les erreurs HTTP.</figcaption>
+</figure>
+<table class="grid">
+  <thead><tr><th style="width:38%">Classe de test</th><th style="width:12%">Nombre</th><th>Couverture principale</th></tr></thead>
+<tbody>
+<tr><td><code>UniShopApiIntegrationTest</code></td><td class="c">18</td><td>Catalogue, recherche, détail, création, stock insuffisant, validation, JSON mal formé, 404, 405 et route inconnue.</td></tr>
+<tr><td><code>CommandeServiceTest</code></td><td class="c">4</td><td>Création nominale, stock insuffisant, produit inexistant, échec de décrémentation.</td></tr>
+<tr><td><code>ProduitServiceTest</code></td><td class="c">5</td><td>Liste, recherche vide, nettoyage du terme, produit trouvé et produit inexistant.</td></tr>
+<tr><td><code>GlobalExceptionHandlerTest</code></td><td class="c">2</td><td>Panne de base de données et échec d'ouverture de transaction, tous deux en 503.</td></tr>
+<tr><td><b>Total</b></td><td class="c"><b>29</b></td><td><span class="badge-ok">BUILD SUCCESS</span></td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 6. Répartition des tests automatisés.</p>
+
+<h2 id="package">5.2 Construction du JAR et démarrage</h2>
+<p>
+Le projet est construit avec Maven. Le JAR exécutable contient l'application, le conteneur Tomcat embarqué,
+le pilote MySQL et les dépendances Spring. La figure 5 vérifie la présence des classes principales, de la page
+statique et du pilote dans le JAR.
+</p>
+<figure class="capture">
+  <img src="captures/05_package_jar.png" alt="Construction et contenu du JAR exécutable">
+  <figcaption><span class="fig-label">Figure 5.</span> JAR Spring Boot reconstruit : classes de l'application, page statique, pilote MySQL et springdoc inclus.</figcaption>
+</figure>
+<p>
+Le démarrage s'effectue avec <code>java -jar target/unishop-rest-2.0.0.jar</code>. Le serveur Tomcat embarqué
+écoute sur le port 8083, puis HikariCP ouvre la connexion MySQL. La figure 6 montre le port en écoute, la
+réponse 200 du catalogue et les lignes de démarrage.
+</p>
+<figure class="capture">
+  <img src="captures/06_demarrage_application.png" alt="Démarrage de l'application sur le port 8083">
+  <figcaption><span class="fig-label">Figure 6.</span> Démarrage réel : Tomcat embarqué sur 8083, pool Hikari initialisé et catalogue accessible en HTTP 200.</figcaption>
+</figure>
+
+<!-- ================= 6. DEMO API ================= -->
+<h1 id="demonstration">6. Démonstration fonctionnelle de l'API</h1>
+<p>
+Les captures de cette section ont été réalisées sur l'application réelle, avec la base MySQL
+<code>unishop_db</code>. Les appels sont envoyés avec <code>curl</code> et le JSON est mis en forme pour la
+lecture. Les données de démonstration sont les quatre produits du TP : Ordinateur portable, Souris sans fil,
+Clavier USB et Casque audio.
+</p>
+
+<h2 id="catalogue">6.1 Catalogue et recherche</h2>
+<p>
+La figure 7 montre le catalogue complet, trié par nom. Les accents sont correctement renvoyés en UTF-8 et les
+prix sont exprimés en TND. La Souris sans fil est à 38 unités car une commande a déjà été passée depuis
+l'interface web.
+</p>
+<figure class="capture">
+  <img src="captures/07_api_catalogue.png" alt="GET /api/produits avec quatre produits">
+  <figcaption><span class="fig-label">Figure 7.</span> <code>GET /api/produits</code> : quatre produits, catégories et stocks, réponse HTTP 200.</figcaption>
+</figure>
+<p>
+La recherche accepte un paramètre <code>q</code> et compare le nom et la catégorie en minuscules. La figure 8
+vérifie trois cas : <code>accessoires</code> retourne deux produits, <code>audio</code> retourne le casque
+malgré la casse différente, et le caractère <code>%</code> est échappé pour ne pas agir comme un joker SQL.
+</p>
+<figure class="capture">
+  <img src="captures/08_api_recherche.png" alt="Recherche par catégorie, insensible à la casse et joker échappé">
+  <figcaption><span class="fig-label">Figure 8.</span> <code>GET /api/produits?q=...</code> : recherche insensible à la casse et échappement des jokers SQL.</figcaption>
+</figure>
+
+<h2 id="detail">6.2 Détail d'un produit et erreurs 400 / 404</h2>
+<p>
+La figure 9 montre le détail du produit 1, puis deux erreurs : un identifiant inconnu qui renvoie 404 avec un
+message métier, et un identifiant non numérique qui renvoie 400. Les réponses suivent toutes le même format.
+</p>
+<figure class="capture">
+  <img src="captures/09_api_detail_erreurs.png" alt="Détail produit, 404 et 400">
+  <figcaption><span class="fig-label">Figure 9.</span> Détail d'un produit, 404 pour un identifiant inexistant et 400 pour un identifiant non numérique.</figcaption>
+</figure>
+
+<h2 id="commande">6.3 Création d'une commande et mise à jour du stock</h2>
+<p>
+La figure 10 présente une création complète. Le client Ranim Koubaa commande trois Claviers USB. L'API renvoie
+201 Created avec l'en-tête <code>Location: http://localhost:8083/api/commandes/2</code>, un montant total de
+207,00 TND et une ligne de commande. La vérification suivante montre que le stock du Clavier USB est passé de
+25 à 22.
+</p>
+<figure class="capture">
+  <img src="captures/10_api_commande_creee.png" alt="POST /api/commandes, réponse 201 et stock mis à jour">
+  <figcaption><span class="fig-label">Figure 10.</span> <code>POST /api/commandes</code> : 201 Created, en-tête Location, montant 207,00 TND et stock 25 vers 22.</figcaption>
+</figure>
+
+<h2 id="stock">6.4 Stock insuffisant et validation</h2>
+<p>
+La figure 11 demande 100 Casques audio alors que le stock est de 18. Le service refuse avant toute insertion
+et renvoie 409 Conflict. La vérification confirme que le stock du casque reste à 18 : aucune commande partielle
+n'a été enregistrée.
+</p>
+<figure class="capture">
+  <img src="captures/11_api_stock_insuffisant.png" alt="Stock insuffisant, réponse 409 et stock inchangé">
+  <figcaption><span class="fig-label">Figure 11.</span> Stock insuffisant : 409 Conflict, message explicite et stock du Casque audio inchangé.</figcaption>
+</figure>
+<p>
+La figure 12 teste une adresse e-mail invalide. La validation Jakarta renvoie 400 avec le champ
+<code>email</code> et le message attendu. Le stock du Clavier USB reste à 22, ce qui montre que la requête n'a
+pas atteint la transaction.
+</p>
+<figure class="capture">
+  <img src="captures/12_api_email_invalide.png" alt="E-mail invalide, réponse 400 avec détails">
+  <figcaption><span class="fig-label">Figure 12.</span> Validation : e-mail invalide, 400 Bad Request avec le détail du champ et stock inchangé.</figcaption>
+</figure>
+
+<h2 id="autres-erreurs">6.5 JSON mal formé, 404, 405 et route inconnue</h2>
+<p>
+La figure 13 complète la couverture des erreurs : un JSON incomplet renvoie 400, une commande inexistante
+renvoie 404, une méthode <code>DELETE</code> non supportée renvoie 405 et une route inconnue renvoie 404 au
+format JSON. Aucune de ces requêtes ne produit une page d'erreur HTML ou une pile Java visible par le client.
+</p>
+<figure class="capture">
+  <img src="captures/13_api_autres_erreurs.png" alt="Erreurs 400, 404, 405 et route inconnue">
+  <figcaption><span class="fig-label">Figure 13.</span> Gestion des erreurs : JSON mal formé, commande inexistante, méthode non supportée et route inconnue.</figcaption>
+</figure>
+
+<h2 id="liste-commandes">6.6 Consultation des commandes</h2>
+<p>
+La figure 14 liste les deux commandes de la démonstration, puis affiche le détail de la commande 2 avec sa
+ligne et son sous-total. Les dates renvoyées par l'API correspondent aux dates stockées dans MySQL.
+</p>
+<figure class="capture">
+  <img src="captures/14_api_commandes.png" alt="Liste des commandes et détail de la commande 2">
+  <figcaption><span class="fig-label">Figure 14.</span> <code>GET /api/commandes</code> et <code>GET /api/commandes/2</code> : commandes, client, statut et lignes.</figcaption>
+</figure>
+
+<h2 id="openapi">6.7 Documentation OpenAPI et Swagger UI</h2>
+<p>
+La figure 15 résume le document OpenAPI généré : cinq opérations métier, les codes de réponse et les quatre
+schémas JSON. La figure 16 montre l'interface Swagger UI avec les groupes Commandes et Produits. La figure 17
+montre l'exécution réelle de <code>GET /api/produits?q=Accessoires</code> depuis Swagger UI, avec la réponse
+200 et le JSON des deux accessoires.
+</p>
+<figure class="capture">
+  <img src="captures/15_openapi_documentation.png" alt="Résumé du document OpenAPI généré">
+  <figcaption><span class="fig-label">Figure 15.</span> Document OpenAPI 3.1 généré par springdoc : endpoints, codes HTTP et schémas.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="captures/22_swagger_ui.png" alt="Interface Swagger UI de l'API UniShop">
+  <figcaption><span class="fig-label">Figure 16.</span> Swagger UI : documentation interactive des endpoints Commandes et Produits.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="captures/23_swagger_execution.png" alt="Exécution d'une requête depuis Swagger UI">
+  <figcaption><span class="fig-label">Figure 17.</span> Exécution de <code>GET /api/produits?q=Accessoires</code> depuis Swagger UI, réponse 200 et corps JSON.</figcaption>
+</figure>
+
+<h2 id="base">6.8 État de la base de données</h2>
+<p>
+La figure 18 montre l'état final de MySQL après les scénarios : deux clients, deux commandes, deux lignes de
+commande et les stocks mis à jour. Les montants et les dates sont cohérents avec les réponses de l'API.
+</p>
+<figure class="capture">
+  <img src="captures/16_bdd_etat_final.png" alt="Tables Client, Commande, LigneCommande et Produit après les scénarios">
+  <figcaption><span class="fig-label">Figure 18.</span> État MySQL final : deux commandes, deux lignes, stocks 38 / 22 / 18 et montants 99,80 / 207,00 TND.</figcaption>
+</figure>
+
+<!-- ================= 7. INTERFACE ================= -->
+<h1 id="interface">7. Interface web consommatrice de l'API</h1>
+<p>
+Pour vérifier que l'API est réellement réutilisable, une interface statique a été ajoutée dans
+<code>src/main/resources/static</code>. Elle est servie par Spring Boot sur <code>/</code> et appelle l'API en
+JavaScript avec <code>fetch</code>. Elle ne contient aucune logique métier : elle affiche les produits, envoie
+le formulaire de commande et présente les erreurs renvoyées par le serveur.
+</p>
+<p>
+La figure 19 montre le catalogue initial avec les quatre produits et leurs stocks. La figure 20 montre une
+recherche sur <code>accessoires</code>, qui filtre les cartes sans rechargement de page. La figure 21 montre le
+détail de la Souris sans fil et le formulaire rempli pour Amélie Élève.
+</p>
+<figure class="capture">
+  <img src="captures/17_interface_catalogue.png" alt="Interface web, catalogue initial">
+  <figcaption><span class="fig-label">Figure 19.</span> Interface web : catalogue chargé depuis <code>GET /api/produits</code>.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="captures/18_interface_recherche.png" alt="Interface web, recherche accessoires">
+  <figcaption><span class="fig-label">Figure 20.</span> Recherche depuis l'interface : appel à <code>GET /api/produits?q=accessoires</code> et affichage des deux résultats.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="captures/19_interface_detail_formulaire.png" alt="Détail produit et formulaire de commande rempli">
+  <figcaption><span class="fig-label">Figure 21.</span> Détail d'un produit et formulaire de commande, avec les accents correctement affichés.</figcaption>
+</figure>
+<p>
+La figure 22 montre la confirmation après l'envoi : commande numéro 1, deux Souris sans fil, 99,80 TND. La
+figure 23 montre le retour au catalogue : le stock de la Souris est passé de 40 à 38, ce qui prouve que
+l'interface et l'API partagent bien la même base.
+</p>
+<figure class="capture">
+  <img src="captures/20_interface_confirmation.png" alt="Confirmation de commande dans l'interface web">
+  <figcaption><span class="fig-label">Figure 22.</span> Confirmation de la commande créée depuis l'interface : numéro 1, montant 99,80 TND.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="captures/21_interface_stock_mis_a_jour.png" alt="Catalogue après commande, stock de la souris à 38">
+  <figcaption><span class="fig-label">Figure 23.</span> Retour au catalogue : le stock de la Souris sans fil est mis à jour à 38.</figcaption>
+</figure>
+
+<!-- ================= 8. DIFFICULTES ================= -->
+<h1 id="difficultes">8. Difficultés rencontrées et solutions</h1>
+<p>
+Les difficultés ci-dessous ont été rencontrées pendant la construction et la vérification de la version
+refactorisée. Elles sont documentées avec leur manifestation, leur cause et la correction appliquée.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:20%">Difficulté</th><th style="width:28%">Manifestation</th><th style="width:26%">Cause</th><th>Solution et preuve</th></tr></thead>
+<tbody>
+<tr>
+    <td>Import manquant</td>
+    <td>Échec de compilation de <code>CommandeService</code> sur <code>ProduitIntrouvableException</code>.</td>
+    <td>La classe d'exception a été créée dans un autre paquet et l'import n'avait pas été ajouté.</td>
+    <td>Ajout de l'import, puis compilation et tests réussis (figure 4).</td>
+  </tr>
+<tr>
+    <td>Clés générées avec H2</td>
+    <td>Les tests d'intégration échouaient à la création d'une commande avec <code>The getKey method should only be used when a single key is returned</code>.</td>
+    <td>H2 renvoie aussi les colonnes générées par défaut (<code>date_commande</code>, <code>statut</code>) en plus de l'identifiant.</td>
+    <td>Demande explicite de la colonne <code>id</code> dans <code>prepareStatement(sql, new String[]{"id"})</code>. Les 18 tests d'intégration passent.</td>
+  </tr>
+<tr>
+    <td>Décalage d'une heure</td>
+    <td>L'API renvoyait <code>2026-12-17T16:05:53</code> alors que MySQL stockait <code>15:05:53</code>.</td>
+    <td>L'URL JDBC contenait <code>serverTimezone=UTC</code> alors que MySQL et la JVM sont en heure locale.</td>
+    <td>Remplacement par <code>connectionTimeZone=LOCAL</code>. La date de la commande 2 est identique dans l'API et dans MySQL (figures 10 et 18).</td>
+  </tr>
+<tr>
+    <td>Panne MySQL en 500</td>
+    <td>Après l'arrêt de MySQL, l'API renvoyait 500 avec <code>Could not open JDBC Connection for transaction</code>.</td>
+    <td><code>CannotCreateTransactionException</code> n'hérite pas de <code>DataAccessException</code> et tombait dans le gestionnaire générique.</td>
+    <td>Ajout de cette exception au gestionnaire 503 et de deux tests dédiés. La figure 24 montre le 503, la figure 25 le retour à 200.</td>
+  </tr>
+<tr>
+    <td>Port occupé</td>
+    <td>Impossible de démarrer sur 8080 ou 8081, déjà utilisés.</td>
+    <td>Le Tomcat de l'évaluation 1 et un autre service local occupent ces ports.</td>
+    <td>Configuration de <code>server.port: 8083</code> dans <code>application.yml</code> (figure 6).</td>
+  </tr>
+<tr>
+    <td>Accents et UTF-8</td>
+    <td>Risque de caractères incorrects dans les noms, catégories et messages.</td>
+    <td>Chaîne JDBC, base et client doivent utiliser le même encodage.</td>
+    <td>Base en <code>utf8mb4</code>, URL JDBC avec <code>characterEncoding=utf8</code>, réponses JSON UTF-8. Les figures 10 et 18 montrent « Amélie Élève » et « étude » correctement.</td>
+  </tr>
+<tr>
+    <td>Tests sans MySQL</td>
+    <td>Les tests ne doivent pas dépendre d'un serveur local ni laisser des données.</td>
+    <td>Les tests d'intégration ont besoin d'un schéma et de données connus.</td>
+    <td>Profil <code>test</code> avec H2 en mémoire, scripts <code>schema-test.sql</code> et <code>data-test.sql</code> rejoués avant chaque test.</td>
+  </tr>
+</tbody>
+</table>
+<p class="small">Tableau 7. Difficultés, causes et solutions.</p>
+<p>
+La figure 24 montre l'arrêt de MariaDB, l'absence d'écoute sur le port 3306 et la réponse 503 normalisée. La
+figure 25 montre le redémarrage de MySQL et le retour immédiat à HTTP 200. La figure 26 extrait les journaux
+applicatifs : démarrage, ouverture de connexion Hikari, avertissements de validation de connexion et erreur
+d'accès à la base.
+</p>
+<figure class="capture">
+  <img src="captures/24_panne_bdd_503.png" alt="Panne MySQL et réponse 503">
+  <figcaption><span class="fig-label">Figure 24.</span> Panne de MySQL : le port 3306 n'écoute plus et l'API renvoie 503 avec un message utilisateur.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="captures/25_retour_normal.png" alt="Retour à HTTP 200 après redémarrage de MySQL">
+  <figcaption><span class="fig-label">Figure 25.</span> Reprise : après redémarrage de MySQL, le premier appel et l'appel de confirmation renvoient 200.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="captures/26_logs_application.png" alt="Extrait des journaux applicatifs">
+  <figcaption><span class="fig-label">Figure 26.</span> Journaux : démarrage, pool Hikari, connexions invalidées et erreur d'accès à la base.</figcaption>
+</figure>
+
+<!-- ================= 9. BILAN ================= -->
+<h1 id="bilan">9. Bilan et lien avec le cours</h1>
+
+<h2>9.1 Résultats obtenus</h2>
+<table class="grid">
+  <thead><tr><th style="width:46%">Objectif de l'évaluation</th><th style="width:14%">État</th><th>Preuve</th></tr></thead>
+<tbody>
+<tr><td>Analyser la structure initiale et ses limites</td><td><span class="badge-ok">Réalisé</span></td><td>Section 2, figures 1 et 3.</td></tr>
+<tr><td>Refactoriser pour améliorer modularité, séparation et maintenabilité</td><td><span class="badge-ok">Réalisé</span></td><td>Architecture en couches, interfaces de repository, DTO, figures 2 et 3.</td></tr>
+<tr><td>Exposer les fonctionnalités métier avec une API REST</td><td><span class="badge-ok">Réalisé</span></td><td>Cinq endpoints métier, figures 7 à 15.</td></tr>
+<tr><td>Tester les endpoints et vérifier les échanges</td><td><span class="badge-ok">Réalisé</span></td><td>29 tests, appels curl, interface web et Swagger UI, figures 4, 7 à 23.</td></tr>
+<tr><td>Produire un compte rendu et un dépôt GitHub</td><td><span class="badge-ok">Réalisé</span></td><td>Ce rapport, 26 captures et le dossier <code>evaluation-2/</code> du dépôt.</td></tr>
+</tbody>
+</table>
+<p class="small">Tableau 8. Objectifs de l'évaluation et résultats.</p>
+
+<h2>9.2 Lien avec les styles architecturaux du cours</h2>
+<p>
+La version obtenue applique d'abord une <b>architecture en couches</b>, proche du style N-tiers : la présentation
+(contrôleurs REST et interface statique), la logique métier (services) et l'accès aux données (repositories)
+sont séparés. Les dépendances vont dans un seul sens et les repositories sont cachés derrière des interfaces.
+Cette séparation rend le code plus lisible, plus testable et plus facile à faire évoluer.
+</p>
+<p>
+L'API respecte les principes essentiels de REST : les ressources sont identifiées par des URI
+(<code>/api/produits</code>, <code>/api/commandes</code>), les opérations utilisent les méthodes HTTP
+(<code>GET</code>, <code>POST</code>), les échanges se font en JSON et le serveur est <b>sans état</b> : aucune
+session n'est conservée entre deux requêtes. Les codes HTTP portent une partie du sens : 201 pour une création,
+400 pour une requête invalide, 404 pour une ressource absente, 409 pour un conflit de stock et 503 pour une
+indisponibilité temporaire. La documentation OpenAPI formalise ce contrat et permet à un autre client de
+consommer l'API sans lire le code Java.
+</p>
+<p>
+Cette étape prépare l'<b>architecture orientée services</b> de l'évaluation 3. Les fonctionnalités catalogue et
+commande sont désormais exposées comme des services réutilisables, avec des contrats JSON stables. Un
+orchestrateur BPMN pourra les appeler pour construire un processus métier, par exemple : vérifier le produit,
+créer la commande, mettre à jour le stock et notifier le client. L'API actuelle fournit déjà les opérations de
+base nécessaires à cette orchestration.
+</p>
+<p>
+En revanche, l'application reste un <b>monolithe déployable</b> : un seul JAR, un seul processus et une seule
+base partagée par le catalogue, les clients et les commandes. Ce n'est pas encore une architecture
+microservices. Une décomposition pertinente pour l'évaluation 4 pourrait séparer le service Catalogue, le
+service Commandes, le service Clients et un service de Stock, avec des bases indépendantes et des échanges
+HTTP ou événementiels. Cette évolution devra traiter la cohérence des données, les pannes partielles et la
+duplication éventuelle des informations produit.
+</p>
+
+<h2>9.3 Apports personnels</h2>
+<ul>
+  <li>J'ai appris à distinguer la responsabilité HTTP, la règle métier et l'accès aux données, puis à traduire cette séparation dans les paquets et les dépendances.</li>
+  <li>J'ai compris l'intérêt d'un contrat JSON stable et d'un format d'erreur unique pour rendre une API utilisable par plusieurs clients.</li>
+  <li>J'ai mis en pratique les transactions et le verrouillage SQL pour protéger le stock lors d'une commande.</li>
+  <li>J'ai écrit des tests d'intégration avec MockMvc et H2, ce qui permet de vérifier les codes HTTP et les corps JSON sans lancer MySQL.</li>
+  <li>J'ai observé qu'une panne d'infrastructure doit être traduite en réponse contrôlée (503) et non en erreur interne générique.</li>
+</ul>
+
+<!-- ================= 10. CONCLUSION ================= -->
+<h1 id="conclusion">10. Conclusion</h1>
+<p>
+L'évaluation 2 est terminée. UniShop est passé d'une application Web fondée sur des Servlets et des JSP à une
+application en couches exposant une API REST. Les fonctionnalités de catalogue, de recherche, de détail et de
+commande sont accessibles en JSON, la validation et les erreurs sont centralisées, et la création d'une
+commande met à jour le stock dans une transaction.
+</p>
+<p>
+La version finale est vérifiée par 29 tests automatisés, par des appels réels avec <code>curl</code>, par une
+interface web qui consomme l'API et par Swagger UI. Les captures montrent aussi les cas d'erreur importants :
+stock insuffisant, e-mail invalide, JSON mal formé, route inconnue, panne de MySQL et reprise. Le dépôt GitHub
+regroupe le code, les captures, les journaux et ce rapport. Cette base constitue une étape solide pour
+l'évaluation 3, consacrée à l'orchestration SOA et BPMN.
+</p>
+
+<!-- ================= ANNEXE ================= -->
+<h1 id="annexe">Annexe : dépôt, relance et index des captures</h1>
+
+<h2>A.1 Dépôt GitHub</h2>
+<div class="repo">
+<b>Dépôt :</b> https://github.com/ranimkoubaa/unishop-evaluations<br>
+<b>Dossier de l'évaluation :</b> <code>evaluation-2/</code><br>
+<b>Sources :</b> <code>evaluation-2/UniShop_REST/</code><br>
+<b>Rapport :</b> <code>evaluation-2/compte-rendu/</code><br>
+<b>Captures :</b> <code>evaluation-2/compte-rendu/captures/</code><br>
+<b>Journaux :</b> <code>evaluation-2/compte-rendu/logs/</code>
+</div>
+
+<h2>A.2 Relancer l'application</h2>
+<p>Prérequis : Java 21, Maven 3.9+, MySQL ou MariaDB avec la base <code>unishop_db</code>.</p>
+<pre><code># 1. Construire et tester
+cd evaluation-2/UniShop_REST
+mvn clean test
+mvn package
+
+# 2. Démarrer l'API
+java -jar target/unishop-rest-2.0.0.jar
+
+# 3. Ouvrir l'interface et la documentation
+http://localhost:8083/
+http://localhost:8083/swagger-ui.html
+http://localhost:8083/api/produits</code></pre>
+<p>
+La configuration de la base se trouve dans <code>src/main/resources/application.yml</code>. Les valeurs par
+défaut sont <code>jdbc:mysql://localhost:3306/unishop_db</code>, l'utilisateur <code>unishop_user</code> et le
+mot de passe pédagogique <code>unishop123</code>. Elles peuvent être remplacées par les variables
+d'environnement <code>DB_URL</code>, <code>DB_USER</code> et <code>DB_PASSWORD</code>.
+</p>
+
+<h2>A.3 Index des captures</h2>
+<table class="grid">
+  <thead><tr><th style="width:12%">N°</th><th style="width:44%">Fichier</th><th>Contenu</th></tr></thead>
+<tbody>
+<tr><td class="c">01</td><td><code>01_structure_initiale.png</code></td><td>Structure du projet initial.</td></tr>
+<tr><td class="c">02</td><td><code>02_structure_refactorisee.png</code></td><td>Structure en couches du projet REST.</td></tr>
+<tr><td class="c">03</td><td><code>03_avant_apres_code.png</code></td><td>Comparaison du code avant / après.</td></tr>
+<tr><td class="c">04</td><td><code>04_tests_maven.png</code></td><td>29 tests Maven réussis.</td></tr>
+<tr><td class="c">05</td><td><code>05_package_jar.png</code></td><td>JAR et dépendances embarquées.</td></tr>
+<tr><td class="c">06</td><td><code>06_demarrage_application.png</code></td><td>Démarrage sur le port 8083.</td></tr>
+<tr><td class="c">07</td><td><code>07_api_catalogue.png</code></td><td>Catalogue JSON.</td></tr>
+<tr><td class="c">08</td><td><code>08_api_recherche.png</code></td><td>Recherche et échappement SQL.</td></tr>
+<tr><td class="c">09</td><td><code>09_api_detail_erreurs.png</code></td><td>Détail, 404 et 400.</td></tr>
+<tr><td class="c">10</td><td><code>10_api_commande_creee.png</code></td><td>Commande 201 et stock mis à jour.</td></tr>
+<tr><td class="c">11</td><td><code>11_api_stock_insuffisant.png</code></td><td>409 et stock inchangé.</td></tr>
+<tr><td class="c">12</td><td><code>12_api_email_invalide.png</code></td><td>Validation de l'e-mail.</td></tr>
+<tr><td class="c">13</td><td><code>13_api_autres_erreurs.png</code></td><td>400, 404, 405 et route inconnue.</td></tr>
+<tr><td class="c">14</td><td><code>14_api_commandes.png</code></td><td>Liste et détail des commandes.</td></tr>
+<tr><td class="c">15</td><td><code>15_openapi_documentation.png</code></td><td>Document OpenAPI.</td></tr>
+<tr><td class="c">16</td><td><code>16_bdd_etat_final.png</code></td><td>État final de MySQL.</td></tr>
+<tr><td class="c">17</td><td><code>17_interface_catalogue.png</code></td><td>Interface web, catalogue.</td></tr>
+<tr><td class="c">18</td><td><code>18_interface_recherche.png</code></td><td>Interface web, recherche.</td></tr>
+<tr><td class="c">19</td><td><code>19_interface_detail_formulaire.png</code></td><td>Détail et formulaire.</td></tr>
+<tr><td class="c">20</td><td><code>20_interface_confirmation.png</code></td><td>Confirmation de commande.</td></tr>
+<tr><td class="c">21</td><td><code>21_interface_stock_mis_a_jour.png</code></td><td>Stock après commande.</td></tr>
+<tr><td class="c">22</td><td><code>22_swagger_ui.png</code></td><td>Swagger UI.</td></tr>
+<tr><td class="c">23</td><td><code>23_swagger_execution.png</code></td><td>Exécution depuis Swagger UI.</td></tr>
+<tr><td class="c">24</td><td><code>24_panne_bdd_503.png</code></td><td>Panne MySQL et 503.</td></tr>
+<tr><td class="c">25</td><td><code>25_retour_normal.png</code></td><td>Retour à 200 après reprise.</td></tr>
+<tr><td class="c">26</td><td><code>26_logs_application.png</code></td><td>Journaux applicatifs.</td></tr>
+</tbody>
+</table>
+
+</body>
+</html>

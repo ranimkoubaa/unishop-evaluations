@@ -1,0 +1,32 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: unishop-rest
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/unishop_db?useSSL=false&connectionTimeZone=LOCAL&allowPublicKeyRetrieval=true&characterEncoding=utf8}
+    username: ${DB_USER:unishop_user}
+    password: ${DB_PASSWORD:unishop123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: UniShopPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 3000
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  level:
+    root: INFO
+    tn.unishop: INFO

@@ -67,6 +67,43 @@ http://localhost:8081/UniShop/produits
 Remarque : le mot de passe `unishop123` est celui de l'environnement pédagogique local. Il doit être changé
 pour tout autre déploiement.
 
+## Évaluation 2 : refactoring et API REST de UniShop
+
+L'application UniShop de l'évaluation 1 (Servlets, JSP, JDBC) est refactorisée en une application
+Spring Boot en couches (contrôleurs REST, services, repositories, DTO, gestion centralisée des erreurs)
+qui expose une API REST JSON pour le catalogue et la prise de commande. La création d'une commande est
+transactionnelle et protège le stock (`SELECT ... FOR UPDATE`). L'API est documentée avec OpenAPI et
+Swagger UI, testée par 29 tests automatisés (MockMvc + H2, Mockito) et consommée par une interface web
+statique en `fetch`.
+
+### Livrables
+
+| Élément | Chemin |
+| --- | --- |
+| Rapport (PDF) | [`evaluation-2/compte-rendu/Compte_Rendu_Evaluation2_Refactoring_API_REST_UniShop_Ranim_Koubaa.pdf`](evaluation-2/compte-rendu/Compte_Rendu_Evaluation2_Refactoring_API_REST_UniShop_Ranim_Koubaa.pdf) |
+| Rapport (DOCX) | [`evaluation-2/compte-rendu/Compte_Rendu_Evaluation2_Refactoring_API_REST_UniShop_Ranim_Koubaa.docx`](evaluation-2/compte-rendu/Compte_Rendu_Evaluation2_Refactoring_API_REST_UniShop_Ranim_Koubaa.docx) |
+| Rapport (source HTML) | [`evaluation-2/compte-rendu/compte_rendu_evaluation2_Ranim_Koubaa.html`](evaluation-2/compte-rendu/compte_rendu_evaluation2_Ranim_Koubaa.html) |
+| Captures (26 images) | [`evaluation-2/compte-rendu/captures/`](evaluation-2/compte-rendu/captures/) |
+| Journaux applicatifs | [`evaluation-2/compte-rendu/logs/`](evaluation-2/compte-rendu/logs/) |
+| Sources refactorisées | [`evaluation-2/UniShop_REST/`](evaluation-2/UniShop_REST/) |
+| JAR exécutable | [`evaluation-2/UniShop_REST/target/unishop-rest-2.0.0.jar`](evaluation-2/UniShop_REST/target/unishop-rest-2.0.0.jar) |
+
+Le détail de l'architecture, des endpoints, des tests et la correspondance entre les captures et les
+figures du rapport sont décrits dans [`evaluation-2/README.md`](evaluation-2/README.md).
+
+### Lancer l'API
+
+```bash
+# La base unishop_db créée pour l'évaluation 1 est réutilisée
+cd evaluation-2/UniShop_REST
+mvn test
+java -jar target/unishop-rest-2.0.0.jar
+
+# Interface web :    http://localhost:8083/
+# Swagger UI :       http://localhost:8083/swagger-ui.html
+# Catalogue JSON :   http://localhost:8083/api/produits
+```
+
 ## Évaluations suivantes
 
 Les prochaines évaluations seront ajoutées dans ce dépôt au fur et à mesure.

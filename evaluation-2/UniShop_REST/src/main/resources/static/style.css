@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Calibri, Arial, sans-serif;
+  color: #1f2937;
+  background: #f4f6f9;
+  line-height: 1.45;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px;
+  background: #17324d;
+  color: #ffffff;
+}
+
+header .brand {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+
+header nav a {
+  color: #e6edf5;
+  text-decoration: none;
+  margin-left: 26px;
+  font-size: 14px;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 24px 60px 24px;
+}
+
+h1 {
+  margin: 0 0 22px 0;
+  font-size: 30px;
+  color: #111827;
+}
+
+.recherche {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.recherche label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.recherche input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #b8c2cf;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #ffffff;
+}
+
+.recherche button,
+button {
+  background: #1f7a4d;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recherche button:hover,
+button:hover {
+  background: #17613d;
+}
+
+button.secondaire {
+  background: #e8eef5;
+  color: #17324d;
+}
+
+.resume {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 980px) {
+  .grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recherche {
+    grid-template-columns: 1fr;
+  }
+}
+
+.carte {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(23, 50, 77, 0.08);
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.pastille {
+  display: inline-block;
+  align-self: flex-start;
+  background: #e3eef7;
+  color: #2b5f8f;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.carte h2 {
+  margin: 0 0 8px 0;
+  font-size: 21px;
+  color: #111827;
+}
+
+.carte p.description {
+  margin: 0 0 12px 0;
+  color: #4b5563;
+  font-size: 14px;
+  flex: 1;
+}
+
+.prix {
+  color: #1f7a4d;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.stock {
+  font-size: 14px;
+  color: #374151;
+  margin: 0 0 16px 0;
+}
+
+.carte button {
+  align-self: flex-start;
+}
+
+.vide {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  color: #4b5563;
+}
+
+.retour {
+  display: inline-block;
+  color: #1d5fa3;
+  text-decoration: underline;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.error {
+  background: #fde8e8;
+  color: #9b1c1c;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.carte-detail {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 560px;
+  box-shadow: 0 2px 10px rgba(23, 50, 77, 0.08);
+}
+
+.carte-detail h2 {
+  margin: 0 0 8px 0;
+  font-size: 25px;
+}
+
+.carte-detail p.description {
+  color: #4b5563;
+  margin: 0 0 12px 0;
+}
+
+.carte-detail form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.carte-detail label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.carte-detail input {
+  padding: 11px 12px;
+  border: 1px solid #b8c2cf;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.carte-detail button {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+.carte-confirmation {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 26px;
+  max-width: 600px;
+  box-shadow: 0 2px 10px rgba(23, 50, 77, 0.08);
+}
+
+.carte-confirmation h2 {
+  margin: 0 0 12px 0;
+  font-size: 25px;
+}
+
+.carte-confirmation p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.carte-confirmation table {
+  border-collapse: collapse;
+  margin: 14px 0;
+  width: 100%;
+  font-size: 14px;
+}
+
+.carte-confirmation th,
+.carte-confirmation td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid #e1e7ef;
+}
+
+.carte-confirmation th {
+  color: #17324d;
+}
+
+.carte-confirmation .badge {
+  background: #e8f3ec;
+  color: #1b6e3a;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+footer {
+  text-align: center;
+  padding: 18px 10px 40px 10px;
+  color: #6b7280;
+  font-size: 13px;
+}

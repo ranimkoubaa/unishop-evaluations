@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniShop - Catalogue</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/" id="lien-marque">UniShop</a>
+  <nav>
+    <a href="/" id="lien-catalogue">Catalogue</a>
+    <a href="/swagger-ui.html" target="_blank" rel="noopener">Documentation API</a>
+  </nav>
+</header>
+
+<main>
+  <section id="vue-catalogue">
+    <h1>Catalogue des produits</h1>
+    <form id="form-recherche" class="recherche">
+      <label for="q">Rechercher un produit</label>
+      <input id="q" name="q" placeholder="Nom ou catégorie" autocomplete="off">
+      <button type="submit">Rechercher</button>
+    </form>
+    <p id="resume-recherche" class="resume" hidden></p>
+    <div id="produits" class="grille"></div>
+  </section>
+
+  <section id="vue-produit" hidden>
+    <a href="/" class="retour" id="lien-retour">← Retour au catalogue</a>
+    <div id="message-erreur" class="error" hidden></div>
+    <div id="detail-produit" class="carte-detail"></div>
+  </section>
+
+  <section id="vue-confirmation" hidden>
+    <div id="confirmation" class="carte-confirmation"></div>
+  </section>
+</main>
+
+<footer>UniShop - API REST (Spring Boot, JDBC, MySQL)</footer>
+<script src="/app.js"></script>
+</body>
+</html>

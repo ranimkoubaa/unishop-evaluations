@@ -4,6 +4,7 @@
 .vscode/
 .DS_Store
 
-# Sorties de build (le WAR reconstruit de l'évaluation 1 est ajouté volontairement)
+# Sorties de build (le WAR de l'évaluation 1 et le JAR de l'évaluation 2 sont ajoutés volontairement)
 **/target/*
 !evaluation-1/UniShop_Servlets_JSP_MySQL/target/UniShop.war
+!evaluation-2/UniShop_REST/target/unishop-rest-2.0.0.jar
