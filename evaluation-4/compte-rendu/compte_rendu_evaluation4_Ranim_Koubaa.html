@@ -1207,5 +1207,37 @@ JAR, lancement Docker Compose, journaux des quatre services et traces de la saga
 payloads de démonstration sont conservés dans <code>logs/preuves/</code>.
 </p>
 
+<h2>A.4 Commandes essentielles et commandes de contrôle</h2>
+<p>
+Les captures montrent parfois des commandes longues. Pour lever toute ambiguïté, le tableau suivant distingue
+les commandes qui font fonctionner UniShop de celles qui servent uniquement à présenter ou vérifier les
+résultats. Seules les premières sont nécessaires pour relancer l'application.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:14%">Type</th><th style="width:41%">Commande</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td><b>Essentielle</b></td><td><code>mvn -B test</code></td><td>Lance les 26 tests d'intégration des quatre modules.</td></tr>
+    <tr><td><b>Essentielle</b></td><td><code>mvn -B -DskipTests clean package</code></td><td>Construit les quatre archives JAR exécutables sans relancer les tests.</td></tr>
+    <tr><td><b>Essentielle</b></td><td><code>docker compose up -d --build</code></td><td>Construit les images et démarre les sept conteneurs en arrière-plan.</td></tr>
+    <tr><td><b>Essentielle</b></td><td><code>docker compose ps</code></td><td>Affiche l'état et la santé des conteneurs.</td></tr>
+    <tr><td><b>Essentielle</b></td><td><code>curl.exe -X POST http://localhost:8088/api/commandes ...</code></td><td>Envoie une commande à la passerelle.</td></tr>
+    <tr><td><b>Essentielle</b></td><td><code>docker compose stop stock-service</code> puis <code>start</code></td><td>Simule une panne réelle du service stock, puis le redémarre.</td></tr>
+    <tr><td><b>Essentielle</b></td><td><code>docker compose -f docker-compose.yml -f docker-compose.compensation.yml up -d commande-service</code></td><td>Active l'échec forcé de la confirmation pour déclencher la compensation.</td></tr>
+    <tr><td><b>Contrôle</b></td><td><code>curl.exe -s -o fichier.json -w "HTTP %{http_code}" ...</code></td><td>Enregistre la réponse JSON dans un fichier et affiche le code HTTP.</td></tr>
+    <tr><td><b>Contrôle</b></td><td><code>py -X utf8 -c "import sys,json; ..."</code></td><td>Relit le fichier JSON et n'affiche que les champs utiles : statut, montant, réservation.</td></tr>
+    <tr><td><b>Contrôle</b></td><td><code>docker exec ... mysql -e "SELECT ..."</code></td><td>Vérifie en lecture les tables de chaque base isolée.</td></tr>
+    <tr><td><b>Contrôle</b></td><td><code>docker compose logs ... | py deploy/lire-journal.py 18</code></td><td>Extrait les lignes de la saga du service commande.</td></tr>
+    <tr><td><b>Contrôle</b></td><td><code>for %F in (...) do @echo %~zF ...</code></td><td>Affiche la taille des JAR produits, sans modifier le projet.</td></tr>
+    <tr><td><b>Contrôle</b></td><td><code>ping -n 16 127.0.0.1 &gt;nul</code></td><td>Attend environ 15 secondes que le healthcheck repasse au vert.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 13. Commandes essentielles et commandes de contrôle utilisées dans les captures.</p>
+<div class="info">
+<b>Réponse courte à l'oral :</b> les commandes de contrôle ne font pas partie de l'application. Elles servent
+seulement à formater les réponses JSON, filtrer les journaux et vérifier les tables pour produire des captures
+lisibles. Le fonctionnement d'UniShop repose uniquement sur les commandes essentielles : Maven, Docker Compose,
+la passerelle sur le port 8088 et les appels REST.
+</div>
+
 </body>
 </html>
