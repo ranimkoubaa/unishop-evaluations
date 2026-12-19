@@ -1,0 +1,11 @@
+# Profil de démonstration de la compensation de saga.
+# Utilisation :
+#   docker compose -f docker-compose.yml -f docker-compose.compensation.yml up -d commande-service
+# Le service commande simule alors un échec de sa confirmation locale APRÈS la réservation
+# du stock, ce qui déclenche l'action compensatoire DELETE /api/stocks/reservations/{reference}.
+# Retour au fonctionnement normal :
+#   docker compose up -d commande-service
+services:
+  commande-service:
+    environment:
+      UNISHOP_COMMANDE_SIMULER_ECHEC_CONFIRMATION: "true"

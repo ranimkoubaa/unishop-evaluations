@@ -1,0 +1,76 @@
+@@TITLE:UniShop Microservices - verification de la compensation et retour a la normale
+@@CMDPS> echo === Compensation : la reservation CMD-6 est passee au statut LIBEREE ===
+=== Compensation : la reservation CMD-6 est passee au statut LIBEREE === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/reservations/CMD-6 | py -X utf8 deploy\lire-json.py
+{
+  "reference": "CMD-6",
+  "produitId": 4,
+  "quantite": 3,
+  "quantiteRestante": 18,
+  "statut": "LIBEREE"
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Le stock du produit 4 est credite a nouveau : 18 ===
+=== Le stock du produit 4 est credite a nouveau : 18 === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/4 | py -X utf8 deploy\lire-json.py
+{
+  "produitId": 4,
+  "quantite": 18
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Trace en base dans unishop_stock (db-stock) ===
+=== Trace en base dans unishop_stock (db-stock) === 
+@@BLANK
+@@CMDPS> docker compose exec -T db-stock mariadb -t -u unishop_stock -punishop_stock_pwd unishop_stock -e "SELECT reference, produit_id, quantite, statut FROM reservation ORDER BY date_creation;"
++-----------+------------+----------+----------+
+| reference | produit_id | quantite | statut   |
++-----------+------------+----------+----------+
+| CMD-1     |          2 |        2 | RESERVEE |
+| CMD-5     |          1 |        2 | RESERVEE |
+| CMD-6     |          4 |        3 | LIBEREE  |
++-----------+------------+----------+----------+
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Retour au fonctionnement normal du service commande ===
+=== Retour au fonctionnement normal du service commande === 
+@@BLANK
+@@CMDPS> docker compose up -d commande-service
+ Container unishop-produit-service Running 
+ Container unishop-stock-service Running 
+ Container unishop-db-produit Running 
+ Container unishop-db-stock Running 
+ Container unishop-db-commande Running 
+ Container unishop-commande-service Recreate 
+ Container unishop-commande-service Recreated 
+ Container unishop-db-produit Waiting 
+ Container unishop-db-stock Waiting 
+ Container unishop-db-commande Waiting 
+ Container unishop-db-commande Healthy 
+ Container unishop-db-stock Healthy 
+ Container unishop-db-produit Healthy 
+ Container unishop-stock-service Waiting 
+ Container unishop-produit-service Waiting 
+ Container unishop-stock-service Healthy 
+ Container unishop-produit-service Healthy 
+ Container unishop-commande-service Starting 
+ Container unishop-commande-service Started 
+@@BLANK
+@@CMDPS> echo Attente du redemarrage du service commande...
+Attente du redemarrage du service commande... 
+@@BLANK
+@@CMDPS> ping -n 16 127.0.0.1 >nul
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Status}}" | findstr /C:"commande-service" /C:"NAME"
+NAME                         STATUS
+unishop-commande-service     Up 15 seconds (healthy)
+@@BLANK

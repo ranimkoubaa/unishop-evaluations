@@ -1,0 +1,34 @@
+@@TITLE:UniShop Microservices - validation des requetes et reponse 400
+@@CMDPS> echo === Requete invalide : nom vide, e-mail invalide, quantite nulle ===
+=== Requete invalide : nom vide, e-mail invalide, quantite nulle === 
+@@BLANK
+@@CMDPS> type deploy\payloads\commande-invalide.json
+{"produitId":2,"nom":"","email":"adresse-invalide","quantite":0}
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-400.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-invalide.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 400
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-400.json | py -X utf8 deploy\lire-json.py
+{
+  "timestamp": "2026-12-19T00:45:41.536916537Z",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Un ou plusieurs champs sont invalides.",
+  "path": "/api/commandes",
+  "details": {
+    "nom": "Le nom du client est obligatoire.",
+    "email": "L'adresse e-mail n'est pas valide.",
+    "quantite": "La quantité doit être au moins égale à 1."
+  }
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Aucune commande supplementaire : toujours 5 commandes en base ===
+=== Aucune commande supplementaire : toujours 5 commandes en base === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/commandes | py -X utf8 -c "import sys,json; d=json.load(sys.stdin); print('nombre de commandes :', len(d)); print([(c['id'], c['statut']) for c in d])"
+nombre de commandes : 5
+[(5, 'CONFIRMEE'), (4, 'ANNULEE'), (3, 'ANNULEE'), (2, 'REFUSEE'), (1, 'CONFIRMEE')]
+@@BLANK

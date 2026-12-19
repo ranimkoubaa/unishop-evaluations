@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-19T00:47:38.657033338Z","status":409,"error":"Conflict","message":"Stock insuffisant pour le produit 1 : 999 demandé(s).","path":"/api/commandes","details":{"produitId":"1","quantiteDemandee":"999","quantiteDisponible":"8","commandeId":"9"}}

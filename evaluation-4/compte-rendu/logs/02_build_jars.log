@@ -1,0 +1,162 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] UniShop Microservices                                              [pom]
+[INFO] UniShop - Service Produit                                          [jar]
+[INFO] UniShop - Service Stock                                            [jar]
+[INFO] UniShop - Service Commande                                         [jar]
+[INFO] UniShop - Passerelle API                                           [jar]
+[INFO] 
+[INFO] ------------------< tn.unishop:unishop-microservices >------------------
+[INFO] Building UniShop Microservices 4.0.0                               [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ unishop-microservices ---
+[INFO] 
+[INFO] ---------------------< tn.unishop:produit-service >---------------------
+[INFO] Building UniShop - Service Produit 4.0.0                           [2/5]
+[INFO]   from produit-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ produit-service ---
+[INFO] Deleting D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\produit-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ produit-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ produit-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ produit-service ---
+[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ produit-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ produit-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ produit-service ---
+[INFO] Building jar: D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\produit-service\target\produit-service.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ produit-service ---
+[INFO] Replacing main artifact D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\produit-service\target\produit-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\produit-service\target\produit-service.jar.original
+[INFO] 
+[INFO] ----------------------< tn.unishop:stock-service >----------------------
+[INFO] Building UniShop - Service Stock 4.0.0                             [3/5]
+[INFO]   from stock-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ stock-service ---
+[INFO] Deleting D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\stock-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ stock-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ stock-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ stock-service ---
+[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ stock-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ stock-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ stock-service ---
+[INFO] Building jar: D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\stock-service\target\stock-service.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ stock-service ---
+[INFO] Replacing main artifact D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\stock-service\target\stock-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\stock-service\target\stock-service.jar.original
+[INFO] 
+[INFO] --------------------< tn.unishop:commande-service >---------------------
+[INFO] Building UniShop - Service Commande 4.0.0                          [4/5]
+[INFO]   from commande-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ commande-service ---
+[INFO] Deleting D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\commande-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commande-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ commande-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 22 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ commande-service ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ commande-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ commande-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ commande-service ---
+[INFO] Building jar: D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\commande-service\target\commande-service.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ commande-service ---
+[INFO] Replacing main artifact D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\commande-service\target\commande-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\commande-service\target\commande-service.jar.original
+[INFO] 
+[INFO] -------------------< tn.unishop:passerelle-service >--------------------
+[INFO] Building UniShop - Passerelle API 4.0.0                            [5/5]
+[INFO]   from passerelle-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ passerelle-service ---
+[INFO] Deleting D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\passerelle-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ passerelle-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ passerelle-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ passerelle-service ---
+[INFO] skip non existing resourceDirectory D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\passerelle-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ passerelle-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ passerelle-service ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ passerelle-service ---
+[INFO] Building jar: D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\passerelle-service\target\passerelle-service.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ passerelle-service ---
+[INFO] Replacing main artifact D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\passerelle-service\target\passerelle-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\passerelle-service\target\passerelle-service.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for UniShop Microservices 4.0.0:
+[INFO] 
+[INFO] UniShop Microservices .............................. SUCCESS [  0.180 s]
+[INFO] UniShop - Service Produit .......................... SUCCESS [  3.252 s]
+[INFO] UniShop - Service Stock ............................ SUCCESS [  1.629 s]
+[INFO] UniShop - Service Commande ......................... SUCCESS [  1.703 s]
+[INFO] UniShop - Passerelle API ........................... SUCCESS [  1.448 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.671 s
+[INFO] Finished at: 2026-12-19T01:38:54+01:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,48 @@
+@@TITLE:UniShop Microservices - API Produit via la passerelle
+@@CMDPS> echo === Recherche dans le catalogue via la passerelle : GET /api/produits?terme=souris ===
+=== Recherche dans le catalogue via la passerelle : GET /api/produits?terme=souris === 
+@@BLANK
+@@CMDPS> curl.exe -s "http://localhost:8088/api/produits?terme=souris" | py -X utf8 deploy\lire-json.py
+[
+  {
+    "id": 2,
+    "nom": "Souris sans fil",
+    "description": "Souris sans fil avec récepteur USB.",
+    "prix": 49.9,
+    "categorie": "Accessoires"
+  }
+]
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Detail d'un produit : GET /api/produits/2 ===
+=== Detail d'un produit : GET /api/produits/2 === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/produits/2 | py -X utf8 deploy\lire-json.py
+{
+  "id": 2,
+  "nom": "Souris sans fil",
+  "description": "Souris sans fil avec récepteur USB.",
+  "prix": 49.9,
+  "categorie": "Accessoires"
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Produit inconnu : GET /api/produits/99 ===
+=== Produit inconnu : GET /api/produits/99 === 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-produit-404.json -w "HTTP %{http_code}\n" http://localhost:8088/api/produits/99
+HTTP 404
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-produit-404.json | py -X utf8 deploy\lire-json.py
+{
+  "timestamp": "2026-12-19T00:40:24.375280409Z",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Produit introuvable : id 99.",
+  "path": "/api/produits/99"
+}
+@@BLANK

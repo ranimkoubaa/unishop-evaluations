@@ -1,0 +1,76 @@
+@@TITLE:UniShop Microservices - journal de la saga : nominal, refus et panne
+@@CMDPS> echo === Commande 8 : scenario nominal (produit 1, quantite 2) ===
+=== Commande 8 : scenario nominal (produit 1, quantite 2) === 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-8.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-nominale.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 201
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-8.json | py -X utf8 -c "import sys,json; c=json.load(sys.stdin); print('commande', c['id'], '|', c['statut'], '| reservation', c.get('reservationRef'))"
+commande 8 | CONFIRMEE | reservation CMD-8
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Commande 9 : stock insuffisant (produit 1, quantite 999) ===
+=== Commande 9 : stock insuffisant (produit 1, quantite 999) === 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-9.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-stock-insuffisant.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 409
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-9.json | py -X utf8 -c "import sys,json; c=json.load(sys.stdin); print(c['status'], c['error'], '|', c['message'], '|', c.get('details'))"
+409 Conflict | Stock insuffisant pour le produit 1 : 999 demandé(s). | {'produitId': '1', 'quantiteDemandee': '999', 'quantiteDisponible': '8', 'commandeId': '9'}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Commande 10 : panne du service stock (produit 3, quantite 1) ===
+=== Commande 10 : panne du service stock (produit 3, quantite 1) === 
+@@BLANK
+@@CMDPS> docker compose stop stock-service
+ Container unishop-stock-service Stopping 
+ Container unishop-stock-service Stopped 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-10.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-annulation.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 503
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-10.json | py -X utf8 -c "import sys,json; c=json.load(sys.stdin); print(c['status'], c['error'], '|', c['message'], '|', c.get('details'))"
+503 Service Unavailable | Le service stock est injoignable (stock-service). | {'service': 'stock-service', 'commandeId': '10'}
+@@BLANK
+@@CMDPS> docker compose start stock-service
+ Container unishop-db-stock Waiting 
+ Container unishop-db-stock Healthy 
+ Container unishop-stock-service Starting 
+ Container unishop-stock-service Started 
+@@BLANK
+@@CMDPS> ping -n 16 127.0.0.1 >nul
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Status}}" | findstr /C:"stock-service" /C:"NAME"
+NAME                         STATUS
+unishop-stock-service        Up 15 seconds (healthy)
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Journal de la saga dans commande-service (18 dernieres lignes) ===
+=== Journal de la saga dans commande-service (18 dernieres lignes) === 
+@@BLANK
+@@CMDPS> docker compose logs --no-color --no-log-prefix commande-service 2>nul | py -X utf8 deploy\lire-journal.py 18
+00:47:38  INFO  ProduitClient    Appel du service produit : GET /api/produits/1
+00:47:38  INFO  ProduitClient    Produit reçu : 1 'Ordinateur portable', prix 1899.00 TND
+00:47:38  INFO  CommandeService  Commande 8 créée en EN_ATTENTE, réservation du stock avec la référence CMD-8
+00:47:38  INFO  StockClient      Appel du service stock : POST /api/stocks/reservations (référence CMD-8, produit 1, quantité 2)
+00:47:38  INFO  StockClient      Réservation CMD-8 acceptée, stock restant : 8
+00:47:38  INFO  CommandeService  Commande 8 confirmée avec la réservation CMD-8.
+00:47:38  INFO  ProduitClient    Appel du service produit : GET /api/produits/1
+00:47:38  INFO  ProduitClient    Produit reçu : 1 'Ordinateur portable', prix 1899.00 TND
+00:47:38  INFO  CommandeService  Commande 9 créée en EN_ATTENTE, réservation du stock avec la référence CMD-9
+00:47:38  INFO  StockClient      Appel du service stock : POST /api/stocks/reservations (référence CMD-9, produit 1, quantité 999)
+00:47:38  WARN  StockClient      Le service stock a répondu HTTP 409 pour la réservation CMD-9
+00:47:38  INFO  CommandeService  Commande 9 refusée : stock insuffisant.
+00:47:39  INFO  ProduitClient    Appel du service produit : GET /api/produits/3
+00:47:39  INFO  ProduitClient    Produit reçu : 3 'Clavier USB', prix 69.00 TND
+00:47:39  INFO  CommandeService  Commande 10 créée en EN_ATTENTE, réservation du stock avec la référence CMD-10
+00:47:39  INFO  StockClient      Appel du service stock : POST /api/stocks/reservations (référence CMD-10, produit 3, quantité 1)
+00:47:44  WARN  StockClient      Le service stock est injoignable : stock-service
+00:47:44  WARN  CommandeService  Commande 10 annulée : service stock indisponible (Le service stock est injoignable (stock-service).).
+@@BLANK

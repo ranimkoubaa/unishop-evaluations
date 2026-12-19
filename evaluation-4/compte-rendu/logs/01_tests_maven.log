@@ -1,0 +1,356 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] UniShop Microservices                                              [pom]
+[INFO] UniShop - Service Produit                                          [jar]
+[INFO] UniShop - Service Stock                                            [jar]
+[INFO] UniShop - Service Commande                                         [jar]
+[INFO] UniShop - Passerelle API                                           [jar]
+[INFO] 
+[INFO] ------------------< tn.unishop:unishop-microservices >------------------
+[INFO] Building UniShop Microservices 4.0.0                               [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ---------------------< tn.unishop:produit-service >---------------------
+[INFO] Building UniShop - Service Produit 4.0.0                           [2/5]
+[INFO]   from produit-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ produit-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ produit-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ produit-service ---
+[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ produit-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ produit-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tn.unishop.produit.ProduitIntegrationTest
+01:38:15.873 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.unishop.produit.ProduitIntegrationTest]: ProduitIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:38:15.966 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.unishop.produit.ProduitApplication for test class tn.unishop.produit.ProduitIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-19T01:38:16.379+01:00  INFO 26072 --- [produit-service] [           main] t.u.produit.ProduitIntegrationTest       : Starting ProduitIntegrationTest using Java 21.0.11 with PID 26072 (started by pc in D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\produit-service)
+2026-12-19T01:38:16.379+01:00  INFO 26072 --- [produit-service] [           main] t.u.produit.ProduitIntegrationTest       : The following 1 profile is active: "test"
+2026-12-19T01:38:17.712+01:00  INFO 26072 --- [produit-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-19T01:38:17.725+01:00  INFO 26072 --- [produit-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T01:38:17.725+01:00  INFO 26072 --- [produit-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-12-19T01:38:17.762+01:00  INFO 26072 --- [produit-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T01:38:17.772+01:00  INFO 26072 --- [produit-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1374 ms
+2026-12-19T01:38:17.967+01:00  INFO 26072 --- [produit-service] [           main] com.zaxxer.hikari.HikariDataSource       : ProduitPool - Starting...
+2026-12-19T01:38:18.144+01:00  INFO 26072 --- [produit-service] [           main] com.zaxxer.hikari.pool.HikariPool        : ProduitPool - Added connection conn0: url=jdbc:h2:mem:produit_test user=SA
+2026-12-19T01:38:18.147+01:00  INFO 26072 --- [produit-service] [           main] com.zaxxer.hikari.HikariDataSource       : ProduitPool - Start completed.
+2026-12-19T01:38:19.100+01:00  INFO 26072 --- [produit-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T01:38:19.393+01:00  INFO 26072 --- [produit-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 58226 (http) with context path '/'
+2026-12-19T01:38:19.414+01:00  INFO 26072 --- [produit-service] [           main] t.u.produit.ProduitIntegrationTest       : Started ProduitIntegrationTest in 3.317 seconds (process running for 4.083)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\DEV\SOA\outils\Maven\depot_local\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-19T01:38:20.303+01:00  INFO 26072 --- [produit-service] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T01:38:20.303+01:00  INFO 26072 --- [produit-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T01:38:20.303+01:00  INFO 26072 --- [produit-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.891 s -- in tn.unishop.produit.ProduitIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ----------------------< tn.unishop:stock-service >----------------------
+[INFO] Building UniShop - Service Stock 4.0.0                             [3/5]
+[INFO]   from stock-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ stock-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ stock-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ stock-service ---
+[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ stock-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ stock-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tn.unishop.stock.StockIntegrationTest
+01:38:21.996 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.unishop.stock.StockIntegrationTest]: StockIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:38:22.093 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.unishop.stock.StockApplication for test class tn.unishop.stock.StockIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-19T01:38:22.515+01:00  INFO 25236 --- [stock-service] [           main] tn.unishop.stock.StockIntegrationTest    : Starting StockIntegrationTest using Java 21.0.11 with PID 25236 (started by pc in D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\stock-service)
+2026-12-19T01:38:22.515+01:00  INFO 25236 --- [stock-service] [           main] tn.unishop.stock.StockIntegrationTest    : The following 1 profile is active: "test"
+2026-12-19T01:38:23.881+01:00  INFO 25236 --- [stock-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-19T01:38:23.893+01:00  INFO 25236 --- [stock-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T01:38:23.893+01:00  INFO 25236 --- [stock-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-12-19T01:38:23.944+01:00  INFO 25236 --- [stock-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T01:38:23.944+01:00  INFO 25236 --- [stock-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1406 ms
+2026-12-19T01:38:24.149+01:00  INFO 25236 --- [stock-service] [           main] com.zaxxer.hikari.HikariDataSource       : StockPool - Starting...
+2026-12-19T01:38:24.319+01:00  INFO 25236 --- [stock-service] [           main] com.zaxxer.hikari.pool.HikariPool        : StockPool - Added connection conn0: url=jdbc:h2:mem:stock_test user=SA
+2026-12-19T01:38:24.322+01:00  INFO 25236 --- [stock-service] [           main] com.zaxxer.hikari.HikariDataSource       : StockPool - Start completed.
+2026-12-19T01:38:25.378+01:00  INFO 25236 --- [stock-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T01:38:25.658+01:00  INFO 25236 --- [stock-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 58229 (http) with context path '/'
+2026-12-19T01:38:25.683+01:00  INFO 25236 --- [stock-service] [           main] tn.unishop.stock.StockIntegrationTest    : Started StockIntegrationTest in 3.459 seconds (process running for 4.227)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\DEV\SOA\outils\Maven\depot_local\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-19T01:38:26.558+01:00  INFO 25236 --- [stock-service] [o-auto-1-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T01:38:26.558+01:00  INFO 25236 --- [stock-service] [o-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T01:38:26.558+01:00  INFO 25236 --- [stock-service] [o-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.288 s -- in tn.unishop.stock.StockIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --------------------< tn.unishop:commande-service >---------------------
+[INFO] Building UniShop - Service Commande 4.0.0                          [4/5]
+[INFO]   from commande-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commande-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ commande-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ commande-service ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ commande-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ commande-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tn.unishop.commande.CommandeCompensationIntegrationTest
+01:38:28.553 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.unishop.commande.CommandeCompensationIntegrationTest]: CommandeCompensationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:38:28.647 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.unishop.commande.CommandeApplication for test class tn.unishop.commande.CommandeCompensationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-19T01:38:29.273+01:00  INFO 14040 --- [commande-service] [           main] .u.c.CommandeCompensationIntegrationTest : Starting CommandeCompensationIntegrationTest using Java 21.0.11 with PID 14040 (started by pc in D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\commande-service)
+2026-12-19T01:38:29.273+01:00  INFO 14040 --- [commande-service] [           main] .u.c.CommandeCompensationIntegrationTest : The following 1 profile is active: "test"
+2026-12-19T01:38:30.557+01:00  INFO 14040 --- [commande-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-19T01:38:30.560+01:00  INFO 14040 --- [commande-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T01:38:30.560+01:00  INFO 14040 --- [commande-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-12-19T01:38:30.608+01:00  INFO 14040 --- [commande-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T01:38:30.608+01:00  INFO 14040 --- [commande-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1314 ms
+2026-12-19T01:38:30.886+01:00  INFO 14040 --- [commande-service] [           main] com.zaxxer.hikari.HikariDataSource       : CommandePool - Starting...
+2026-12-19T01:38:31.093+01:00  INFO 14040 --- [commande-service] [           main] com.zaxxer.hikari.pool.HikariPool        : CommandePool - Added connection conn0: url=jdbc:h2:mem:commande_compensation user=SA
+2026-12-19T01:38:31.093+01:00  INFO 14040 --- [commande-service] [           main] com.zaxxer.hikari.HikariDataSource       : CommandePool - Start completed.
+2026-12-19T01:38:31.965+01:00  INFO 14040 --- [commande-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T01:38:32.259+01:00  INFO 14040 --- [commande-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 64827 (http) with context path '/'
+2026-12-19T01:38:32.275+01:00  INFO 14040 --- [commande-service] [           main] .u.c.CommandeCompensationIntegrationTest : Started CommandeCompensationIntegrationTest in 3.287 seconds (process running for 4.277)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (D:\DEV\SOA\outils\Maven\depot_local\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-19T01:38:33.196+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T01:38:33.198+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T01:38:33.198+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-19T01:38:33.378+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] t.unishop.commande.client.ProduitClient  : Appel du service produit : GET /api/produits/2
+2026-12-19T01:38:33.419+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] t.unishop.commande.client.ProduitClient  : Produit reçu : 2 'Souris sans fil', prix 49.90 TND
+2026-12-19T01:38:33.459+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] t.u.commande.service.CommandeService     : Commande 1 créée en EN_ATTENTE, réservation du stock avec la référence CMD-1
+2026-12-19T01:38:33.461+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] tn.unishop.commande.client.StockClient   : Appel du service stock : POST /api/stocks/reservations (référence CMD-1, produit 2, quantité 1)
+2026-12-19T01:38:33.485+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] tn.unishop.commande.client.StockClient   : Réservation CMD-1 acceptée, stock restant : 39
+2026-12-19T01:38:33.485+01:00 ERROR 14040 --- [commande-service] [o-auto-1-exec-1] t.u.commande.service.CommandeService     : Échec de confirmation de la commande 1 : Échec simulé de la confirmation de la commande.
+2026-12-19T01:38:33.485+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] tn.unishop.commande.client.StockClient   : Compensation : DELETE /api/stocks/reservations/CMD-1
+2026-12-19T01:38:33.490+01:00  INFO 14040 --- [commande-service] [o-auto-1-exec-1] tn.unishop.commande.client.StockClient   : Réservation CMD-1 libérée avec succès.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.196 s -- in tn.unishop.commande.CommandeCompensationIntegrationTest
+[INFO] Running tn.unishop.commande.CommandeIntegrationTest
+2026-12-19T01:38:33.647+01:00  INFO 14040 --- [commande-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tn.unishop.commande.CommandeIntegrationTest]: CommandeIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-19T01:38:33.650+01:00  INFO 14040 --- [commande-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tn.unishop.commande.CommandeApplication for test class tn.unishop.commande.CommandeIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-19T01:38:33.692+01:00  INFO 14040 --- [commande-service] [           main] t.u.commande.CommandeIntegrationTest     : Starting CommandeIntegrationTest using Java 21.0.11 with PID 14040 (started by pc in D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\commande-service)
+2026-12-19T01:38:33.693+01:00  INFO 14040 --- [commande-service] [           main] t.u.commande.CommandeIntegrationTest     : The following 1 profile is active: "test"
+2026-12-19T01:38:34.115+01:00  INFO 14040 --- [commande-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-19T01:38:34.116+01:00  INFO 14040 --- [commande-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T01:38:34.117+01:00  INFO 14040 --- [commande-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-12-19T01:38:34.142+01:00  INFO 14040 --- [commande-service] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-19T01:38:34.142+01:00  INFO 14040 --- [commande-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 448 ms
+2026-12-19T01:38:34.229+01:00  INFO 14040 --- [commande-service] [           main] com.zaxxer.hikari.HikariDataSource       : CommandePool - Starting...
+2026-12-19T01:38:34.232+01:00  INFO 14040 --- [commande-service] [           main] com.zaxxer.hikari.pool.HikariPool        : CommandePool - Added connection conn1: url=jdbc:h2:mem:commande_test user=SA
+2026-12-19T01:38:34.232+01:00  INFO 14040 --- [commande-service] [           main] com.zaxxer.hikari.HikariDataSource       : CommandePool - Start completed.
+2026-12-19T01:38:34.386+01:00  INFO 14040 --- [commande-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T01:38:34.415+01:00  INFO 14040 --- [commande-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 64834 (http) with context path '/'
+2026-12-19T01:38:34.425+01:00  INFO 14040 --- [commande-service] [           main] t.u.commande.CommandeIntegrationTest     : Started CommandeIntegrationTest in 0.765 seconds (process running for 6.427)
+2026-12-19T01:38:34.439+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T01:38:34.440+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T01:38:34.440+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-19T01:38:34.452+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-1] t.unishop.commande.client.ProduitClient  : Appel du service produit : GET /api/produits/99
+2026-12-19T01:38:34.459+01:00  WARN 14040 --- [commande-service] [o-auto-2-exec-1] t.unishop.commande.client.ProduitClient  : Le service produit a répondu HTTP 404 pour le produit 99
+2026-12-19T01:38:34.488+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-3] t.unishop.commande.client.ProduitClient  : Appel du service produit : GET /api/produits/2
+2026-12-19T01:38:34.490+01:00  WARN 14040 --- [commande-service] [o-auto-2-exec-3] t.unishop.commande.client.ProduitClient  : Le service produit a répondu HTTP 503 pour le produit 2
+2026-12-19T01:38:34.512+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-5] t.unishop.commande.client.ProduitClient  : Appel du service produit : GET /api/produits/2
+2026-12-19T01:38:34.515+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-5] t.unishop.commande.client.ProduitClient  : Produit reçu : 2 'Souris sans fil', prix 49.90 TND
+2026-12-19T01:38:34.519+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-5] t.u.commande.service.CommandeService     : Commande 1 créée en EN_ATTENTE, réservation du stock avec la référence CMD-1
+2026-12-19T01:38:34.519+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-5] tn.unishop.commande.client.StockClient   : Appel du service stock : POST /api/stocks/reservations (référence CMD-1, produit 2, quantité 1)
+2026-12-19T01:38:34.522+01:00  WARN 14040 --- [commande-service] [o-auto-2-exec-5] tn.unishop.commande.client.StockClient   : Le service stock a répondu HTTP 503 pour la réservation CMD-1
+2026-12-19T01:38:34.523+01:00  WARN 14040 --- [commande-service] [o-auto-2-exec-5] t.u.commande.service.CommandeService     : Commande 1 annulée : service stock indisponible (Le service stock a répondu en erreur (HTTP 503).).
+2026-12-19T01:38:34.550+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-7] t.unishop.commande.client.ProduitClient  : Appel du service produit : GET /api/produits/2
+2026-12-19T01:38:34.552+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-7] t.unishop.commande.client.ProduitClient  : Produit reçu : 2 'Souris sans fil', prix 49.90 TND
+2026-12-19T01:38:34.553+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-7] t.u.commande.service.CommandeService     : Commande 1 créée en EN_ATTENTE, réservation du stock avec la référence CMD-1
+2026-12-19T01:38:34.553+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-7] tn.unishop.commande.client.StockClient   : Appel du service stock : POST /api/stocks/reservations (référence CMD-1, produit 2, quantité 2)
+2026-12-19T01:38:34.558+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-7] tn.unishop.commande.client.StockClient   : Réservation CMD-1 acceptée, stock restant : 38
+2026-12-19T01:38:34.559+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-7] t.u.commande.service.CommandeService     : Commande 1 confirmée avec la réservation CMD-1.
+2026-12-19T01:38:34.625+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-2] t.unishop.commande.client.ProduitClient  : Appel du service produit : GET /api/produits/1
+2026-12-19T01:38:34.626+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-2] t.unishop.commande.client.ProduitClient  : Produit reçu : 1 'Ordinateur portable', prix 1899.00 TND
+2026-12-19T01:38:34.629+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-2] t.u.commande.service.CommandeService     : Commande 1 créée en EN_ATTENTE, réservation du stock avec la référence CMD-1
+2026-12-19T01:38:34.631+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-2] tn.unishop.commande.client.StockClient   : Appel du service stock : POST /api/stocks/reservations (référence CMD-1, produit 1, quantité 999)
+2026-12-19T01:38:34.637+01:00  WARN 14040 --- [commande-service] [o-auto-2-exec-2] tn.unishop.commande.client.StockClient   : Le service stock a répondu HTTP 409 pour la réservation CMD-1
+2026-12-19T01:38:34.639+01:00  INFO 14040 --- [commande-service] [o-auto-2-exec-2] t.u.commande.service.CommandeService     : Commande 1 refusée : stock insuffisant.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.046 s -- in tn.unishop.commande.CommandeIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -------------------< tn.unishop:passerelle-service >--------------------
+[INFO] Building UniShop - Passerelle API 4.0.0                            [5/5]
+[INFO]   from passerelle-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ passerelle-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ passerelle-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ passerelle-service ---
+[INFO] skip non existing resourceDirectory D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\passerelle-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ passerelle-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ passerelle-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tn.unishop.passerelle.PasserelleIntegrationTest
+01:38:36.267 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tn.unishop.passerelle.PasserelleIntegrationTest]: PasserelleIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:38:36.361 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tn.unishop.passerelle.PasserelleApplication for test class tn.unishop.passerelle.PasserelleIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-19T01:38:36.956+01:00  INFO 12532 --- [passerelle-service] [           main] t.u.p.PasserelleIntegrationTest          : Starting PasserelleIntegrationTest using Java 21.0.11 with PID 12532 (started by pc in D:\iit\2eme\architecture\Evaluations\Evaluation 4\UniShop_Microservices\passerelle-service)
+2026-12-19T01:38:36.956+01:00  INFO 12532 --- [passerelle-service] [           main] t.u.p.PasserelleIntegrationTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T01:38:38.086+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=5758cc8c-e41b-33c1-a838-80399bd47c2d
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-19T01:38:39.283+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-19T01:38:39.290+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-19T01:38:39.541+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-19T01:38:39.916+01:00  INFO 12532 --- [passerelle-service] [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 65480 (http)
+2026-12-19T01:38:39.976+01:00  INFO 12532 --- [passerelle-service] [           main] t.u.p.PasserelleIntegrationTest          : Started PasserelleIntegrationTest in 3.335 seconds (process running for 4.477)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (D:\DEV\SOA\outils\Maven\depot_local\net\bytebuddy\byte-buddy-agent\1.17.7\byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.162 s -- in tn.unishop.passerelle.PasserelleIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for UniShop Microservices 4.0.0:
+[INFO] 
+[INFO] UniShop Microservices .............................. SUCCESS [  0.002 s]
+[INFO] UniShop - Service Produit .......................... SUCCESS [  7.108 s]
+[INFO] UniShop - Service Stock ............................ SUCCESS [  6.558 s]
+[INFO] UniShop - Service Commande ......................... SUCCESS [  7.282 s]
+[INFO] UniShop - Passerelle API ........................... SUCCESS [  8.837 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  30.214 s
+[INFO] Finished at: 2026-12-19T01:38:43+01:00
+[INFO] ------------------------------------------------------------------------

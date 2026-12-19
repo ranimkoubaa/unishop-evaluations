@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS produit;
+
+CREATE TABLE produit (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nom VARCHAR(120) NOT NULL,
+  description TEXT,
+  prix DECIMAL(10,2) NOT NULL,
+  categorie VARCHAR(80) NOT NULL
+);

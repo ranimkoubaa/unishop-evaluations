@@ -1,0 +1,118 @@
+@@TITLE:UniShop Microservices - journal de la saga de compensation
+@@CMDPS> echo === Activation du profil de demonstration de la compensation ===
+=== Activation du profil de demonstration de la compensation === 
+@@BLANK
+@@CMDPS> docker compose -f docker-compose.yml -f docker-compose.compensation.yml up -d commande-service
+ Container unishop-stock-service Running 
+ Container unishop-db-produit Running 
+ Container unishop-db-stock Running 
+ Container unishop-db-commande Running 
+ Container unishop-produit-service Running 
+ Container unishop-commande-service Recreate 
+ Container unishop-commande-service Recreated 
+ Container unishop-db-produit Waiting 
+ Container unishop-db-stock Waiting 
+ Container unishop-db-commande Waiting 
+ Container unishop-db-stock Healthy 
+ Container unishop-stock-service Waiting 
+ Container unishop-db-produit Healthy 
+ Container unishop-produit-service Waiting 
+ Container unishop-db-commande Healthy 
+ Container unishop-produit-service Healthy 
+ Container unishop-stock-service Healthy 
+ Container unishop-commande-service Starting 
+ Container unishop-commande-service Started 
+@@BLANK
+@@CMDPS> echo Attente du redemarrage du service commande...
+Attente du redemarrage du service commande... 
+@@BLANK
+@@CMDPS> ping -n 16 127.0.0.1 >nul
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Status}}" | findstr /C:"commande-service" /C:"NAME"
+NAME                         STATUS
+unishop-commande-service     Up 15 seconds (healthy)
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Commande 11 : echec force de la confirmation apres reservation du stock ===
+=== Commande 11 : echec force de la confirmation apres reservation du stock === 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-11.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-compensation.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 503
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-11.json | py -X utf8 -c "import sys,json; c=json.load(sys.stdin); print(c['status'], c['error'], '|', c['message'], '|', c.get('details'))"
+503 Service Unavailable | La confirmation de la commande a échoué ; la réservation de stock a été libérée (libération=true). | {'service': 'commande-service', 'commandeId': '11'}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Etat de la commande 11 et de la reservation CMD-11 ===
+=== Etat de la commande 11 et de la reservation CMD-11 === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/commandes/11 | py -X utf8 -c "import sys,json; c=json.load(sys.stdin); print('commande', c['id'], '|', c['statut'], '| motif', c.get('motif'), '| lignes', [(l['produitId'], l['quantite']) for l in c['lignes']])"
+commande 11 | ANNULEE | motif ECHEC_CONFIRMATION | lignes [(4, 3)]
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/reservations/CMD-11 | py -X utf8 deploy\lire-json.py
+{
+  "reference": "CMD-11",
+  "produitId": 4,
+  "quantite": 3,
+  "quantiteRestante": 18,
+  "statut": "LIBEREE"
+}
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/4 | py -X utf8 deploy\lire-json.py
+{
+  "produitId": 4,
+  "quantite": 18
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Journal de la saga de compensation dans commande-service ===
+=== Journal de la saga de compensation dans commande-service === 
+@@BLANK
+@@CMDPS> docker compose logs --no-color --no-log-prefix commande-service 2>nul | py -X utf8 deploy\lire-journal.py 7
+00:48:51  INFO  ProduitClient    Produit reçu : 4 'Casque audio', prix 119.50 TND
+00:48:51  INFO  CommandeService  Commande 11 créée en EN_ATTENTE, réservation du stock avec la référence CMD-11
+00:48:51  INFO  StockClient      Appel du service stock : POST /api/stocks/reservations (référence CMD-11, produit 4, quantité 3)
+00:48:51  INFO  StockClient      Réservation CMD-11 acceptée, stock restant : 15
+00:48:51  ERROR CommandeService  Échec de confirmation de la commande 11 : Échec simulé de la confirmation de la commande.
+00:48:51  INFO  StockClient      Compensation : DELETE /api/stocks/reservations/CMD-11
+00:48:51  INFO  StockClient      Réservation CMD-11 libérée avec succès.
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Retour au fonctionnement normal du service commande ===
+=== Retour au fonctionnement normal du service commande === 
+@@BLANK
+@@CMDPS> docker compose up -d commande-service
+ Container unishop-db-produit Running 
+ Container unishop-db-stock Running 
+ Container unishop-db-commande Running 
+ Container unishop-produit-service Running 
+ Container unishop-stock-service Running 
+ Container unishop-commande-service Recreate 
+ Container unishop-commande-service Recreated 
+ Container unishop-db-stock Waiting 
+ Container unishop-db-produit Waiting 
+ Container unishop-db-commande Waiting 
+ Container unishop-db-produit Healthy 
+ Container unishop-produit-service Waiting 
+ Container unishop-db-stock Healthy 
+ Container unishop-stock-service Waiting 
+ Container unishop-db-commande Healthy 
+ Container unishop-stock-service Healthy 
+ Container unishop-produit-service Healthy 
+ Container unishop-commande-service Starting 
+ Container unishop-commande-service Started 
+@@BLANK
+@@CMDPS> ping -n 16 127.0.0.1 >nul
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Status}}" | findstr /C:"commande-service" /C:"NAME"
+NAME                         STATUS
+unishop-commande-service     Up 15 seconds (healthy)
+@@BLANK

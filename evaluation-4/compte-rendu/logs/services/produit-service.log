@@ -1,0 +1,27 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-19T00:42:17.775Z  INFO 1 --- [produit-service] [           main] tn.unishop.produit.ProduitApplication    : Starting ProduitApplication v4.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-19T00:42:17.780Z  INFO 1 --- [produit-service] [           main] tn.unishop.produit.ProduitApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T00:42:20.106Z  INFO 1 --- [produit-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8085 (http)
+2026-12-19T00:42:20.130Z  INFO 1 --- [produit-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T00:42:20.130Z  INFO 1 --- [produit-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2026-12-19T00:42:20.182Z  INFO 1 --- [produit-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T00:42:20.183Z  INFO 1 --- [produit-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2333 ms
+2026-12-19T00:42:21.931Z  INFO 1 --- [produit-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T00:42:22.088Z  INFO 1 --- [produit-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8085 (http) with context path '/'
+2026-12-19T00:42:22.113Z  INFO 1 --- [produit-service] [           main] tn.unishop.produit.ProduitApplication    : Started ProduitApplication in 4.927 seconds (process running for 5.397)
+2026-12-19T00:42:26.859Z  INFO 1 --- [produit-service] [nio-8085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T00:42:26.859Z  INFO 1 --- [produit-service] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T00:42:26.860Z  INFO 1 --- [produit-service] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-19T00:42:26.909Z  INFO 1 --- [produit-service] [nio-8085-exec-1] com.zaxxer.hikari.HikariDataSource       : ProduitPool - Starting...
+2026-12-19T00:42:27.107Z  INFO 1 --- [produit-service] [nio-8085-exec-1] com.zaxxer.hikari.pool.HikariPool        : ProduitPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@36cc0032
+2026-12-19T00:42:27.109Z  INFO 1 --- [produit-service] [nio-8085-exec-1] com.zaxxer.hikari.HikariDataSource       : ProduitPool - Start completed.

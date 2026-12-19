@@ -1,0 +1,45 @@
+@@TITLE:UniShop Microservices - sante des services et passerelle
+@@CMDPS> echo === Sante de chaque service (endpoint Actuator du conteneur) ===
+=== Sante de chaque service (endpoint Actuator du conteneur) === 
+@@BLANK
+@@CMDPS> for %P in (8085 8087 8086 8088) do @curl.exe -s http://localhost:%P/actuator/health | py -X utf8 -c "import sys,json; d=json.load(sys.stdin); print('port %P : statut', d['status'])"
+port 8085 : statut UP
+port 8087 : statut UP
+port 8086 : statut UP
+port 8088 : statut UP
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Vue agregee par la passerelle : GET /api/passerelle/services ===
+=== Vue agregee par la passerelle : GET /api/passerelle/services === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/passerelle/services | py -X utf8 deploy\lire-json.py
+{
+  "passerelle": {
+    "nom": "passerelle-service",
+    "statut": "UP"
+  },
+  "services": [
+    {
+      "nom": "produit-service",
+      "url": "http://produit-service:8085",
+      "statut": "UP",
+      "baseDeDonnees": "UP"
+    },
+    {
+      "nom": "stock-service",
+      "url": "http://stock-service:8087",
+      "statut": "UP",
+      "baseDeDonnees": "UP"
+    },
+    {
+      "nom": "commande-service",
+      "url": "http://commande-service:8086",
+      "statut": "UP",
+      "baseDeDonnees": "UP"
+    }
+  ],
+  "horodatage": "2026-12-19T00:40:22.680294324Z"
+}
+@@BLANK

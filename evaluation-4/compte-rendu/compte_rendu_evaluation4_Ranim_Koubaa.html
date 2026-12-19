@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compte rendu Évaluation 4 - Architecture microservices UniShop - Ranim Koubaa</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  @page landscape { size: A4 landscape; margin: 8mm 8mm 8mm 8mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    color: #1f1f1f;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 980px;
+    padding: 22px 26px 50px 26px;
+    background: #ffffff;
+  }
+  h1, h2, h3, h4 { color: #1f3864; font-family: "Calibri", "Segoe UI", Arial, sans-serif; page-break-after: avoid; break-after: avoid; }
+  h1 { font-size: 19pt; font-weight: 700; margin: 18px 0 8px 0; padding-bottom: 4px; border-bottom: 1.5px solid #1f3864; }
+  h2 { font-size: 14pt; margin: 22px 0 6px 0; padding-bottom: 2px; border-bottom: 1px solid #9db3d1; }
+  h3 { font-size: 12.3pt; margin: 15px 0 5px 0; }
+  h4 { font-size: 11.5pt; margin: 12px 0 4px 0; }
+  p { margin: 5px 0 8px 0; text-align: justify; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 24px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.8pt; background: #f2f2f2; color: #9c1f1f; padding: 0 3px; }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.2pt;
+    line-height: 1.4;
+    background: #f7f9fb;
+    color: #1f2328;
+    padding: 10px 13px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 7px 0 11px 0;
+    border: 1px solid #c9d3df;
+    border-left: 3px solid #1f3864;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: 9.2pt; }
+
+  /* ---------- Page de garde ---------- */
+  .cover { page-break-after: always; padding-top: 34px; text-align: center; }
+  .cover-band { padding: 0; color: #1f1f1f; }
+  .cover-band .kicker { font-size: 11pt; letter-spacing: 1px; text-transform: uppercase; color: #333333; margin-bottom: 34px; }
+  .cover-band h1 { color: #1f3864; border-bottom: none; font-size: 25pt; margin: 0 0 6px 0; line-height: 1.15; padding: 0; }
+  .cover-band .sub { font-size: 14pt; color: #333333; margin-top: 6px; }
+  .cover-band .sub2 { font-size: 11.5pt; color: #444444; margin-top: 8px; }
+  .cover-body { margin-top: 42px; }
+  .cover-table { width: 88%; border-collapse: collapse; margin: 34px auto 0 auto; text-align: left; }
+  .cover-table td { padding: 7px 10px; border-bottom: 1px solid #d0d7e2; font-size: 11.5pt; vertical-align: top; }
+  .cover-table td.lbl { width: 30%; color: #333333; font-weight: 700; }
+  .student-card { margin-top: 30px; padding: 0; background: transparent; border: none; }
+  .student-card .label { font-size: 10.5pt; letter-spacing: 0.5px; color: #555555; }
+  .student-card .name { font-size: 21pt; font-weight: 700; color: #1f3864; margin-top: 3px; }
+  .student-card .detail { font-size: 11.5pt; color: #333333; margin-top: 3px; }
+
+  /* ---------- Sommaire ---------- */
+  .toc { padding: 4px 0 2px 0; margin: 8px 0 4px 0; font-size: 10.2pt; line-height: 1.32; page-break-after: always; }
+  .toc h2 { margin-top: 0; margin-bottom: 2px; font-size: 13.5pt; border-bottom: 1px solid #9db3d1; padding-bottom: 2px; }
+  .toc ol { margin: 3px 0 0 0; padding-left: 22px; }
+  .toc li { margin: 0; }
+  .toc a { color: #1f3864; text-decoration: none; }
+  .toc ol ol { margin-top: 0; font-size: 9.8pt; }
+
+  /* ---------- Encadres ---------- */
+  .note { background: #fffaf0; border-left: 3px solid #c9971c; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .note b { color: #7a5a00; }
+  .info { background: #f0f5fb; border-left: 3px solid #2f5597; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .ok { background: #f1f8f1; border-left: 3px solid #2e7d32; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box { background: #fdf2f2; border-left: 3px solid #a32020; padding: 8px 12px; margin: 9px 0 11px 0; font-size: 10.8pt; }
+  .err-box b { color: #8a1c1c; }
+
+  /* ---------- Tableaux ---------- */
+  table.grid { width: 100%; border-collapse: collapse; margin: 8px 0 13px 0; font-size: 10.3pt; }
+  table.grid thead { display: table-header-group; }
+  table.grid tr { page-break-inside: avoid; break-inside: avoid; }
+  table.grid th { background: #e8eef7; color: #1f1f1f; text-align: left; padding: 6px 8px; border: 1px solid #9db3d1; font-size: 10pt; }
+  table.grid td { padding: 5px 8px; border: 1px solid #b7c4d6; vertical-align: top; }
+  table.grid tr:nth-child(even) td { background: #f7f9fc; }
+  table.grid td.c { text-align: center; }
+  table.grid.keep { page-break-inside: avoid; break-inside: avoid; }
+  .badge-ok { color: #1b6e2a; font-weight: 700; font-size: 10pt; }
+  .badge-ko { color: #a32020; font-weight: 700; font-size: 10pt; }
+  .badge-info { color: #1f4e99; font-weight: 700; font-size: 10pt; }
+
+  /* ---------- Captures ---------- */
+  figure.capture { margin: 10px 0 2px 0; page-break-inside: avoid; }
+  figure.capture img { max-width: 100%; max-height: 220mm; width: auto; height: auto; display: block; margin: 0 auto; border: 1px solid #b7c4d6; }
+  .diagram-page { page: landscape; page-break-before: always; page-break-after: always; margin: 0; padding: 0; }
+  .diagram-page figure.capture { margin: 0; }
+  .diagram-page figure.capture img { max-height: 168mm; width: auto; max-width: 100%; }
+  .diagram-page .figcaption { margin-bottom: 0; }
+  .figcaption { font-size: 9.5pt; color: #333333; margin: 3px 0 14px 0; font-style: italic; text-align: center; page-break-before: avoid; break-before: avoid; page-break-inside: avoid; break-inside: avoid; }
+  .fig-label { font-style: normal; font-weight: 700; color: #1f3864; }
+
+  .page-break { page-break-before: always; }
+  .small { font-size: 10pt; color: #555555; }
+  .center { text-align: center; }
+  .repo { background: #f7f9fc; border: 1px solid #b7c4d6; padding: 9px 13px; margin: 10px 0 12px 0; font-size: 10.8pt; }
+  .repo b { color: #1f3864; }
+</style>
+</head>
+<body>
+
+<!-- ================= COUVERTURE ================= -->
+<div class="cover">
+  <div class="cover-band">
+    <div class="kicker">Institut International de Technologie (IIT)</div>
+    <h1>Évaluation 4<br>Architecture microservices</h1>
+    <div class="sub">UniShop : décomposition, services REST, saga de commande et déploiement Docker</div>
+    <div class="sub2">Architecture Logicielle - Évaluations</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="student-card">
+      <div class="label">Réalisé par</div>
+      <div class="name">Ranim Koubaa</div>
+      <div class="detail">Génie Informatique, 2<sup>e</sup> année</div>
+    </div>
+
+    <table class="cover-table">
+      <tr><td class="lbl">Matière</td><td>Architecture Logicielle - Évaluations</td></tr>
+      <tr><td class="lbl">Évaluation</td><td>Évaluation 4 : décomposition de UniShop en microservices, communication REST, saga de commande et déploiement conteneurisé</td></tr>
+      <tr><td class="lbl">Application</td><td>UniShop, catalogue de produits, gestion du stock et prise de commande</td></tr>
+      <tr><td class="lbl">Technologies</td><td>Java 21 (cible 17) - Spring Boot 3.5.6 - Spring Cloud 2025.0.2 - Spring Cloud Gateway - Spring Data JPA - MariaDB 10.11 - Docker Compose - springdoc OpenAPI 2.8.9 - JUnit 5, MockMvc, RestClient - Maven 3.9.9</td></tr>
+      <tr><td class="lbl">Dépôt GitHub</td><td>https://github.com/ranimkoubaa/unishop-evaluations</td></tr>
+      <tr><td class="lbl">Date</td><td>19 décembre 2026</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ================= SOMMAIRE ================= -->
+<div class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#objectif">Objectif et démarche</a></li>
+    <li><a href="#decomposition">Décomposition en microservices</a>
+      <ol>
+        <li><a href="#domaines">Découpage par domaine métier</a></li>
+        <li><a href="#justification">Justification des frontières et des choix</a></li>
+        <li><a href="#architecture">Architecture déployée et contrats REST</a></li>
+      </ol>
+    </li>
+    <li><a href="#communication">Communication et coordination</a>
+      <ol>
+        <li><a href="#rest-passerelle">REST synchrone et passerelle d'entrée</a></li>
+        <li><a href="#saga-choix">Saga orchestrée plutôt que chorégraphie ou transaction distribuée</a></li>
+        <li><a href="#saga-nominale">Saga nominale de création de commande</a></li>
+        <li><a href="#saga-compensation">Saga de compensation et idempotence</a></li>
+        <li><a href="#issues">États finaux et codes HTTP</a></li>
+      </ol>
+    </li>
+    <li><a href="#implementation">Implémentation des quatre modules</a>
+      <ol>
+        <li><a href="#maven">Structure Maven et versions</a></li>
+        <li><a href="#produit-stock">Services Produit et Stock</a></li>
+        <li><a href="#commande-saga">Service Commande et orchestration de la saga</a></li>
+        <li><a href="#passerelle-console">Passerelle et console de démonstration</a></li>
+      </ol>
+    </li>
+    <li><a href="#tests">Tests automatisés et construction</a>
+      <ol>
+        <li><a href="#tests-auto">Tests d'intégration des quatre modules</a></li>
+        <li><a href="#build-jars">Construction des archives exécutables</a></li>
+      </ol>
+    </li>
+    <li><a href="#deploiement">Déploiement Docker Compose</a>
+      <ol>
+        <li><a href="#composition">Composition de la pile</a></li>
+        <li><a href="#lancement">Construction des images et démarrage réel</a></li>
+        <li><a href="#sante">Santé des services et vue agrégée</a></li>
+      </ol>
+    </li>
+    <li><a href="#demonstration">Démonstration réelle de bout en bout</a>
+      <ol>
+        <li><a href="#api-swagger">API Produit et documentation Swagger</a></li>
+        <li><a href="#console-initiale">Console et catalogue initial</a></li>
+        <li><a href="#nominal">Scénario nominal : commande confirmée</a></li>
+        <li><a href="#stock-insuffisant">Scénario stock insuffisant</a></li>
+        <li><a href="#produit-introuvable">Scénario produit introuvable</a></li>
+        <li><a href="#panne-stock">Panne réelle du service Stock et réponse 503</a></li>
+        <li><a href="#curl-nominal">Commande nominale en ligne de commande</a></li>
+        <li><a href="#validation">Validation des requêtes et réponse 400</a></li>
+        <li><a href="#compensation-declenchement">Déclenchement de la compensation</a></li>
+        <li><a href="#compensation-verification">Vérification de la compensation</a></li>
+        <li><a href="#journal-saga">Journal réel de la saga</a></li>
+        <li><a href="#journal-compensation">Journal réel de la compensation</a></li>
+        <li><a href="#historique-final">Historique final et état des bases</a></li>
+        <li><a href="#routes-passerelle">Routes de la passerelle</a></li>
+        <li><a href="#etat-final">État final de la pile</a></li>
+      </ol>
+    </li>
+    <li><a href="#difficultes">Difficultés rencontrées et solutions</a></li>
+    <li><a href="#bilan">Bilan, limites et lien avec le cours</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+    <li><a href="#annexe">Annexe : dépôt, relance et index des captures</a></li>
+  </ol>
+</div>
+
+<!-- ================= 1. OBJECTIF ================= -->
+<h1 id="objectif">1. Objectif et démarche</h1>
+<p>
+Dans l'évaluation 2, j'ai organisé UniShop en API REST en couches autour d'une base unique. Dans l'évaluation 3,
+j'ai ajouté un orchestrateur BPMN 2.0 au-dessus de cette API pour exécuter le processus de commande. L'évaluation 4
+demande un changement d'échelle : faire évoluer UniShop vers une <b>architecture microservices</b>, c'est-à-dire
+découper l'application en services autonomes, définir leurs interfaces REST, faire fonctionner leurs échanges
+réels et déployer l'ensemble.
+</p>
+<p>
+J'ai donc reconstruit UniShop sous la forme d'un projet Maven multi-modules nommé
+<code>unishop-microservices</code>, version <code>4.0.0</code>. Il contient trois services métier
+(<code>produit-service</code>, <code>stock-service</code> et <code>commande-service</code>) et une passerelle
+d'entrée (<code>passerelle-service</code>). Chaque service métier possède sa propre base MariaDB 10.11 et ne
+connaît pas le schéma des autres. La passerelle route les requêtes HTTP, sert une console de démonstration et
+agrège l'état de santé des services. La pile complète représente sept conteneurs Docker : quatre services
+applicatifs et trois bases de données.
+</p>
+<p>
+Le fonctionnel reste celui d'UniShop : consulter un catalogue de quatre produits, vérifier et réserver le stock,
+créer une commande, la confirmer, la refuser ou l'annuler. La différence principale est que la création d'une
+commande traverse maintenant plusieurs services et plusieurs bases. J'ai donc mis en place une <b>saga orchestrée
+avec compensation</b> dans <code>commande-service</code> pour préserver la cohérence sans transaction distribuée.
+</p>
+<p>Ma démarche s'est déroulée en cinq étapes :</p>
+<ol>
+  <li>identifier les domaines métier et attribuer à chacun un service, une base et un contrat REST explicite ;</li>
+  <li>implémenter les quatre modules Spring Boot, les clients REST, les règles de stock et la saga de commande ;</li>
+  <li>écrire des tests d'intégration automatisés pour chaque service, y compris l'idempotence, la concurrence et
+      la compensation ;</li>
+  <li>conteneuriser les services et les bases avec Docker Compose, avec healthchecks, volumes nommés et réseau
+      dédié ;</li>
+  <li>démontrer le fonctionnement réel sur la pile Docker, avec des captures authentiques de la console, des
+      appels curl, des journaux et des bases de données.</li>
+</ol>
+<div class="info">
+<b>Livrable :</b> une architecture microservices exécutable de quatre modules et sept conteneurs, 26 tests
+d'intégration réussis, 27 captures réelles, 3 schémas explicatifs et ce compte rendu. Le projet, les captures, les
+journaux et le rapport sont publiés dans le dossier <code>evaluation-4/</code> du dépôt GitHub indiqué en page de
+garde.
+</div>
+
+<!-- ================= 2. DECOMPOSITION ================= -->
+<h1 id="decomposition">2. Décomposition en microservices</h1>
+
+<h2 id="domaines">2.1 Découpage par domaine métier</h2>
+<p>
+J'ai découpé UniShop selon les capacités métier et non selon les couches techniques. Un service regroupe les
+données et les règles d'un même domaine, et il est le seul à pouvoir modifier ses données. Le tableau suivant
+résume les quatre modules et les trois bases.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:19%">Service</th><th style="width:9%">Port</th><th style="width:24%">Base et volume</th><th>Responsabilité</th></tr></thead>
+  <tbody>
+    <tr><td><b>produit-service</b></td><td>8085</td><td><code>unishop_produit</code><br>volume <code>unishop-eval4-db-produit</code></td><td>Source de vérité du catalogue : nom, description, prix et catégorie. Expose la liste, la recherche par terme et le détail d'un produit.</td></tr>
+    <tr><td><b>stock-service</b></td><td>8087</td><td><code>unishop_stock</code><br>volume <code>unishop-eval4-db-stock</code></td><td>Source de vérité des quantités disponibles. Gère les réservations idempotentes par référence et les libérations de compensation.</td></tr>
+    <tr><td><b>commande-service</b></td><td>8086</td><td><code>unishop_commande</code><br>volume <code>unishop-eval4-db-commande</code></td><td>Source de vérité des clients, commandes et lignes. Orchestre la saga : lecture du produit, réservation du stock, confirmation ou compensation.</td></tr>
+    <tr><td><b>passerelle-service</b></td><td>8088</td><td>Aucune base</td><td>Point d'entrée HTTP : routage vers les trois services, service de la console statique sur <code>/</code> et agrégation de l'état de santé.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 1. Les quatre modules, leurs ports et leurs bases.</p>
+<p>
+Chaque base est portée par un conteneur <code>mariadb:10.11</code> distinct. Aucun port de base n'est publié sur
+la machine hôte : seuls les services du réseau Docker interne peuvent les joindre. Les scripts
+<code>docker/db-*/init.sql</code> créent le schéma et les données initiales. Le catalogue contient quatre produits
+(Ordinateur portable, Souris sans fil, Clavier USB, Casque audio) et le stock initial vaut respectivement 12, 40,
+25 et 18 unités.
+</p>
+
+<h2 id="justification">2.2 Justification des frontières et des choix</h2>
+<p>
+Le critère principal est la <b>cohésion métier</b>. Le prix et le nom d'un produit appartiennent au catalogue :
+ils restent dans <code>produit-service</code>. La quantité disponible et l'historique des réservations
+appartiennent au stock : ils restent dans <code>stock-service</code>. Le client, la commande, ses lignes et le
+déroulement de la saga appartiennent à la vente : ils restent dans <code>commande-service</code>. La passerelle
+ne porte aucune règle métier ; elle est un composant d'infrastructure.
+</p>
+<p>
+Cette frontière produit trois avantages concrets. D'abord, chaque service peut évoluer et être redéployé seul :
+le journal de démonstration montre d'ailleurs que recréer <code>commande-service</code> n'arrête ni le catalogue
+ni le stock. Ensuite, une panne du stock n'empêche plus de consulter le catalogue, contrairement à l'API unique
+de l'évaluation 2. Enfin, les données ne sont plus partagées : une réservation est créée et modifiée uniquement
+par <code>stock-service</code>, ce qui rend le verrouillage et l'idempotence locaux et vérifiables.
+</p>
+<p>
+J'ai écarté trois découpages. Un découpage par couches (contrôleurs, services, repositories) aurait recréé des
+services anémiques et un couplage fort autour d'une base commune. Un découpage trop fin (un service par
+opération ou par table) aurait multiplié les appels réseau et les transactions distribuées pour un bénéfice
+faible. Enfin, conserver l'API unique de l'évaluation 3 avec un orchestrateur séparé n'aurait pas répondu à la
+demande : la logique de stock serait restée dans le même déploiement que le catalogue et les commandes.
+</p>
+<div class="note">
+<b>Point important :</b> la base de commande conserve un <b>instantané</b> du nom et du prix du produit dans
+<code>ligne_commande</code>. Ainsi, une commande passée reste lisible et son montant reste exact même si le
+catalogue change plus tard. La commande ne contient pas de clé étrangère vers la base produit, puisqu'une clé
+étrangère entre deux bases irait contre l'autonomie des services.
+</div>
+
+<h2 id="architecture">2.3 Architecture déployée et contrats REST</h2>
+<p>
+Le schéma suivant représente l'architecture réellement déployée dans Docker Compose. Le client n'appelle que la
+passerelle sur le port 8088. Celle-ci route les chemins <code>/api/produits/**</code>, <code>/api/stocks/**</code>
+et <code>/api/commandes/**</code> vers les services correspondants. Pour la création d'une commande,
+<code>commande-service</code> appelle lui-même <code>produit-service</code> et <code>stock-service</code> par
+HTTP. Chaque service applicatif accède enfin à sa propre base par JDBC.
+</p>
+<div class="diagram-page">
+<figure class="capture">
+  <img src="captures/diagramme_architecture.png" alt="Architecture microservices UniShop déployée">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 1.</span> Architecture microservices UniShop : passerelle d'entrée, trois services métier autonomes et une base MariaDB par service, dans le réseau Docker <code>unishop-eval4-net</code>.</p>
+</div>
+<p>
+Les contrats REST sont documentés par springdoc OpenAPI 3.1 sur chaque service. Le tableau suivant regroupe les
+opérations exposées et les codes de retour utiles.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:18%">Service</th><th style="width:33%">Opération REST</th><th style="width:17%">Codes principaux</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="2"><b>produit-service</b></td><td><code>GET /api/produits?terme=...</code></td><td>200</td><td>Lister le catalogue ou filtrer sur un mot clé.</td></tr>
+    <tr><td><code>GET /api/produits/{id}</code></td><td>200, 404</td><td>Lire un produit ; un identifiant inconnu renvoie 404.</td></tr>
+    <tr><td rowspan="5"><b>stock-service</b></td><td><code>GET /api/stocks</code></td><td>200</td><td>Lister le stock de tous les produits.</td></tr>
+    <tr><td><code>GET /api/stocks/{produitId}</code></td><td>200, 404</td><td>Consulter le stock d'un produit.</td></tr>
+    <tr><td><code>POST /api/stocks/reservations</code></td><td>201, 200, 400, 404, 409</td><td>Réserver une quantité pour une référence. 201 si la réservation est créée, 200 si la même référence est rejouée à l'identique, 409 si le stock est insuffisant.</td></tr>
+    <tr><td><code>GET /api/stocks/reservations/{reference}</code></td><td>200, 404</td><td>Relire une réservation et son statut <code>RESERVEE</code> ou <code>LIBEREE</code>.</td></tr>
+    <tr><td><code>DELETE /api/stocks/reservations/{reference}</code></td><td>200, 404</td><td>Libérer une réservation et recréditer le stock. L'opération est idempotente et renvoie la réservation au statut <code>LIBEREE</code>.</td></tr>
+    <tr><td rowspan="3"><b>commande-service</b></td><td><code>POST /api/commandes</code></td><td>201, 400, 404, 409, 503</td><td>Exécuter la saga complète : lecture produit, réservation du stock, confirmation ou annulation compensée.</td></tr>
+    <tr><td><code>GET /api/commandes</code></td><td>200</td><td>Lister les commandes de la plus récente à la plus ancienne.</td></tr>
+    <tr><td><code>GET /api/commandes/{id}</code></td><td>200, 404</td><td>Consulter une commande et ses lignes.</td></tr>
+    <tr><td rowspan="3"><b>passerelle-service</b></td><td><code>GET /api/passerelle/services</code></td><td>200</td><td>Agréger l'état des trois services et de leur base.</td></tr>
+    <tr><td><code>GET /</code></td><td>200</td><td>Servir la console statique de démonstration.</td></tr>
+    <tr><td><code>GET /actuator/health</code>, <code>/actuator/gateway/routes</code></td><td>200</td><td>Exposer la santé et les routes déclarées par Spring Cloud Gateway.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 2. Contrats REST exposés par les quatre modules.</p>
+<p>
+Tous les services exposent aussi <code>GET /actuator/health</code> et leur documentation Swagger sur
+<code>/swagger-ui.html</code>. Les erreurs suivent un format JSON homogène : <code>timestamp</code>,
+<code>status</code>, <code>error</code>, <code>message</code>, <code>path</code> et, si besoin,
+<code>details</code>.
+</p>
+<!-- ================= 3. COMMUNICATION ================= -->
+<h1 id="communication">3. Communication et coordination</h1>
+
+<h2 id="rest-passerelle">3.1 REST synchrone et passerelle d'entrée</h2>
+<p>
+Les échanges entre services utilisent <b>HTTP et JSON</b>, avec des contrats REST explicites. J'ai retenu ce style
+pour trois raisons. D'abord, le scénario de commande a besoin d'une réponse immédiate : le client veut savoir
+tout de suite si sa commande est confirmée, refusée ou annulée. Ensuite, les opérations sont simples et
+séquentielles, sans traitement long ni diffusion à plusieurs abonnés. Enfin, REST reste accessible avec
+<code>curl</code>, Swagger et la console, ce qui facilite la démonstration et les tests.
+</p>
+<p>
+Le <code>commande-service</code> appelle <code>produit-service</code> avec <code>GET /api/produits/{id}</code>,
+puis <code>stock-service</code> avec <code>POST /api/stocks/reservations</code>. En cas d'échec de la confirmation
+locale, il appelle <code>DELETE /api/stocks/reservations/{reference}</code>. Les délais sont bornés par
+configuration : 3 secondes pour établir la connexion et 8 secondes pour lire la réponse. Un code 404, 409 ou une
+erreur réseau est traduit en exception métier typée, puis en code HTTP compréhensible par le client.
+</p>
+<p>
+La <b>passerelle Spring Cloud Gateway</b> centralise l'accès. Le client n'a pas besoin de connaître les ports
+8085, 8086 et 8087 : il envoie tout sur <code>http://localhost:8088</code>. La passerelle ne contient aucune règle
+métier et aucune base. Elle s'appuie sur les noms DNS des conteneurs (<code>produit-service</code>,
+<code>stock-service</code>, <code>commande-service</code>) fournis par le réseau Docker. Les ports 8085, 8086 et
+8087 restent publiés pour la console Swagger de démonstration, mais la console Web et les appels curl du rapport
+passent par la passerelle.
+</p>
+
+<h2 id="saga-choix">3.2 Saga orchestrée plutôt que chorégraphie ou transaction distribuée</h2>
+<p>
+Une commande implique deux bases distinctes : <code>unishop_commande</code> et <code>unishop_stock</code>. Il
+n'est pas possible d'ouvrir une transaction ACID unique sur ces deux bases sans introduire un coordinateur lourd
+de type XA ou deux phases (2PC). Or, les services sont appelés par REST, les pannes réseau doivent être tolérées
+et le stock ne doit jamais rester réservé pour une commande qui n'a pas abouti. J'ai donc choisi une
+<b>saga</b> : chaque étape produit un effet local validé immédiatement, et une étape compensatoire annule
+l'effet précédent si la suite échoue.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:20%">Approche</th><th style="width:29%">Principe</th><th style="width:25%">Limites dans UniShop</th><th>Décision</th></tr></thead>
+  <tbody>
+    <tr><td>Transaction distribuée 2PC</td><td>Un coordinateur prépare puis valide toutes les bases.</td><td>Verrous longs, couplage fort, protocole difficile à faire passer sur des API REST.</td><td>Écartée.</td></tr>
+    <tr><td>Chorégraphie</td><td>Chaque service réagit à un événement et le scénario émerge des interactions.</td><td>Suppose un bus d'événements et des services modifiés pour publier et écouter ; le scénario global est moins lisible.</td><td>Écartée pour ce besoin linéaire.</td></tr>
+    <tr><td><b>Saga orchestrée</b></td><td><code>commande-service</code> pilote explicitement les étapes, les décisions et la compensation.</td><td>Le coordinateur est un point central ; il faut soigner ses délais, ses reprises et sa traçabilité.</td><td><b>Retenue.</b></td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 3. Comparaison des styles de coordination et choix retenu.</p>
+<p>
+L'orchestration est adaptée à ce processus linéaire : lire le produit, créer la commande locale en attente,
+réserver le stock, confirmer, ou compenser. Elle rend le scénario lisible dans le code de
+<code>CommandeService</code> et dans les journaux. Elle ne transforme pas <code>commande-service</code> en
+monolithe : il ne calcule pas le stock, ne vérifie pas les prix et ne connaît pas les tables des autres services.
+Il coordonne des appels à des contrats publics.
+</p>
+
+<h2 id="saga-nominale">3.3 Saga nominale de création de commande</h2>
+<p>
+Le schéma suivant décrit le déroulement nominal, de la requête du client jusqu'à la réponse HTTP 201. Les
+numéros des étapes correspondent aux traces visibles dans le journal de <code>commande-service</code>.
+</p>
+<div class="diagram-page">
+<figure class="capture">
+  <img src="captures/diagramme_saga_nominale.png" alt="Saga nominale de création d'une commande">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 2.</span> Saga nominale : lecture du produit, création de la commande <code>EN_ATTENTE</code>, réservation du stock avec la référence <code>CMD-{id}</code>, puis confirmation locale.</p>
+</div>
+<ol>
+  <li>Le client envoie <code>POST /api/commandes</code> à la passerelle avec le produit, la quantité, le nom et
+      l'adresse e-mail. La requête est validée par Jakarta Bean Validation.</li>
+  <li><code>commande-service</code> appelle <code>GET /api/produits/{id}</code>. Il obtient le nom et le prix
+      courants. Un 404 déclenche immédiatement une réponse 404, sans créer de commande.</li>
+  <li>Dans une transaction locale, il insère le client, la commande au statut <code>EN_ATTENTE</code> et la
+      ligne avec un instantané du nom et du prix. L'identifiant généré donne la référence de réservation
+      <code>CMD-{id}</code>.</li>
+  <li>Il appelle <code>POST /api/stocks/reservations</code> avec cette référence, le produit et la quantité.
+      <code>stock-service</code> verrouille la ligne de stock par <code>SELECT ... FOR UPDATE</code>, vérifie la
+      quantité, décrémente le stock, puis insère une réservation <code>RESERVEE</code>.</li>
+  <li>Si la réservation réussit, <code>commande-service</code> passe la commande à <code>CONFIRMEE</code> et
+      enregistre <code>reservation_ref = CMD-{id}</code>. Il renvoie la commande complète avec le code 201.</li>
+</ol>
+
+<h2 id="saga-compensation">3.4 Saga de compensation et idempotence</h2>
+<p>
+La saga doit aussi traiter les échecs. Si le stock refuse la réservation (409), la commande passe à
+<code>REFUSEE</code> avec le motif <code>STOCK_INSUFFISANT</code> : aucun stock n'a été décrémenté, il n'y a rien
+à compenser. Si le service stock est injoignable, la commande passe à <code>ANNULEE</code> avec le motif
+<code>SERVICE_INDISPONIBLE</code> : la réservation n'a pas abouti, le stock reste intact.
+</p>
+<p>
+Le cas le plus intéressant est l'échec de la confirmation <b>après</b> une réservation réussie. Le stock a déjà
+été décrémenté, mais la commande ne peut pas être confirmée. <code>commande-service</code> exécute alors l'action
+compensatoire <code>DELETE /api/stocks/reservations/{reference}</code>, qui recrédite le stock et passe la
+réservation à <code>LIBEREE</code>, puis marque la commande <code>ANNULEE</code> avec le motif
+<code>ECHEC_CONFIRMATION</code>. La réservation n'est pas supprimée : elle reste comme trace d'audit dans
+<code>unishop_stock</code>, tandis que la colonne <code>reservation_ref</code> de la commande reste nulle
+puisque la commande n'est pas confirmée.
+</p>
+<div class="diagram-page">
+<figure class="capture">
+  <img src="captures/diagramme_saga_compensation.png" alt="Saga de compensation de la commande">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 3.</span> Saga de compensation : après une réservation réussie, l'échec forcé de la confirmation déclenche <code>DELETE /api/stocks/reservations/CMD-11</code>, puis la commande est annulée et le stock revient à sa valeur initiale.</p>
+</div>
+<p>
+Deux propriétés rendent cette compensation sûre. D'une part, la réservation est <b>idempotente</b> : si
+<code>commande-service</code> rejoue la même référence avec le même produit et la même quantité, le stock n'est
+pas décrémenté une seconde fois ; le service renvoie 200 avec l'état courant. Si la référence existe déjà mais
+avec un autre contenu ou qu'elle est déjà libérée, il renvoie 409. D'autre part, la libération est
+<b>idempotente</b> : un second <code>DELETE</code> sur une réservation déjà <code>LIBEREE</code> renvoie 200 sans
+recréditer le stock une deuxième fois. Ces garanties protègent contre les réessais après une coupure réseau.
+</p>
+<p>
+Pour démontrer la compensation sans attendre une panne aléatoire, j'ai ajouté une propriété de configuration,
+<code>unishop.commande.simuler-echec-confirmation</code>, à false par défaut. Le fichier
+<code>docker-compose.compensation.yml</code> la passe à true uniquement pour <code>commande-service</code>. Cette
+option ne modifie pas le code métier : elle force l'échec de l'étape de confirmation après la réservation, ce
+qui déclenche exactement le chemin de compensation. Le retour à la normale se fait avec le fichier Compose de
+base.
+</p>
+
+<h2 id="issues">3.5 États finaux et codes HTTP</h2>
+<table class="grid">
+  <thead><tr><th style="width:22%">Situation</th><th style="width:20%">Statut commande</th><th style="width:18%">Motif</th><th style="width:10%">HTTP</th><th>Effet sur le stock</th></tr></thead>
+  <tbody>
+    <tr><td>Produit trouvé, stock réservé, confirmation réussie</td><td><span class="badge-ok">CONFIRMEE</span></td><td>Aucun</td><td>201</td><td>Décrémenté, réservation <code>RESERVEE</code>.</td></tr>
+    <tr><td>Produit inconnu</td><td>Aucune commande créée</td><td>Aucun</td><td>404</td><td>Inchangé.</td></tr>
+    <tr><td>Stock insuffisant</td><td><span class="badge-ko">REFUSEE</span></td><td><code>STOCK_INSUFFISANT</code></td><td>409</td><td>Inchangé.</td></tr>
+    <tr><td>Service stock injoignable</td><td><span class="badge-ko">ANNULEE</span></td><td><code>SERVICE_INDISPONIBLE</code></td><td>503</td><td>Inchangé.</td></tr>
+    <tr><td>Confirmation échouée après réservation</td><td><span class="badge-ko">ANNULEE</span></td><td><code>ECHEC_CONFIRMATION</code></td><td>503</td><td>Décrémenté puis recrédité, réservation <code>LIBEREE</code>.</td></tr>
+    <tr><td>Requête invalide</td><td>Aucune commande créée</td><td>Aucun</td><td>400</td><td>Inchangé.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 4. Issues possibles de la saga et effets sur le stock.</p>
+<p>
+Le choix des codes HTTP distingue les responsabilités. Un 400 signale une requête mal formée, un 404 un produit
+ou une commande inexistante, un 409 un conflit métier (stock insuffisant) et un 503 une incapacité technique à
+conclure la commande. Pour l'échec de confirmation compensé, le service répond 503 avec un message explicite
+contenant <code>(libération=true)</code> : la commande n'est pas créée, même si le stock a été restauré.
+</p>
+
+<!-- ================= 4. IMPLEMENTATION ================= -->
+<h1 id="implementation">4. Implémentation des quatre modules</h1>
+
+<h2 id="maven">4.1 Structure Maven et versions</h2>
+<p>
+Le projet est un agrégateur Maven dont le parent est <code>spring-boot-starter-parent:3.5.6</code>. La version
+Java cible est 17, compilée sur un JDK 21. Spring Cloud 2025.0.2 apporte Spring Cloud Gateway pour la passerelle,
+tandis que springdoc OpenAPI 2.8.9 documente les services. Le projet se construit avec Maven 3.9.9.
+</p>
+<pre><code>UniShop_Microservices/
+  pom.xml                         agrégateur et dépendances communes
+  docker-compose.yml              pile complète : 3 bases + 4 services
+  docker-compose.compensation.yml profil de démonstration de la compensation
+  docker/db-produit/init.sql      schéma et catalogue initial
+  docker/db-stock/init.sql        schéma, stock initial et réservations
+  docker/db-commande/init.sql     schéma client, commande, ligne_commande
+  produit-service/                port 8085, base unishop_produit
+  stock-service/                  port 8087, base unishop_stock
+  commande-service/               port 8086, base unishop_commande
+  passerelle-service/             port 8088, routage, console et santé agrégée
+  deploy/                         scripts de lecture JSON et journaux, payloads de démonstration</code></pre>
+<table class="grid">
+  <thead><tr><th style="width:22%">Module</th><th style="width:27%">Dépendances principales</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td><code>produit-service</code></td><td>Web, Data JPA, Validation, Actuator, MySQL, springdoc</td><td>Entité et repository JPA, service de recherche, contrôleur REST, gestion d'erreurs.</td></tr>
+    <tr><td><code>stock-service</code></td><td>Web, Data JPA, Validation, Actuator, MySQL, springdoc</td><td>Entités <code>Stock</code> et <code>Reservation</code>, repository avec verrous pessimistes, service transactionnel, contrôleur REST.</td></tr>
+    <tr><td><code>commande-service</code></td><td>Web, Data JPA, Validation, Actuator, MySQL, springdoc, RestClient</td><td>Repository de commandes, clients <code>ProduitClient</code> et <code>StockClient</code>, saga dans <code>CommandeService</code>, gestion d'erreurs.</td></tr>
+    <tr><td><code>passerelle-service</code></td><td>Spring Cloud Gateway, WebFlux, Actuator, springdoc</td><td>Routes Java, contrôleur d'agrégation de santé, console statique <code>index.html</code>.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 5. Rôle technique des quatre modules Maven.</p>
+
+<h2 id="produit-stock">4.2 Services Produit et Stock</h2>
+<h3>produit-service</h3>
+<p>
+Le service produit est le plus simple : il lit la table <code>produit</code> de la base
+<code>unishop_produit</code> et l'expose en lecture seule. <code>GET /api/produits</code> accepte un paramètre
+optionnel <code>terme</code> et filtre sur le nom ou la catégorie. <code>GET /api/produits/{id}</code> renvoie
+un 404 explicite « Produit introuvable : id 99. » lorsque l'identifiant n'existe pas. Il ne connaît ni le stock
+ni les commandes, ce qui illustre l'autonomie du domaine catalogue.
+</p>
+<h3>stock-service</h3>
+<p>
+Le service stock est responsable de deux tables : <code>stock</code> (une ligne par produit) et
+<code>reservation</code> (référence unique, produit, quantité, statut, date). La méthode
+<code>reserver</code> s'exécute dans une transaction et verrouille la ligne de stock avec
+<code>SELECT ... FOR UPDATE</code>. Elle vérifie d'abord si la référence existe déjà : si c'est le cas et que le
+contenu est identique, elle renvoie l'état courant sans décrémenter à nouveau ; si le contenu diffère ou si la
+réservation est déjà libérée, elle renvoie un conflit 409. Sinon, elle contrôle la quantité disponible, décrémente
+le stock et insère la réservation <code>RESERVEE</code>. Un stock insuffisant lève une exception traduite en 409
+avec la quantité demandée et la quantité disponible.
+</p>
+<p>
+La méthode <code>liberer</code> verrouille la réservation par sa référence. Si son statut n'est pas déjà
+<code>LIBEREE</code>, elle incrémente le stock et change le statut en <code>LIBEREE</code>. Le contrôleur renvoie
+la réservation mise à jour avec le code 200, ce qui permet à l'appelant de vérifier la quantité restante. Le
+verrou pessimiste et le test de concurrence à 25 requêtes garantissent qu'aucune unité de stock n'est vendue
+deux fois.
+</p>
+
+<h2 id="commande-saga">4.3 Service Commande et orchestration de la saga</h2>
+<p>
+<code>commande-service</code> possède trois tables : <code>client</code>, <code>commande</code> et
+<code>ligne_commande</code>. Il utilise deux clients REST dédiés, <code>ProduitClient</code> et
+<code>StockClient</code>, configurés avec les URL <code>http://produit-service:8085</code> et
+<code>http://stock-service:8087</code> dans Docker. Les clients convertissent les réponses et les erreurs HTTP en
+objets métier : <code>ProduitIntrouvableException</code>, <code>StockInsuffisantException</code> ou
+<code>ServiceIndisponibleException</code>. Le contrôleur global transforme ensuite ces exceptions en réponses
+JSON normalisées.
+</p>
+<pre><code>// Extrait simplifié de CommandeService.creer
+ProduitApi produit = produitClient.trouver(requete.produitId());
+BigDecimal montantTotal = produit.prix().multiply(BigDecimal.valueOf(quantite));
+
+// 1. transaction locale : client + commande EN_ATTENTE + ligne (instantané)
+Integer commandeId = transactionTemplate.execute(statut -&gt; {
+    int clientId = commandeRepository.insererClient(nom, email);
+    int id = commandeRepository.insererCommande(clientId, "EN_ATTENTE", montantTotal);
+    commandeRepository.insererLigne(id, produit.id(), produit.nom(), quantite, produit.prix());
+    return id;
+});
+String reference = "CMD-" + commandeId;
+
+// 2. réservation distante ; 409 =&gt; REFUSEE, panne =&gt; ANNULEE
+stockClient.reserver(reference, produit.id(), quantite);
+
+// 3. confirmation locale ou compensation
+try {
+    if (simulerEchecConfirmation) {
+        throw new IllegalStateException("Échec simulé de la confirmation de la commande.");
+    }
+    commandeRepository.changerStatut(commandeId, "CONFIRMEE", null, reference);
+} catch (RuntimeException ex) {
+    boolean liberee = stockClient.liberer(reference);
+    commandeRepository.changerStatut(commandeId, "ANNULEE", "ECHEC_CONFIRMATION", null);
+    throw new ServiceIndisponibleException("commande-service",
+            "La confirmation de la commande a échoué ; la réservation de stock a été libérée (libération="
+                    + liberee + ").", commandeId);
+}</code></pre>
+<p>
+Le code réel ajoute les journaux structurés à chaque étape : appel produit, produit reçu, commande créée en
+attente, appel de réservation, réponse du stock, confirmation ou compensation. Ces journaux sont ceux que
+j'extrais dans les captures 22 et 23. Le service journalise aussi les cas 409 et les services injoignables, ce
+qui rend chaque décision traçable.
+</p>
+<div class="note">
+<b>Pourquoi une transaction locale pour la commande en attente ?</b> La commande doit exister avant l'appel au
+stock pour obtenir son identifiant et fabriquer la référence <code>CMD-{id}</code>. En cas de refus ou
+d'annulation, elle reste enregistrée avec son statut et son motif : l'historique conserve la trace de la saga,
+ce qui est plus utile pour l'exploitation qu'une suppression.
+</div>
+
+<h2 id="passerelle-console">4.4 Passerelle et console de démonstration</h2>
+<p>
+<code>passerelle-service</code> est une application Spring Cloud Gateway WebFlux sans base de données. Trois
+routes Java déclarées dans <code>GatewayRoutesConfig</code> relient les préfixes d'API aux services cibles. Le
+contrôleur <code>PasserelleController</code> expose <code>GET /api/passerelle/services</code> : il appelle en
+parallèle les endpoints <code>/actuator/health</code> des trois services avec un délai de 3 secondes et renvoie
+pour chacun le statut, l'URL et l'état de la base. Un service injoignable apparaît avec le statut
+<code>DOWN</code> et l'erreur « Service injoignable », sans faire échouer toute la réponse.
+</p>
+<p>
+La console est un fichier <code>index.html</code> statique servi par la passerelle sur <code>/</code>. Elle
+affiche l'état des services, le catalogue fusionné (produit et stock), un formulaire de commande, la dernière
+réponse HTTP et l'historique. Tous ses appels JavaScript ciblent le port 8088. Les boutons de scénario
+remplissent le formulaire et déclenchent l'envoi, sauf le bouton « Préparer panne stock » qui remplit seulement
+le formulaire : il faut arrêter le conteneur <code>stock-service</code> avant de cliquer sur « Passer la
+commande ». Ce détail évite un envoi prématuré pendant la préparation de la panne.
+</p>
+<!-- ================= 5. TESTS ET CONSTRUCTION ================= -->
+<h1 id="tests">5. Tests automatisés et construction</h1>
+
+<h2 id="tests-auto">5.1 Tests d'intégration des quatre modules</h2>
+<p>
+Chaque module possède ses tests d'intégration Spring Boot. Ils démarrent le contexte web réel avec une base H2
+locale ou un faux service HTTP local, puis appellent les contrôleurs avec <code>MockMvc</code> ou
+<code>RestTemplate</code>. Pour <code>commande-service</code>, un composant <code>StubServices</code> simule les
+services produit et stock afin de couvrir les pannes et les codes 404, 409 et 503 sans dépendre de Docker. Un
+test d'intégration séparé active la simulation d'échec de confirmation pour vérifier la compensation.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:20%">Module</th><th style="width:8%">Tests</th><th>Scénarios couverts</th></tr></thead>
+  <tbody>
+    <tr><td><b>produit-service</b></td><td class="c">4</td><td>Catalogue exposé, recherche filtrée par mot clé, détail inconnu en 404, endpoint de santé.</td></tr>
+    <tr><td><b>stock-service</b></td><td class="c">8</td><td>Stock exposé, réservation qui décrémente, même référence idempotente, stock insuffisant en 409, libération qui recrédite, produit inconnu en 404, requêtes invalides en 400, 25 réservations concurrentes sur 18 unités (18 acceptées, 7 refusées, stock final 0).</td></tr>
+    <tr><td><b>commande-service</b></td><td class="c">9</td><td>Commande nominale confirmée et stock réservé, produit introuvable en 404 sans commande, stock insuffisant en 409 avec commande refusée, panne produit en 503 sans commande, panne stock en 503 avec commande annulée, requête invalide en 400 sans appel, commande inconnue en 404, santé disponible, et échec de confirmation qui libère la réservation (1 test dédié).</td></tr>
+    <tr><td><b>passerelle-service</b></td><td class="c">5</td><td>Routes produit et stock relayées, création de commande relayée avec son corps, état des services agrégé, console servie sur <code>/</code>, route inconnue en 404.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 6. Répartition des 26 tests d'intégration automatisés.</p>
+<p>
+Le test de concurrence de <code>stock-service</code> est particulièrement important pour une architecture
+microservices : il lance 25 requêtes simultanées de une unité sur le produit 4, dont le stock initial est de 18.
+Le résultat attendu est exactement 18 réponses 201, 7 réponses 409 et un stock final de 0. Ce test vérifie
+concrètement le verrouillage <code>SELECT ... FOR UPDATE</code> et l'absence de survente.
+</p>
+<figure class="capture">
+  <img src="captures/01_tests_maven.png" alt="Résultat des tests Maven des quatre modules">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 4.</span> Exécution réelle de <code>mvn -B test</code> : 4 tests pour Produit, 8 pour Stock, 9 pour Commande et 5 pour la Passerelle, soit 26 tests réussis sans échec ni erreur.</p>
+
+<h2 id="build-jars">5.2 Construction des archives exécutables</h2>
+<p>
+Après les tests, j'ai construit les quatre archives exécutables avec
+<code>mvn -B -DskipTests clean package</code>. Le journal Maven montre les quatre fichiers JAR produits en
+8,671 secondes. Les tailles observées sont 33 884 700 octets pour <code>produit-service.jar</code>,
+33 896 085 octets pour <code>stock-service.jar</code>, 33 909 197 octets pour <code>commande-service.jar</code>
+et 38 859 460 octets pour <code>passerelle-service.jar</code>. Après la correction de la console décrite à la
+section 8, seule la passerelle a été reconstruite : l'archive finale conservée dans le dépôt pèse
+38 859 562 octets.
+</p>
+<figure class="capture">
+  <img src="captures/02_build_jars.png" alt="Construction des quatre archives JAR">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 5.</span> Construction des quatre archives Spring Boot exécutables et contrôle de leur taille.</p>
+
+<!-- ================= 6. DEPLOIEMENT ================= -->
+<h1 id="deploiement">6. Déploiement Docker Compose</h1>
+
+<h2 id="composition">6.1 Composition de la pile</h2>
+<p>
+Le fichier <code>docker-compose.yml</code> déclare le projet <code>unishop-eval4</code> avec sept services :
+trois bases MariaDB 10.11 et quatre applications Spring Boot. Les images applicatives sont construites à partir
+de <code>eclipse-temurin:21-jre-alpine</code> et taguées <code>unishop-eval4/&lt;service&gt;:4.0.0</code>. Les
+bases ne publient aucun port sur l'hôte ; seuls les ports applicatifs 8085, 8086, 8087 et 8088 sont exposés.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:27%">Conteneur</th><th style="width:15%">Service Compose</th><th style="width:17%">Port hôte</th><th style="width:19%">Volume / réseau</th><th>Santé</th></tr></thead>
+  <tbody>
+    <tr><td><code>unishop-db-produit</code></td><td><code>db-produit</code></td><td>Aucun (3306 interne)</td><td><code>unishop-eval4-db-produit</code></td><td><code>healthcheck.sh</code> MariaDB</td></tr>
+    <tr><td><code>unishop-db-stock</code></td><td><code>db-stock</code></td><td>Aucun (3306 interne)</td><td><code>unishop-eval4-db-stock</code></td><td><code>healthcheck.sh</code> MariaDB</td></tr>
+    <tr><td><code>unishop-db-commande</code></td><td><code>db-commande</code></td><td>Aucun (3306 interne)</td><td><code>unishop-eval4-db-commande</code></td><td><code>healthcheck.sh</code> MariaDB</td></tr>
+    <tr><td><code>unishop-produit-service</code></td><td><code>produit-service</code></td><td>8085</td><td>Réseau <code>unishop-eval4-net</code></td><td><code>wget /actuator/health</code></td></tr>
+    <tr><td><code>unishop-stock-service</code></td><td><code>stock-service</code></td><td>8087</td><td>Réseau <code>unishop-eval4-net</code></td><td><code>wget /actuator/health</code></td></tr>
+    <tr><td><code>unishop-commande-service</code></td><td><code>commande-service</code></td><td>8086</td><td>Réseau <code>unishop-eval4-net</code></td><td><code>wget /actuator/health</code></td></tr>
+    <tr><td><code>unishop-passerelle-service</code></td><td><code>passerelle-service</code></td><td>8088</td><td>Réseau <code>unishop-eval4-net</code></td><td><code>wget /actuator/health</code></td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 7. Les sept conteneurs de la pile <code>unishop-eval4</code>.</p>
+<p>
+Les dépendances sont explicites : chaque service applicatif attend que sa base soit <code>healthy</code> avant
+de démarrer, et <code>commande-service</code> attend aussi <code>produit-service</code> et
+<code>stock-service</code>. La passerelle attend les trois services métier. Les healthchecks applicatifs
+interrogent <code>/actuator/health</code> toutes les 5 secondes, avec 24 tentatives et un délai de départ de
+20 secondes. La mémoire Java est bornée par <code>-Xms96m -Xmx256m</code>. Les données persistent dans trois
+volumes nommés, ce qui permet d'arrêter la pile sans perdre les commandes et les réservations.
+</p>
+
+<h2 id="lancement">6.2 Construction des images et démarrage réel</h2>
+<p>
+Pour repartir d'un état propre, j'ai supprimé les conteneurs, volumes et réseaux existants avec
+<code>docker compose down -v --remove-orphans</code>, puis lancé
+<code>docker compose up -d --build</code>. Le code de sortie vaut 0 et les quatre images sont construites et
+nommées <code>unishop-eval4/...:4.0.0</code>.
+</p>
+<figure class="capture">
+  <img src="captures/03_docker_compose_up.png" alt="Construction et démarrage de la pile Docker Compose">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 6.</span> Remise à zéro puis <code>docker compose up -d --build</code> : les quatre images sont construites et les conteneurs applicatifs et bases deviennent sains.</p>
+<p>
+Le contrôle <code>docker compose ps</code> confirme que les sept conteneurs sont <code>healthy</code>. Les trois
+bases n'exposent que le port 3306 interne ; les quatre services publient leurs ports sur l'hôte.
+</p>
+<figure class="capture">
+  <img src="captures/04_docker_compose_ps.png" alt="État des sept conteneurs Docker Compose">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 7.</span> État des sept conteneurs avec <code>docker compose ps</code> : trois bases MariaDB et quatre services Spring Boot, tous sains.</p>
+<figure class="capture">
+  <img src="captures/05_images_volumes_reseaux.png" alt="Images, volumes et réseau Docker">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 8.</span> Images <code>unishop-eval4/*:4.0.0</code>, trois volumes nommés et réseau bridge <code>unishop-eval4-net</code> avec sept conteneurs connectés.</p>
+
+<h2 id="sante">6.3 Santé des services et vue agrégée</h2>
+<p>
+J'ai vérifié la santé de chaque service sur son port et la vue agrégée de la passerelle. Les quatre endpoints
+<code>/actuator/health</code> répondent <code>UP</code>, et
+<code>GET http://localhost:8088/api/passerelle/services</code> renvoie la passerelle <code>UP</code>, les trois
+services <code>UP</code> et leur base <code>UP</code>.
+</p>
+<figure class="capture">
+  <img src="captures/06_sante_et_passerelle.png" alt="Santé des services et vue agrégée de la passerelle">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 9.</span> Santé des quatre services sur 8085, 8087, 8086 et 8088, puis réponse agrégée de la passerelle : les trois services et leurs bases sont <code>UP</code>.</p>
+
+<!-- ================= 7. DEMONSTRATION ================= -->
+<h1 id="demonstration">7. Démonstration réelle de bout en bout</h1>
+
+<h2 id="api-swagger">7.1 API Produit et documentation Swagger</h2>
+<p>
+La démonstration commence par des appels simples à travers la passerelle. La recherche
+<code>GET /api/produits?terme=souris</code> renvoie le produit 2 « Souris sans fil » à 49,90 TND. Le détail
+<code>GET /api/produits/2</code> renvoie le même produit avec sa description et sa catégorie. Un identifiant
+inconnu, <code>GET /api/produits/99</code>, renvoie HTTP 404 avec le message « Produit introuvable : id 99. ».
+</p>
+<figure class="capture">
+  <img src="captures/07_api_produit.png" alt="Appels REST au service Produit via la passerelle">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 10.</span> Recherche « souris », détail du produit 2 et réponse 404 pour le produit 99, à travers la passerelle sur le port 8088.</p>
+<p>
+Chaque service métier documente son contrat avec springdoc. Les trois interfaces Swagger suivantes montrent les
+opérations réellement exposées : deux lectures pour le catalogue, cinq opérations pour le stock (dont la
+réservation et la libération) et trois opérations pour les commandes.
+</p>
+<figure class="capture">
+  <img src="captures/08_swagger_produit.png" alt="Swagger UI du service Produit">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 11.</span> Swagger UI de <code>produit-service</code> sur <code>http://localhost:8085/swagger-ui.html</code> : lecture et recherche du catalogue.</p>
+<figure class="capture">
+  <img src="captures/09_swagger_stock.png" alt="Swagger UI du service Stock">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 12.</span> Swagger UI de <code>stock-service</code> sur <code>http://localhost:8087/swagger-ui.html</code> : stock, réservations idempotentes et libération compensatoire.</p>
+<figure class="capture">
+  <img src="captures/10_swagger_commande.png" alt="Swagger UI du service Commande">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 13.</span> Swagger UI de <code>commande-service</code> sur <code>http://localhost:8086/swagger-ui.html</code> : création et consultation des commandes.</p>
+
+<h2 id="console-initiale">7.2 Console et catalogue initial</h2>
+<p>
+La console servie par la passerelle sur <code>http://localhost:8088/</code> affiche l'état des quatre composants,
+le catalogue fusionné et le formulaire de commande. À l'ouverture, les quatre composants sont <code>UP</code>,
+le stock vaut 12, 40, 25 et 18 pour les produits 1 à 4, et l'historique est vide. Le formulaire est prérempli
+avec le produit 2, la quantité 2, le nom Ranim Koubaa et l'adresse ranim.koubaa@unishop.tn.
+</p>
+<figure class="capture">
+  <img src="captures/11_console_accueil.png" alt="Console UniShop à l'ouverture">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 14.</span> Console UniShop à l'ouverture : services et bases <code>UP</code>, catalogue initial, stock 12 / 40 / 25 / 18 et historique vide.</p>
+
+<h2 id="nominal">7.3 Scénario nominal : commande confirmée</h2>
+<p>
+Le premier scénario envoie le formulaire nominal : produit 2 (Souris sans fil, 49,90 TND), quantité 2, client
+Ranim Koubaa. La passerelle répond HTTP 201 avec la commande 1 au statut <code>CONFIRMEE</code>, le montant
+99,80 TND et la référence de réservation <code>CMD-1</code>. Le stock du produit 2 passe de 40 à 38 dans le
+catalogue affiché, et la commande apparaît dans l'historique.
+</p>
+<figure class="capture">
+  <img src="captures/12_scenario_nominal.png" alt="Scénario nominal dans la console">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 15.</span> Scénario nominal : commande 1 confirmée, montant 99,80 TND, réservation <code>CMD-1</code>, stock du produit 2 décrémenté de 40 à 38.</p>
+
+<h2 id="stock-insuffisant">7.4 Scénario stock insuffisant</h2>
+<p>
+Le bouton « Stock insuffisant » remplit le formulaire avec le produit 1 (Ordinateur portable, 1 899,00 TND) et
+la quantité 999. La réservation est refusée par <code>stock-service</code> avec HTTP 409. La commande 2 est
+enregistrée au statut <code>REFUSEE</code> avec le motif <code>STOCK_INSUFFISANT</code> et le montant théorique
+1 897 101,00 TND. Le stock du produit 1 reste à 12.
+</p>
+<figure class="capture">
+  <img src="captures/13_scenario_stock_insuffisant.png" alt="Scénario stock insuffisant dans la console">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 16.</span> Scénario stock insuffisant : réponse HTTP 409, commande 2 <code>REFUSEE</code> pour <code>STOCK_INSUFFISANT</code>, stock du produit 1 inchangé à 12.</p>
+
+<h2 id="produit-introuvable">7.5 Scénario produit introuvable</h2>
+<p>
+Le bouton « Produit introuvable » utilise l'identifiant 99. La lecture du produit échoue avant toute création
+locale : la passerelle renvoie HTTP 404 avec le message « Produit introuvable : id 99. ». Aucune commande
+supplémentaire n'est créée, l'historique reste à deux lignes.
+</p>
+<figure class="capture">
+  <img src="captures/14_scenario_produit_introuvable.png" alt="Scénario produit introuvable dans la console">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 17.</span> Scénario produit introuvable : HTTP 404 sur le produit 99, aucune commande créée, historique limité aux commandes 1 et 2.</p>
+
+<h2 id="panne-stock">7.6 Panne réelle du service Stock et réponse 503</h2>
+<p>
+Pour simuler une panne réelle, j'ai arrêté le conteneur <code>stock-service</code> avec
+<code>docker compose stop stock-service</code>. La pile ne compte plus que six conteneurs actifs. Une commande
+pour le produit 3 (Clavier USB, quantité 1) envoyée par curl reçoit HTTP 503 avec le message « Le service stock
+est injoignable (stock-service). » et les détails <code>service=stock-service</code>,
+<code>commandeId=3</code>. La commande 3 est enregistrée <code>ANNULEE</code> avec le motif
+<code>SERVICE_INDISPONIBLE</code>, et le stock du produit 3 reste à 25 dans <code>db-stock</code>.
+</p>
+<figure class="capture">
+  <img src="captures/15_panne_stock_arret_503.png" alt="Panne du service stock et réponse 503">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 18.</span> Panne provoquée par l'arrêt de <code>stock-service</code> : HTTP 503, commande 3 annulée pour <code>SERVICE_INDISPONIBLE</code>, stock du produit 3 toujours à 25.</p>
+<p>
+La même panne est observée depuis la console. Les trois premières commandes sont déjà présentes dans
+l'historique. Le bouton « Préparer panne stock » remplit le formulaire avec le produit 3 et la quantité 1 sans
+envoyer la requête. Une fois le conteneur stock arrêté, la console affiche <code>stock-service DOWN</code> et
+« absent » dans la colonne stock du catalogue. L'envoi de la commande 4 produit une réponse HTTP 503 après
+environ 5 secondes ; la commande 4 est ajoutée à l'historique au statut <code>ANNULEE</code> avec le motif
+<code>SERVICE_INDISPONIBLE</code>, qui compte alors quatre lignes.
+</p>
+<figure class="capture">
+  <img src="captures/16_panne_stock_console.png" alt="Console pendant la panne du service stock">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 19.</span> Console pendant la panne : <code>stock-service DOWN</code>, stock « absent », réponse HTTP 503 pour la commande 4, historique des commandes 1 à 4.</p>
+<p>
+Après redémarrage avec <code>docker compose start stock-service</code> et attente du healthcheck, le conteneur
+revient <code>healthy</code>, la vue agrégée repasse les trois services et leurs bases à <code>UP</code>, et le
+stock du produit 3 est toujours à 25. La panne n'a laissé aucune réservation ni aucun stock négatif.
+</p>
+<figure class="capture">
+  <img src="captures/17_retour_stock_service.png" alt="Retour du service stock à l'état sain">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 20.</span> Retour à la normale : <code>stock-service</code> récupéré et sain, les trois services <code>UP</code>, stock du produit 3 intact à 25.</p>
+
+<h2 id="curl-nominal">7.7 Commande nominale en ligne de commande</h2>
+<p>
+Pour vérifier le contrat sans passer par l'interface, j'ai envoyé une commande avec <code>curl</code> à travers
+la passerelle. Le stock du produit 1 vaut 12 avant l'appel. La requête
+<code>{"produitId":1,"nom":"Ranim Koubaa","email":"ranim.koubaa@unishop.tn","quantite":2}</code> renvoie
+HTTP 201 avec la commande 5 <code>CONFIRMEE</code>, le montant 3 798,00 TND et la réservation <code>CMD-5</code>.
+Le stock du produit 1 passe de 12 à 10.
+</p>
+<figure class="capture">
+  <img src="captures/18_curl_commande_nominale.png" alt="Commande nominale avec curl">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 21.</span> Commande nominale par curl à travers la passerelle : HTTP 201, commande 5 confirmée, réservation <code>CMD-5</code>, stock du produit 1 de 12 à 10.</p>
+
+<h2 id="validation">7.8 Validation des requêtes et réponse 400</h2>
+<p>
+La requête invalide contient un nom vide, une adresse e-mail incorrecte et une quantité nulle. La validation
+Jakarta Bean Validation la rejette avant tout appel aux autres services : HTTP 400 avec un message global et
+trois erreurs de champ (nom obligatoire, adresse e-mail invalide, quantité au moins égale à 1). Le nombre de
+commandes reste égal à 5.
+</p>
+<figure class="capture">
+  <img src="captures/19_curl_validation_400.png" alt="Validation d'une requête invalide avec curl">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 22.</span> Requête invalide : HTTP 400, trois erreurs de champ détaillées, aucune commande supplémentaire (toujours 5 commandes).</p>
+<h2 id="compensation-declenchement">7.9 Déclenchement de la compensation</h2>
+<p>
+Pour déclencher la compensation de façon déterministe, j'ai recréé <code>commande-service</code> avec le
+profil de démonstration :
+<code>docker compose -f docker-compose.yml -f docker-compose.compensation.yml up -d commande-service</code>.
+Le service redémarre sain en conservant les trois bases. Le stock du produit 4 (Casque audio) vaut 18 avant
+l'appel. La commande demande 3 casques, soit 358,50 TND. La réservation <code>CMD-6</code> est d'abord acceptée
+par le stock, puis la confirmation locale échoue à cause de l'option de simulation. Le service exécute aussitôt
+<code>DELETE /api/stocks/reservations/CMD-6</code> et répond HTTP 503 avec le message « La confirmation de la
+commande a échoué ; la réservation de stock a été libérée (libération=true). ».
+</p>
+<figure class="capture">
+  <img src="captures/20_compensation_declenchement.png" alt="Déclenchement de la compensation de saga">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 23.</span> Déclenchement réel de la compensation : profil <code>docker-compose.compensation.yml</code>, HTTP 503 avec <code>(libération=true)</code>, commande 6 <code>ANNULEE</code> pour <code>ECHEC_CONFIRMATION</code> et <code>reservationRef</code> nulle.</p>
+
+<h2 id="compensation-verification">7.10 Vérification de la compensation</h2>
+<p>
+La vérification porte sur trois niveaux. L'API de réservation renvoie <code>CMD-6</code> avec le statut
+<code>LIBEREE</code> et une quantité restante de 18. Le stock du produit 4 est bien revenu à 18. Enfin, la table
+<code>reservation</code> de <code>unishop_stock</code> contient les trois lignes de l'époque : <code>CMD-1</code>
+et <code>CMD-5</code> au statut <code>RESERVEE</code>, et <code>CMD-6</code> au statut <code>LIBEREE</code>. La
+compensation n'a donc pas effacé l'historique : elle l'a mis à jour. J'ai ensuite restauré le comportement
+normal avec <code>docker compose up -d commande-service</code> ; le service redevient sain.
+</p>
+<figure class="capture">
+  <img src="captures/21_compensation_verification.png" alt="Vérification de la compensation et retour à la normale">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 24.</span> Vérification de la compensation : réservation <code>CMD-6</code> au statut <code>LIBEREE</code>, stock du produit 4 revenu à 18, trace en base et redémarrage normal de <code>commande-service</code>.</p>
+
+<h2 id="journal-saga">7.11 Journal réel de la saga</h2>
+<p>
+Cette capture présente le journal applicatif de <code>commande-service</code> pour trois nouvelles commandes
+consécutives, après le retour au fonctionnement normal. Une commande 7 (Souris sans fil, quantité 2) avait été
+confirmée entre-temps avec la réservation <code>CMD-7</code>.
+</p>
+<ul>
+  <li><b>Commande 8, scénario nominal :</b> produit 1, quantité 2. Le produit est reçu à 1 899,00 TND, la commande
+      8 est créée <code>EN_ATTENTE</code>, la réservation <code>CMD-8</code> est acceptée avec un stock restant
+      de 8, puis la commande est confirmée. La réponse HTTP est 201.</li>
+  <li><b>Commande 9, stock insuffisant :</b> produit 1, quantité 999. Le stock répond HTTP 409 pour la réservation
+      <code>CMD-9</code> ; la commande est refusée pour stock insuffisant. La réponse HTTP est 409 avec
+      <code>quantiteDisponible=8</code> et <code>commandeId=9</code>.</li>
+  <li><b>Commande 10, panne du stock :</b> le conteneur <code>stock-service</code> est arrêté, puis une commande
+      pour le produit 3, quantité 1, est envoyée. Le stock est injoignable ; la commande 10 est annulée pour
+      service indisponible et la réponse HTTP est 503. Le conteneur est redémarré et redevient sain.</li>
+</ul>
+<figure class="capture">
+  <img src="captures/22_journal_saga.png" alt="Journal réel de la saga pour les commandes 8, 9 et 10">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 25.</span> Journal réel de <code>commande-service</code> : les 18 dernières lignes montrent le déroulement complet des commandes 8 (confirmée), 9 (refusée 409) et 10 (annulée après panne du stock).</p>
+
+<h2 id="journal-compensation">7.12 Journal réel de la compensation</h2>
+<p>
+Le même contrôle est refait avec le profil de compensation pour la commande 11 : produit 4, quantité 3. Le
+journal montre le produit reçu à 119,50 TND, la création de la commande 11 <code>EN_ATTENTE</code>, l'appel de
+réservation <code>CMD-11</code> accepté avec un stock restant de 15, l'échec de confirmation, l'appel
+<code>DELETE /api/stocks/reservations/CMD-11</code>, puis la libération réussie. L'API confirme la commande 11
+<code>ANNULEE</code> avec le motif <code>ECHEC_CONFIRMATION</code> et la ligne (produit 4, quantité 3), la
+réservation <code>CMD-11</code> <code>LIBEREE</code> avec une quantité restante de 18, et le stock du produit 4
+revenu à 18. Le service est ensuite restauré avec le fichier Compose de base et redevient sain.
+</p>
+<figure class="capture">
+  <img src="captures/23_compensation_journal.png" alt="Journal réel de la saga de compensation">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 26.</span> Journal réel de la compensation : commande 11 annulée après échec de confirmation, réservation <code>CMD-11</code> libérée, stock du produit 4 recrédité à 18 et retour au profil normal.</p>
+
+<h2 id="historique-final">7.13 Historique final et état des bases</h2>
+<p>
+La dernière commande, la commande 12, est passée depuis la console avec le scénario nominal : produit 2, quantité
+2, client Ranim Koubaa. La réponse HTTP 201 arrive en 239 ms avec le montant 99,80 TND et la réservation
+<code>CMD-12</code>. La console affiche alors les douze commandes de l'historique, le stock final 8, 34, 25 et 18,
+et les trois services <code>UP</code>.
+</p>
+<figure class="capture">
+  <img src="captures/24_console_final_historique.png" alt="Console finale avec l'historique des douze commandes">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 27.</span> Console finale : commande 12 confirmée en 239 ms, historique complet des douze commandes, stock final 8 / 34 / 25 / 18 et trois services <code>UP</code>.</p>
+<p>
+L'état des trois bases confirme l'isolation et la cohérence des données. Chaque conteneur MariaDB ne contient
+qu'une seule base applicative : <code>unishop_produit</code> avec la table <code>produit</code> et ses quatre
+lignes, <code>unishop_stock</code> avec les tables <code>stock</code> et <code>reservation</code>, et
+<code>unishop_commande</code> avec les tables <code>client</code>, <code>commande</code> et
+<code>ligne_commande</code>. Le tableau suivant reprend les douze commandes enregistrées.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:7%">ID</th><th style="width:21%">Produit</th><th style="width:7%">Qté</th><th style="width:14%">Montant (TND)</th><th style="width:14%">Statut</th><th style="width:20%">Motif</th><th>Réservation de stock</th></tr></thead>
+  <tbody>
+    <tr><td class="c">1</td><td>Souris sans fil</td><td class="c">2</td><td>99,80</td><td><span class="badge-ok">CONFIRMEE</span></td><td>Aucun</td><td><code>CMD-1</code></td></tr>
+    <tr><td class="c">2</td><td>Ordinateur portable</td><td class="c">999</td><td>1 897 101,00</td><td><span class="badge-ko">REFUSEE</span></td><td><code>STOCK_INSUFFISANT</code></td><td>Aucune</td></tr>
+    <tr><td class="c">3</td><td>Clavier USB</td><td class="c">1</td><td>69,00</td><td><span class="badge-ko">ANNULEE</span></td><td><code>SERVICE_INDISPONIBLE</code></td><td>Aucune</td></tr>
+    <tr><td class="c">4</td><td>Clavier USB</td><td class="c">1</td><td>69,00</td><td><span class="badge-ko">ANNULEE</span></td><td><code>SERVICE_INDISPONIBLE</code></td><td>Aucune</td></tr>
+    <tr><td class="c">5</td><td>Ordinateur portable</td><td class="c">2</td><td>3 798,00</td><td><span class="badge-ok">CONFIRMEE</span></td><td>Aucun</td><td><code>CMD-5</code></td></tr>
+    <tr><td class="c">6</td><td>Casque audio</td><td class="c">3</td><td>358,50</td><td><span class="badge-ko">ANNULEE</span></td><td><code>ECHEC_CONFIRMATION</code></td><td><code>CMD-6</code> libérée</td></tr>
+    <tr><td class="c">7</td><td>Souris sans fil</td><td class="c">2</td><td>99,80</td><td><span class="badge-ok">CONFIRMEE</span></td><td>Aucun</td><td><code>CMD-7</code></td></tr>
+    <tr><td class="c">8</td><td>Ordinateur portable</td><td class="c">2</td><td>3 798,00</td><td><span class="badge-ok">CONFIRMEE</span></td><td>Aucun</td><td><code>CMD-8</code></td></tr>
+    <tr><td class="c">9</td><td>Ordinateur portable</td><td class="c">999</td><td>1 897 101,00</td><td><span class="badge-ko">REFUSEE</span></td><td><code>STOCK_INSUFFISANT</code></td><td>Aucune</td></tr>
+    <tr><td class="c">10</td><td>Clavier USB</td><td class="c">1</td><td>69,00</td><td><span class="badge-ko">ANNULEE</span></td><td><code>SERVICE_INDISPONIBLE</code></td><td>Aucune</td></tr>
+    <tr><td class="c">11</td><td>Casque audio</td><td class="c">3</td><td>358,50</td><td><span class="badge-ko">ANNULEE</span></td><td><code>ECHEC_CONFIRMATION</code></td><td><code>CMD-11</code> libérée</td></tr>
+    <tr><td class="c">12</td><td>Souris sans fil</td><td class="c">2</td><td>99,80</td><td><span class="badge-ok">CONFIRMEE</span></td><td>Aucun</td><td><code>CMD-12</code></td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 8. Les douze commandes réellement enregistrées dans <code>unishop_commande</code> à la fin de la démonstration.</p>
+<table class="grid keep">
+  <thead><tr><th style="width:12%">Produit</th><th style="width:15%">Stock initial</th><th style="width:13%">Stock final</th><th style="width:16%">Réservations actives</th><th>Réservations libérées</th></tr></thead>
+  <tbody>
+    <tr><td>1, Ordinateur portable</td><td class="c">12</td><td class="c"><b>8</b></td><td><code>CMD-5</code>, <code>CMD-8</code></td><td>Aucune</td></tr>
+    <tr><td>2, Souris sans fil</td><td class="c">40</td><td class="c"><b>34</b></td><td><code>CMD-1</code>, <code>CMD-7</code>, <code>CMD-12</code></td><td>Aucune</td></tr>
+    <tr><td>3, Clavier USB</td><td class="c">25</td><td class="c"><b>25</b></td><td>Aucune</td><td>Aucune</td></tr>
+    <tr><td>4, Casque audio</td><td class="c">18</td><td class="c"><b>18</b></td><td>Aucune</td><td><code>CMD-6</code>, <code>CMD-11</code></td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 9. Stock final et réservations dans <code>unishop_stock</code>.</p>
+<p>
+Le bilan est cohérent : cinq commandes confirmées (1, 5, 7, 8, 12), deux commandes refusées pour stock
+insuffisant (2, 9), trois commandes annulées pour service indisponible (3, 4, 10) et deux commandes annulées
+après échec de confirmation compensé (6, 11). Les produits 1 et 2 ont été décrémentés uniquement par les
+commandes confirmées ; les produits 3 et 4 sont restés à leur stock initial, car toutes leurs commandes ont
+échoué avant ou après réservation, et les réservations correspondantes ont été libérées.
+</p>
+<figure class="capture">
+  <img src="captures/25_bases_donnees.png" alt="Isolation et contenu des trois bases MariaDB">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 28.</span> Contrôle des trois bases MariaDB : une seule base applicative par conteneur, catalogue à 4 produits, stock final 8 / 34 / 25 / 18, sept réservations dont deux libérées, douze commandes et leurs lignes.</p>
+
+<h2 id="routes-passerelle">7.14 Routes de la passerelle</h2>
+<p>
+L'endpoint Actuator de la passerelle liste exactement trois routes : <code>produit-service</code> vers
+<code>http://produit-service:8085</code> pour <code>/api/produits/**</code>, <code>stock-service</code> vers
+<code>http://stock-service:8087</code> pour <code>/api/stocks/**</code> et <code>commande-service</code> vers
+<code>http://commande-service:8086</code> pour <code>/api/commandes/**</code>. La console servie sur
+<code>/</code> répond HTTP 200 avec 31 340 octets, la santé de la passerelle est <code>UP</code> et un produit
+inconnu renvoie bien 404 à travers la passerelle.
+</p>
+<figure class="capture">
+  <img src="captures/26_routes_passerelle.png" alt="Routes déclarées par la passerelle">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 29.</span> Routes Spring Cloud Gateway déclarées, console statique servie sur <code>/</code> (HTTP 200, 31 340 octets), santé <code>UP</code> et propagation du 404.</p>
+
+<h2 id="etat-final">7.15 État final de la pile</h2>
+<p>
+À la fin de la démonstration, les sept conteneurs sont <code>healthy</code> et la vue agrégée de la passerelle
+confirme que les trois services et leurs bases sont <code>UP</code>. La pile est laissée en fonctionnement
+normal, sans le profil de compensation.
+</p>
+<figure class="capture">
+  <img src="captures/27_etat_final.png" alt="État final de la pile Docker">
+</figure>
+<p class="figcaption"><span class="fig-label">Figure 30.</span> État final : sept conteneurs sains, passerelle et trois services <code>UP</code> avec leurs bases <code>UP</code>.</p>
+<!-- ================= 8. DIFFICULTES ================= -->
+<h1 id="difficultes">8. Difficultés rencontrées et solutions</h1>
+<p>
+La mise en place d'une architecture microservices fait apparaître des problèmes qui n'existaient pas avec une
+base unique. Le tableau suivant regroupe les difficultés que j'ai réellement rencontrées pendant la construction
+et la démonstration, avec la solution appliquée.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:25%">Difficulté</th><th style="width:34%">Symptôme ou risque</th><th>Solution mise en œuvre</th></tr></thead>
+  <tbody>
+    <tr><td><b>Initialisation des trois bases</b></td><td>Un service démarre avant que sa base MariaDB accepte les connexions et échoue au démarrage.</td><td>Healthcheck MariaDB, <code>depends_on</code> avec <code>condition: service_healthy</code> et scripts <code>init.sql</code> montés dans chaque conteneur.</td></tr>
+    <tr><td><b>Survente du stock</b></td><td>Deux commandes simultanées lisent la même quantité disponible et décrémentent toutes les deux la même unité.</td><td>Transaction locale et verrouillage pessimiste <code>SELECT ... FOR UPDATE</code> sur la ligne de stock, vérifiés par le test à 25 requêtes concurrentes.</td></tr>
+    <tr><td><b>Réessais et doublons</b></td><td>Un appel de réservation rejoué après une coupure réseau pourrait décrémenter le stock deux fois.</td><td>Référence <code>CMD-{id}</code> unique et réservation idempotente : même référence et même contenu renvoient 200 sans nouvelle décrémentation. La libération est aussi idempotente.</td></tr>
+    <tr><td><b>Distinguer refus et panne</b></td><td>Le client doit comprendre si sa commande est refusée pour cause métier ou si le système n'a pas pu conclure.</td><td>Codes distincts : 409 pour <code>STOCK_INSUFFISANT</code>, 503 pour <code>SERVICE_INDISPONIBLE</code> ou <code>ECHEC_CONFIRMATION</code>, 400 pour la validation, 404 pour un produit inconnu.</td></tr>
+    <tr><td><b>Cohérence après réservation</b></td><td>Le stock est décrémenté mais la confirmation locale échoue ; sans compensation, le stock resterait bloqué pour une commande inexistante.</td><td>Saga compensatoire : <code>DELETE /api/stocks/reservations/{reference}</code> recrédite le stock et passe la réservation à <code>LIBEREE</code> avant de répondre 503. La commande reste <code>ANNULEE</code> avec le motif <code>ECHEC_CONFIRMATION</code>.</td></tr>
+    <tr><td><b>Simuler la panne de confirmation</b></td><td>L'échec après réservation est rare et difficile à provoquer naturellement.</td><td>Propriété <code>unishop.commande.simuler-echec-confirmation</code> activée uniquement par le fichier <code>docker-compose.compensation.yml</code>, puis retour au fichier de base.</td></tr>
+    <tr><td><b>Lecture des journaux Docker</b></td><td>Les préfixes des journaux tronquent les noms complets des classes et rendent le filtrage fragile.</td><td>Script <code>deploy/lire-journal.py</code> qui reconnaît les classes par suffixe (<code>CommandeService</code>, <code>ProduitClient</code>, <code>StockClient</code>) et extraction avec <code>--no-log-prefix</code>.</td></tr>
+    <tr><td><b>Console pendant une panne</b></td><td>Un scénario qui enverrait la commande au moment où l'on arrête le stock perturberait l'ordre de la démonstration.</td><td>Le bouton « Préparer panne stock » remplit seulement le formulaire ; l'envoi est laissé à l'utilisateur après l'arrêt du conteneur. Les messages de la console tiennent compte du code HTTP réel.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 10. Difficultés rencontrées et solutions appliquées.</p>
+<p>
+Le journal de la figure 25 illustre concrètement la lecture des journaux : le préfixe Docker complet
+(<code>unishop-commande-service | ...</code>) est retiré, puis le script reconnaît le logger abrégé par Spring
+Boot grâce à la fin de son nom. Sans ce traitement, les lignes de <code>ProduitClient</code> et de
+<code>StockClient</code> n'auraient pas été associées à leurs classes et le journal aurait paru incomplet.
+</p>
+
+<!-- ================= 9. BILAN ================= -->
+<h1 id="bilan">9. Bilan, limites et lien avec le cours</h1>
+<p>
+Cette évaluation m'a permis de passer d'une API REST unique à une véritable architecture microservices. Les
+principes du cours se retrouvent dans des choix vérifiables sur la pile réelle.
+</p>
+<table class="grid">
+  <thead><tr><th style="width:26%">Notion du cours</th><th>Mise en œuvre dans l'évaluation 4</th></tr></thead>
+  <tbody>
+    <tr><td><b>Découpage par domaine</b></td><td>Trois services métier alignés sur le catalogue, le stock et les commandes, avec une base privée par service et aucun accès croisé aux tables.</td></tr>
+    <tr><td><b>Autonomie et couplage faible</b></td><td>Chaque service est un projet Spring Boot indépendant, avec son image Docker, son port et son contrat OpenAPI. Les échanges passent uniquement par HTTP et JSON.</td></tr>
+    <tr><td><b>API Gateway</b></td><td><code>passerelle-service</code> centralise le routage, sert la console et agrège la santé sans contenir de règle métier.</td></tr>
+    <tr><td><b>Cohérence distribuée et saga</b></td><td>La création de commande est une saga orchestrée : <code>EN_ATTENTE</code>, réservation, <code>CONFIRMEE</code> ou annulation, compensation par libération idempotente.</td></tr>
+    <tr><td><b>Contrats et validation</b></td><td>OpenAPI 3.1 sur chaque service, format d'erreur homogène, validation des entrées et codes HTTP distincts selon la nature du problème.</td></tr>
+    <tr><td><b>Conteneurisation et exploitation</b></td><td>Docker Compose, images JRE Alpine, healthchecks, volumes nommés, réseau bridge dédié, journaux et tests d'intégration reproductibles.</td></tr>
+    <tr><td><b>Tests et qualité</b></td><td>26 tests automatisés couvrant le nominal, les refus, les pannes, la compensation, l'idempotence et la concurrence, complétés par une démonstration réelle sur Docker.</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 11. Notions du cours et preuves dans le projet.</p>
+<p>
+Le bilan est positif sur le plan fonctionnel : les sept conteneurs démarrent, les échanges réels entre services
+fonctionnent, les bases restent isolées et les scénarios de panne et de compensation se terminent dans un état
+cohérent. La démonstration montre aussi les limites de l'architecture actuelle, qu'il faut connaître.
+</p>
+<ul>
+  <li><b>Découverte de services :</b> les URL sont fournies par variables d'environnement et par les noms DNS
+      Docker Compose. En production, un annuaire de services ou Kubernetes prendrait le relais.</li>
+  <li><b>Résilience :</b> les délais sont bornés et les erreurs sont converties, mais il n'y a pas encore de
+      disjoncteur, de réessai automatique ou de limitation de débit. Une panne prolongée du stock dégrade la
+      création de commande, même si le catalogue reste disponible.</li>
+  <li><b>Asynchronisme :</b> la saga utilise des appels REST synchrones. Pour des traitements plus longs ou
+      plusieurs consommateurs, un bus d'événements avec des messages idempotents et une table d'expédition
+      (outbox) serait plus adapté.</li>
+  <li><b>Sécurité :</b> l'authentification et l'autorisation ne faisaient pas partie du périmètre. En conditions
+      réelles, la passerelle et les services devraient vérifier des jetons et restreindre les appels internes.</li>
+  <li><b>Observabilité :</b> les journaux sont locaux à chaque conteneur. Une centralisation des journaux, des
+      métriques et des traces distribuées faciliterait le diagnostic.</li>
+  <li><b>Base de données :</b> chaque service possède sa base, mais les sauvegardes et les migrations devraient
+      être outillées séparément (Flyway ou Liquibase) avant une mise en production.</li>
+</ul>
+
+<!-- ================= 10. CONCLUSION ================= -->
+<h1 id="conclusion">10. Conclusion</h1>
+<p>
+L'évaluation 4 m'a fait franchir une étape supplémentaire dans la conception d'UniShop. Le catalogue, le stock
+et les commandes sont désormais trois services autonomes, chacun avec sa base MariaDB, ses contrats REST et son
+image Docker. La passerelle sur le port 8088 offre un point d'entrée unique, une console de démonstration et une
+vue agrégée de la santé. Les 26 tests d'intégration couvrent les chemins nominaux et les principaux échecs,
+tandis que la démonstration réelle produit douze commandes, deux compensations et un état final vérifié dans les
+trois bases.
+</p>
+<p>
+Le point le plus formateur a été la cohérence distribuée. Une transaction unique ne peut pas couvrir la commande
+et le stock lorsque ceux-ci vivent dans deux services et deux bases. La saga orchestrée avec réservation
+idempotente et libération compensatoire résout ce problème de manière explicite et traçable : quand la
+confirmation échoue, la commande est annulée et le stock revient exactement à sa valeur initiale. Les captures
+des journaux et des tables montrent que ce scénario n'est pas seulement décrit, il a réellement été exécuté sur
+la pile Docker.
+</p>
+<p>
+Le projet, les images, les journaux, les captures et ce rapport sont disponibles dans le dossier
+<code>evaluation-4/</code> du dépôt GitHub indiqué en page de garde, aux côtés des évaluations 1, 2 et 3
+conservées intactes.
+</p>
+
+<!-- ================= ANNEXE ================= -->
+<h1 id="annexe">Annexe : dépôt, relance et index des captures</h1>
+
+<h2>A.1 Dépôt GitHub</h2>
+<div class="repo">
+<b>Dépôt :</b> https://github.com/ranimkoubaa/unishop-evaluations<br>
+<b>Dossier de l'évaluation :</b> <code>evaluation-4/</code><br>
+<b>Contenu :</b> projet <code>UniShop_Microservices</code> (code source, tests, Dockerfiles, fichiers Compose,
+scripts et payloads), archives JAR exécutables, rapport PDF et DOCX, 27 captures, 3 schémas et journaux. Les
+dossiers <code>evaluation-1/</code>, <code>evaluation-2/</code> et <code>evaluation-3/</code> sont conservés dans
+le même dépôt.
+</div>
+
+<h2>A.2 Relancer l'application</h2>
+<p>
+La pile complète se lance avec Docker Compose depuis le dossier du projet. Les étapes ci-dessous reprennent les
+commandes réellement utilisées pendant la démonstration.
+</p>
+<pre><code># 1. Se placer dans le projet
+cd "Evaluation 4/UniShop_Microservices"
+
+# 2. Tests d'intégration des quatre modules
+mvn -B test
+
+# 3. Construction des JAR puis des images et démarrage
+mvn -B -DskipTests clean package
+docker compose up -d --build
+docker compose ps
+
+# 4. Points d'accès
+# Console           : http://localhost:8088/
+# Swagger produit   : http://localhost:8085/swagger-ui.html
+# Swagger stock     : http://localhost:8087/swagger-ui.html
+# Swagger commande  : http://localhost:8086/swagger-ui.html
+# Santé agrégée     : http://localhost:8088/api/passerelle/services
+
+# 5. Exemple de commande nominale via la passerelle
+curl -X POST http://localhost:8088/api/commandes ^
+  -H "Content-Type: application/json" ^
+  -d "{\"produitId\":2,\"nom\":\"Ranim Koubaa\",\"email\":\"ranim.koubaa@unishop.tn\",\"quantite\":2}"
+
+# 6. Démonstration de la compensation (échec forcé après réservation)
+docker compose -f docker-compose.yml -f docker-compose.compensation.yml up -d commande-service
+curl -X POST http://localhost:8088/api/commandes ^
+  -H "Content-Type: application/json" ^
+  -d "{\"produitId\":4,\"nom\":\"Ranim Koubaa\",\"email\":\"ranim.koubaa@unishop.tn\",\"quantite\":3}"
+curl http://localhost:8088/api/stocks/reservations/CMD-6
+
+# 7. Retour au fonctionnement normal
+docker compose up -d commande-service
+
+# 8. Remise à zéro complète (conteneurs, volumes et réseau)
+docker compose down -v --remove-orphans</code></pre>
+<p>
+Le numéro de réservation de l'étape 6 dépend de l'identifiant de la commande créée. Pour recommencer la
+démonstration depuis un catalogue et un stock initiaux, il faut supprimer les volumes avec
+<code>docker compose down -v --remove-orphans</code> avant de relancer la pile.
+</p>
+
+<h2>A.3 Index des captures et des schémas</h2>
+<table class="grid">
+  <thead><tr><th style="width:7%">N°</th><th style="width:39%">Fichier</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td class="c">01</td><td><code>01_tests_maven.png</code></td><td>Résultat réel de <code>mvn -B test</code> : 26 tests réussis.</td></tr>
+    <tr><td class="c">02</td><td><code>02_build_jars.png</code></td><td>Construction des quatre archives JAR exécutables et contrôle de leur taille.</td></tr>
+    <tr><td class="c">03</td><td><code>03_docker_compose_up.png</code></td><td>Remise à zéro, construction des images et démarrage des sept conteneurs.</td></tr>
+    <tr><td class="c">04</td><td><code>04_docker_compose_ps.png</code></td><td>État des sept conteneurs avec <code>docker compose ps</code>.</td></tr>
+    <tr><td class="c">05</td><td><code>05_images_volumes_reseaux.png</code></td><td>Images <code>unishop-eval4/*:4.0.0</code>, volumes nommés et réseau bridge.</td></tr>
+    <tr><td class="c">06</td><td><code>06_sante_et_passerelle.png</code></td><td>Santé des quatre services et vue agrégée de la passerelle.</td></tr>
+    <tr><td class="c">07</td><td><code>07_api_produit.png</code></td><td>Recherche, détail et réponse 404 du service Produit via la passerelle.</td></tr>
+    <tr><td class="c">08</td><td><code>08_swagger_produit.png</code></td><td>Swagger UI du service Produit.</td></tr>
+    <tr><td class="c">09</td><td><code>09_swagger_stock.png</code></td><td>Swagger UI du service Stock.</td></tr>
+    <tr><td class="c">10</td><td><code>10_swagger_commande.png</code></td><td>Swagger UI du service Commande.</td></tr>
+    <tr><td class="c">11</td><td><code>11_console_accueil.png</code></td><td>Console à l'ouverture : services <code>UP</code>, catalogue initial, historique vide.</td></tr>
+    <tr><td class="c">12</td><td><code>12_scenario_nominal.png</code></td><td>Commande 1 confirmée avec la réservation <code>CMD-1</code>.</td></tr>
+    <tr><td class="c">13</td><td><code>13_scenario_stock_insuffisant.png</code></td><td>Commande 2 refusée pour stock insuffisant (HTTP 409).</td></tr>
+    <tr><td class="c">14</td><td><code>14_scenario_produit_introuvable.png</code></td><td>Produit 99 introuvable (HTTP 404), aucune commande créée.</td></tr>
+    <tr><td class="c">15</td><td><code>15_panne_stock_arret_503.png</code></td><td>Arrêt de <code>stock-service</code>, HTTP 503 et commande 3 annulée.</td></tr>
+    <tr><td class="c">16</td><td><code>16_panne_stock_console.png</code></td><td>Console pendant la panne : <code>stock-service DOWN</code> et commande 4 annulée.</td></tr>
+    <tr><td class="c">17</td><td><code>17_retour_stock_service.png</code></td><td>Redémarrage du stock, services <code>UP</code> et stock du produit 3 intact.</td></tr>
+    <tr><td class="c">18</td><td><code>18_curl_commande_nominale.png</code></td><td>Commande 5 confirmée par curl, stock du produit 1 de 12 à 10.</td></tr>
+    <tr><td class="c">19</td><td><code>19_curl_validation_400.png</code></td><td>Requête invalide : HTTP 400 et trois erreurs de champ.</td></tr>
+    <tr><td class="c">20</td><td><code>20_compensation_declenchement.png</code></td><td>Activation du profil de compensation et commande 6 annulée avec <code>(libération=true)</code>.</td></tr>
+    <tr><td class="c">21</td><td><code>21_compensation_verification.png</code></td><td>Réservation <code>CMD-6</code> libérée, stock 4 revenu à 18, retour au profil normal.</td></tr>
+    <tr><td class="c">22</td><td><code>22_journal_saga.png</code></td><td>Journal réel des commandes 8, 9 et 10 : nominal, 409 et panne stock.</td></tr>
+    <tr><td class="c">23</td><td><code>23_compensation_journal.png</code></td><td>Journal réel de la compensation de la commande 11.</td></tr>
+    <tr><td class="c">24</td><td><code>24_console_final_historique.png</code></td><td>Console finale : commande 12, historique des douze commandes et stock final.</td></tr>
+    <tr><td class="c">25</td><td><code>25_bases_donnees.png</code></td><td>Isolation et contenu des trois bases MariaDB.</td></tr>
+    <tr><td class="c">26</td><td><code>26_routes_passerelle.png</code></td><td>Routes Spring Cloud Gateway, console statique et santé.</td></tr>
+    <tr><td class="c">27</td><td><code>27_etat_final.png</code></td><td>État final : sept conteneurs sains et vue agrégée <code>UP</code>.</td></tr>
+    <tr><td class="c">D1</td><td><code>diagramme_architecture.png</code></td><td>Schéma de l'architecture microservices déployée (Figure 1).</td></tr>
+    <tr><td class="c">D2</td><td><code>diagramme_saga_nominale.png</code></td><td>Schéma de la saga nominale de création de commande (Figure 2).</td></tr>
+    <tr><td class="c">D3</td><td><code>diagramme_saga_compensation.png</code></td><td>Schéma de la saga de compensation (Figure 3).</td></tr>
+  </tbody>
+</table>
+<p class="small">Tableau 12. Index des 27 captures réelles et des 3 schémas du dossier <code>captures/</code>.</p>
+<p>
+Les journaux utilisés pour ce rapport sont dans le dossier <code>logs/</code> : tests Maven, construction des
+JAR, lancement Docker Compose, journaux des quatre services et traces de la saga. Les réponses JSON et les
+payloads de démonstration sont conservés dans <code>logs/preuves/</code>.
+</p>
+
+</body>
+</html>

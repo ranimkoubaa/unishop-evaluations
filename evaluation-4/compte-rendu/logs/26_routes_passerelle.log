@@ -1,0 +1,24 @@
+@@TITLE:UniShop Microservices - routes de la passerelle
+@@CMDPS> echo === Passerelle : routes Spring Cloud Gateway declarees (actuator) ===
+=== Passerelle : routes Spring Cloud Gateway declarees (actuator) === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/actuator/gateway/routes | py -X utf8 -c "import sys,json; routes=json.load(sys.stdin); [print(r['route_id'].ljust(18), '->', r['uri'], '|', r['predicate']) for r in routes]"
+produit-service    -> http://produit-service:8085 | Paths: [/api/produits/**], match trailing slash: true
+stock-service      -> http://stock-service:8087 | Paths: [/api/stocks/**], match trailing slash: true
+commande-service   -> http://commande-service:8086 | Paths: [/api/commandes/**], match trailing slash: true
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Passerelle : console statique servie sur / et aucun port metier direct ===
+=== Passerelle : console statique servie sur / et aucun port metier direct === 
+@@BLANK
+@@CMDPS> curl.exe -s -o nul -w "GET http://localhost:8088/ -> HTTP %{http_code} (%{size_download} octets)\n" http://localhost:8088/
+GET http://localhost:8088/ -> HTTP 200 (31340 octets)
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/actuator/health | py -X utf8 -c "import sys,json; d=json.load(sys.stdin); print('GET /actuator/health ->', d['status'])"
+GET /actuator/health -> UP
+@@BLANK
+@@CMDPS> curl.exe -s -o nul -w "GET /api/produits/99 -> HTTP %{http_code}\n" http://localhost:8088/api/produits/99
+GET /api/produits/99 -> HTTP 404
+@@BLANK

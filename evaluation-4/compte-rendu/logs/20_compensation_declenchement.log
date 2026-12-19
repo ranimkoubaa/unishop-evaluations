@@ -1,0 +1,79 @@
+@@TITLE:UniShop Microservices - declenchement de la compensation de saga
+@@CMDPS> echo === Activation du profil de demonstration de la compensation ===
+=== Activation du profil de demonstration de la compensation === 
+@@BLANK
+@@CMDPS> docker compose -f docker-compose.yml -f docker-compose.compensation.yml up -d commande-service
+ Container unishop-db-stock Running 
+ Container unishop-db-commande Running 
+ Container unishop-produit-service Running 
+ Container unishop-stock-service Running 
+ Container unishop-db-produit Running 
+ Container unishop-commande-service Recreate 
+ Container unishop-commande-service Recreated 
+ Container unishop-db-stock Waiting 
+ Container unishop-db-produit Waiting 
+ Container unishop-db-commande Waiting 
+ Container unishop-db-stock Healthy 
+ Container unishop-stock-service Waiting 
+ Container unishop-db-commande Healthy 
+ Container unishop-db-produit Healthy 
+ Container unishop-produit-service Waiting 
+ Container unishop-stock-service Healthy 
+ Container unishop-produit-service Healthy 
+ Container unishop-commande-service Starting 
+ Container unishop-commande-service Started 
+@@BLANK
+@@CMDPS> echo Attente du redemarrage du service commande...
+Attente du redemarrage du service commande... 
+@@BLANK
+@@CMDPS> ping -n 16 127.0.0.1 >nul
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Status}}" | findstr /C:"commande-service" /C:"NAME"
+NAME                         STATUS
+unishop-commande-service     Up 15 seconds (healthy)
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Stock du produit 4 avant la commande : 18 ===
+=== Stock du produit 4 avant la commande : 18 === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/4
+{"produitId":4,"quantite":18}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Commande avec echec force de la confirmation APRES reservation du stock ===
+=== Commande avec echec force de la confirmation APRES reservation du stock === 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-compensation.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-compensation.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 503
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-compensation.json | py -X utf8 deploy\lire-json.py
+{
+  "timestamp": "2026-12-19T00:46:03.368519677Z",
+  "status": 503,
+  "error": "Service Unavailable",
+  "message": "La confirmation de la commande a échoué ; la réservation de stock a été libérée (libération=true).",
+  "path": "/api/commandes",
+  "details": {
+    "service": "commande-service",
+    "commandeId": "6"
+  }
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === La commande 6 est ANNULEE avec le motif ECHEC_CONFIRMATION ===
+=== La commande 6 est ANNULEE avec le motif ECHEC_CONFIRMATION === 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\cmd-6.json http://localhost:8088/api/commandes/6
+@@BLANK
+@@CMDPS> type deploy\_tmp\cmd-6.json | py -X utf8 -c "import sys,json; c=json.load(sys.stdin); print({k: c.get(k) for k in ('id','statut','motif','reservationRef')})"
+{'id': 6, 'statut': 'ANNULEE', 'motif': 'ECHEC_CONFIRMATION', 'reservationRef': None}
+@@BLANK

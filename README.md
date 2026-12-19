@@ -147,6 +147,51 @@ java -jar target/unishop-orchestrateur-bpmn-3.0.0.jar
 # Camunda Cockpit :         http://localhost:8084/camunda/app/cockpit/default/  (demo / demo)
 ```
 
+## Évaluation 4 : architecture microservices de UniShop
+
+UniShop est découpé en trois services métier autonomes (`produit-service`, `stock-service`,
+`commande-service`) et une passerelle Spring Cloud Gateway (`passerelle-service`). Chaque service métier
+possède sa propre base MariaDB 10.11 et expose un contrat REST documenté par OpenAPI. La création d'une
+commande est une saga orchestrée avec compensation : lecture du produit, commande locale `EN_ATTENTE`,
+réservation idempotente du stock, puis confirmation ou annulation. En cas d'échec de la confirmation
+après réservation, la réservation est libérée par `DELETE /api/stocks/reservations/{reference}` et
+le stock est recrédité. La pile complète comprend sept conteneurs Docker Compose (quatre services et trois
+bases), 26 tests d'intégration et une console de démonstration servie par la passerelle sur le port 8088.
+
+### Livrables
+
+| Élément | Chemin |
+| --- | --- |
+| Rapport (PDF) | [`evaluation-4/compte-rendu/Compte_Rendu_Evaluation4_Microservices_UniShop_Ranim_Koubaa.pdf`](evaluation-4/compte-rendu/Compte_Rendu_Evaluation4_Microservices_UniShop_Ranim_Koubaa.pdf) |
+| Rapport (DOCX) | [`evaluation-4/compte-rendu/Compte_Rendu_Evaluation4_Microservices_UniShop_Ranim_Koubaa.docx`](evaluation-4/compte-rendu/Compte_Rendu_Evaluation4_Microservices_UniShop_Ranim_Koubaa.docx) |
+| Rapport (source HTML) | [`evaluation-4/compte-rendu/compte_rendu_evaluation4_Ranim_Koubaa.html`](evaluation-4/compte-rendu/compte_rendu_evaluation4_Ranim_Koubaa.html) |
+| Captures et schémas (30 visuels) | [`evaluation-4/compte-rendu/captures/`](evaluation-4/compte-rendu/captures/) |
+| Journaux et preuves | [`evaluation-4/compte-rendu/logs/`](evaluation-4/compte-rendu/logs/) |
+| Projet microservices | [`evaluation-4/UniShop_Microservices/`](evaluation-4/UniShop_Microservices/) |
+| JAR produit | [`evaluation-4/UniShop_Microservices/produit-service/target/produit-service.jar`](evaluation-4/UniShop_Microservices/produit-service/target/produit-service.jar) |
+| JAR stock | [`evaluation-4/UniShop_Microservices/stock-service/target/stock-service.jar`](evaluation-4/UniShop_Microservices/stock-service/target/stock-service.jar) |
+| JAR commande | [`evaluation-4/UniShop_Microservices/commande-service/target/commande-service.jar`](evaluation-4/UniShop_Microservices/commande-service/target/commande-service.jar) |
+| JAR passerelle | [`evaluation-4/UniShop_Microservices/passerelle-service/target/passerelle-service.jar`](evaluation-4/UniShop_Microservices/passerelle-service/target/passerelle-service.jar) |
+
+Le détail de l'architecture, des contrats REST, de la saga et des scénarios est décrit dans
+[`evaluation-4/README.md`](evaluation-4/README.md).
+
+### Lancer la pile microservices
+
+```bash
+cd evaluation-4/UniShop_Microservices
+mvn -B test
+mvn -B -DskipTests clean package
+docker compose up -d --build
+docker compose ps
+
+# Console de démonstration : http://localhost:8088/
+# Santé agrégée :         http://localhost:8088/api/passerelle/services
+# Swagger produit :           http://localhost:8085/swagger-ui.html
+# Swagger stock :             http://localhost:8087/swagger-ui.html
+# Swagger commande :          http://localhost:8086/swagger-ui.html
+```
+
 ## Évaluations suivantes
 
 Les prochaines évaluations seront ajoutées dans ce dépôt au fur et à mesure.

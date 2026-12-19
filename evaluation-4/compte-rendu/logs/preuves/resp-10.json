@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-19T00:47:44.467555191Z","status":503,"error":"Service Unavailable","message":"Le service stock est injoignable (stock-service).","path":"/api/commandes","details":{"service":"stock-service","commandeId":"10"}}

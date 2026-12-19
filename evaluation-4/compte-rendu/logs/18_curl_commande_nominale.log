@@ -1,0 +1,53 @@
+@@TITLE:UniShop Microservices - commande nominale via curl
+@@CMDPS> echo === Stock du produit 1 avant la commande ===
+=== Stock du produit 1 avant la commande === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/1 | py -X utf8 deploy\lire-json.py
+{
+  "produitId": 1,
+  "quantite": 12
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Commande nominale en ligne de commande : POST /api/commandes ===
+=== Commande nominale en ligne de commande : POST /api/commandes === 
+@@BLANK
+@@CMDPS> type deploy\payloads\commande-nominale.json
+{"produitId":1,"nom":"Ranim Koubaa","email":"ranim.koubaa@unishop.tn","quantite":2}
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-nominale.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-nominale.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 201
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-nominale.json | py -X utf8 deploy\lire-json.py
+{
+  "id": 5,
+  "nomClient": "Ranim Koubaa",
+  "email": "ranim.koubaa@unishop.tn",
+  "dateCommande": "2026-12-19T00:45:32",
+  "statut": "CONFIRMEE",
+  "montantTotal": 3798.0,
+  "reservationRef": "CMD-5",
+  "lignes": [
+    {
+      "produitId": 1,
+      "nomProduit": "Ordinateur portable",
+      "quantite": 2,
+      "prixUnitaire": 1899.0,
+      "sousTotal": 3798.0
+    }
+  ]
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Stock du produit 1 apres la commande : 12 -> 10 ===
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/1 | py -X utf8 deploy\lire-json.py
+{
+  "produitId": 1,
+  "quantite": 10
+}
+@@BLANK

@@ -1,0 +1,49 @@
+@@TITLE:UniShop Microservices - retablissement du service stock
+@@CMDPS> echo === Redemarrage du conteneur stock-service ===
+=== Redemarrage du conteneur stock-service === 
+@@BLANK
+@@CMDPS> docker compose start stock-service
+ Container unishop-db-stock Waiting 
+ Container unishop-db-stock Healthy 
+ Container unishop-stock-service Starting 
+ Container unishop-stock-service Started 
+@@BLANK
+@@CMDPS> echo Attente du demarrage et du healthcheck Docker...
+Attente du demarrage et du healthcheck Docker... 
+@@BLANK
+@@CMDPS> ping -n 16 127.0.0.1 >nul
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Etat de la pile apres retablissement ===
+=== Etat de la pile apres retablissement === 
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Status}}" | findstr /C:"stock-service" /C:"passerelle-service" /C:"NAME"
+NAME                         STATUS
+unishop-passerelle-service   Up 2 minutes (healthy)
+unishop-stock-service        Up 15 seconds (healthy)
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Vue agregee par la passerelle : les 3 services sont UP ===
+=== Vue agregee par la passerelle : les 3 services sont UP === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/passerelle/services | py -X utf8 -c "import sys,json; d=json.load(sys.stdin); [print(' -', s['nom'], ':', s['statut'], '| base :', s.get('baseDeDonnees','-')) for s in d['services']]"
+ - produit-service : UP | base : UP
+ - stock-service : UP | base : UP
+ - commande-service : UP | base : UP
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Le stock du produit 3 est intact apres la panne : 25 ===
+=== Le stock du produit 3 est intact apres la panne : 25 === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/stocks/3 | py -X utf8 deploy\lire-json.py
+{
+  "produitId": 3,
+  "quantite": 25
+}
+@@BLANK

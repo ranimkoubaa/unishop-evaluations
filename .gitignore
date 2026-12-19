@@ -4,11 +4,15 @@
 .vscode/
 .DS_Store
 
-# Sorties de build (le WAR de l'évaluation 1 et les JAR des évaluations 2 et 3 sont ajoutés volontairement)
+# Sorties de build (le WAR de l'évaluation 1 et les JAR des évaluations 2, 3 et 4 sont ajoutés volontairement)
 **/target/*
 !evaluation-1/UniShop_Servlets_JSP_MySQL/target/UniShop.war
 !evaluation-2/UniShop_REST/target/unishop-rest-2.0.0.jar
 !evaluation-3/UniShop_Orchestrateur_BPMN/target/unishop-orchestrateur-bpmn-3.0.0.jar
+!evaluation-4/UniShop_Microservices/produit-service/target/produit-service.jar
+!evaluation-4/UniShop_Microservices/stock-service/target/stock-service.jar
+!evaluation-4/UniShop_Microservices/commande-service/target/commande-service.jar
+!evaluation-4/UniShop_Microservices/passerelle-service/target/passerelle-service.jar
 
 # Données locales du moteur Camunda (historique H2 de démonstration)
 evaluation-3/UniShop_Orchestrateur_BPMN/data/

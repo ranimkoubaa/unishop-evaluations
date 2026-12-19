@@ -1,0 +1,58 @@
+@@TITLE:UniShop Microservices - panne du service stock et reponse 503
+@@CMDPS> echo === Arret du conteneur stock-service (panne simulee) ===
+=== Arret du conteneur stock-service (panne simulee) === 
+@@BLANK
+@@CMDPS> docker compose stop stock-service
+ Container unishop-stock-service Stopping 
+ Container unishop-stock-service Stopped 
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Etat de la pile pendant la panne ===
+=== Etat de la pile pendant la panne === 
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Status}}"
+NAME                         STATUS
+unishop-commande-service     Up 57 seconds (healthy)
+unishop-db-commande          Up About a minute (healthy)
+unishop-db-produit           Up About a minute (healthy)
+unishop-db-stock             Up About a minute (healthy)
+unishop-passerelle-service   Up 51 seconds (healthy)
+unishop-produit-service      Up About a minute (healthy)
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Creation d'une commande pendant la panne : POST /api/commandes ===
+=== Creation d'une commande pendant la panne : POST /api/commandes === 
+@@BLANK
+@@CMDPS> curl.exe -s -o deploy\_tmp\resp-panne.json -w "POST /api/commandes -> HTTP %{http_code}\n" -X POST -H "Content-Type: application/json" --data-binary "@deploy\payloads\commande-annulation.json" http://localhost:8088/api/commandes
+POST /api/commandes -> HTTP 503
+@@BLANK
+@@CMDPS> type deploy\_tmp\resp-panne.json | py -X utf8 deploy\lire-json.py
+{
+  "timestamp": "2026-12-19T00:43:29.996023835Z",
+  "status": 503,
+  "error": "Service Unavailable",
+  "message": "Le service stock est injoignable (stock-service).",
+  "path": "/api/commandes",
+  "details": {
+    "service": "stock-service",
+    "commandeId": "3"
+  }
+}
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Stock du produit 3 dans db-stock : toujours 25 ===
+=== Stock du produit 3 dans db-stock : toujours 25 === 
+@@BLANK
+@@CMDPS> docker compose exec -T db-stock mariadb -t -u unishop_stock -punishop_stock_pwd unishop_stock -e "SELECT produit_id, quantite FROM stock WHERE produit_id = 3;"
++------------+----------+
+| produit_id | quantite |
++------------+----------+
+|          3 |       25 |
++------------+----------+
+@@BLANK

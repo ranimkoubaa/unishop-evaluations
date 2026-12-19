@@ -1,0 +1,18 @@
+00:47:38  INFO  ProduitClient    Appel du service produit : GET /api/produits/1
+00:47:38  INFO  ProduitClient    Produit reçu : 1 'Ordinateur portable', prix 1899.00 TND
+00:47:38  INFO  CommandeService  Commande 8 créée en EN_ATTENTE, réservation du stock avec la référence CMD-8
+00:47:38  INFO  StockClient      Appel du service stock : POST /api/stocks/reservations (référence CMD-8, produit 1, quantité 2)
+00:47:38  INFO  StockClient      Réservation CMD-8 acceptée, stock restant : 8
+00:47:38  INFO  CommandeService  Commande 8 confirmée avec la réservation CMD-8.
+00:47:38  INFO  ProduitClient    Appel du service produit : GET /api/produits/1
+00:47:38  INFO  ProduitClient    Produit reçu : 1 'Ordinateur portable', prix 1899.00 TND
+00:47:38  INFO  CommandeService  Commande 9 créée en EN_ATTENTE, réservation du stock avec la référence CMD-9
+00:47:38  INFO  StockClient      Appel du service stock : POST /api/stocks/reservations (référence CMD-9, produit 1, quantité 999)
+00:47:38  WARN  StockClient      Le service stock a répondu HTTP 409 pour la réservation CMD-9
+00:47:38  INFO  CommandeService  Commande 9 refusée : stock insuffisant.
+00:47:39  INFO  ProduitClient    Appel du service produit : GET /api/produits/3
+00:47:39  INFO  ProduitClient    Produit reçu : 3 'Clavier USB', prix 69.00 TND
+00:47:39  INFO  CommandeService  Commande 10 créée en EN_ATTENTE, réservation du stock avec la référence CMD-10
+00:47:39  INFO  StockClient      Appel du service stock : POST /api/stocks/reservations (référence CMD-10, produit 3, quantité 1)
+00:47:44  WARN  StockClient      Le service stock est injoignable : stock-service
+00:47:44  WARN  CommandeService  Commande 10 annulée : service stock indisponible (Le service stock est injoignable (stock-service).).

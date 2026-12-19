@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniShop Microservices - Console de démonstration</title>
+<style>
+  :root {
+    --fond: #f4f6fb;
+    --carte: #ffffff;
+    --encre: #172033;
+    --encre-douce: #5b667a;
+    --bord: #e2e7f0;
+    --accent: #3b4fd8;
+    --accent-clair: #eef1ff;
+    --vert: #0f8a5f;
+    --vert-clair: #e5f6ee;
+    --orange: #b25e09;
+    --orange-clair: #fdf1e3;
+    --rouge: #b3261e;
+    --rouge-clair: #fdeceb;
+    --gris: #667085;
+    --gris-clair: #eef1f6;
+    --mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--fond);
+    color: var(--encre);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(120deg, #1d2a6b 0%, #3b4fd8 60%, #5b6ff0 100%);
+    color: #fff;
+    padding: 22px 0 20px;
+  }
+  .conteneur { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .entete { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .marque { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.16);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  h1 { font-size: 22px; margin: 0; letter-spacing: 0.2px; }
+  .sous-titre { margin: 2px 0 0; font-size: 13px; opacity: 0.86; }
+  .pastille-entete {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); font-size: 12.5px;
+  }
+  .point { width: 9px; height: 9px; border-radius: 50%; background: #aab3c5; display: inline-block; flex: none; }
+  .point.up { background: #2fd18b; box-shadow: 0 0 0 3px rgba(47,209,139,0.22); }
+  .point.down { background: #ff6b6b; box-shadow: 0 0 0 3px rgba(255,107,107,0.25); }
+  main { padding: 22px 0 40px; }
+  .grille { display: grid; gap: 18px; }
+  .colonnes { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  @media (max-width: 1000px) { .colonnes { grid-template-columns: 1fr; } }
+  section.carte {
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(23,32,51,0.04), 0 8px 24px rgba(23,32,51,0.035);
+    padding: 18px 18px 16px;
+  }
+  .titre-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  h2 { font-size: 15px; margin: 0; letter-spacing: 0.2px; }
+  .indice { font-size: 12px; color: var(--encre-douce); }
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .services { grid-template-columns: repeat(2, 1fr); } }
+  .service {
+    border: 1px solid var(--bord); border-radius: 12px; padding: 12px 13px; background: #fbfcff;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .service .ligne-nom { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; }
+  .service .url { font-family: var(--mono); font-size: 11px; color: var(--encre-douce); word-break: break-all; }
+  .service .etat { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--encre-douce); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px; letter-spacing: 0.3px; white-space: nowrap;
+  }
+  .badge.up { background: var(--vert-clair); color: var(--vert); }
+  .badge.down { background: var(--rouge-clair); color: var(--rouge); }
+  .badge.neutre { background: var(--gris-clair); color: var(--gris); }
+  .badge.attente { background: var(--accent-clair); color: var(--accent); }
+  .badge.orange { background: var(--orange-clair); color: var(--orange); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--encre-douce); padding: 8px 8px; border-bottom: 1px solid var(--bord); font-weight: 700;
+  }
+  td { padding: 9px 8px; border-bottom: 1px solid #edf0f6; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.mono { font-family: var(--mono); font-size: 12px; }
+  .nom-produit { font-weight: 600; }
+  .categorie { color: var(--encre-douce); font-size: 12px; }
+  .dispo { font-weight: 700; }
+  .dispo.ok { color: var(--vert); }
+  .dispo.faible { color: var(--orange); }
+  .dispo.zero { color: var(--rouge); }
+  .btn {
+    border: 1px solid var(--bord); background: #fff; color: var(--encre); border-radius: 9px;
+    padding: 8px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  .btn:hover { background: #f6f8fd; border-color: #c8d1e3; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primaire { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primaire:hover { background: #2f42c4; border-color: #2f42c4; }
+  .btn.petit { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+  .btn.scenario { background: #fbfcff; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 12px; }
+  .champ { display: flex; flex-direction: column; gap: 5px; }
+  .champ.large { grid-column: 1 / -1; }
+  label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--encre-douce); }
+  input, select {
+    border: 1px solid #cfd7e6; border-radius: 9px; padding: 9px 10px; font-size: 13.5px;
+    font-family: inherit; background: #fff; color: var(--encre); width: 100%;
+  }
+  input:focus, select:focus { outline: 2px solid #b9c4ff; border-color: var(--accent); }
+  .scenarios { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .legende-scenario { font-size: 11.5px; color: var(--encre-douce); margin: 2px 0 0; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+  .resultat { margin-top: 4px; }
+  .resultat-vide { color: var(--encre-douce); font-size: 13px; padding: 14px; border: 1px dashed #cfd7e6; border-radius: 10px; background: #fafbfe; }
+  .resultat-entete { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .code-http { font-family: var(--mono); font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 7px; }
+  .code-http.ok { background: var(--vert-clair); color: var(--vert); }
+  .code-http.conflit { background: var(--orange-clair); color: var(--orange); }
+  .code-http.erreur { background: var(--rouge-clair); color: var(--rouge); }
+  .resultat-message { font-weight: 600; font-size: 13.5px; }
+  pre {
+    margin: 0; background: #131a2c; color: #dbe4ff; border-radius: 11px; padding: 13px 14px;
+    font-family: var(--mono); font-size: 12px; line-height: 1.5; overflow: auto; max-height: 340px;
+  }
+  .trois { margin-top: 18px; }
+  .plan { border-top: 1px solid var(--bord); margin-top: 12px; padding-top: 12px; }
+  .plan svg { width: 100%; height: auto; display: block; }
+  .pied { margin-top: 22px; color: var(--encre-douce); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .note-bas { font-size: 12px; color: var(--encre-douce); margin: 8px 0 0; }
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; background: #172033; color: #fff; padding: 11px 14px;
+    border-radius: 10px; font-size: 12.5px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); opacity: 0;
+    transition: opacity 0.2s; pointer-events: none; max-width: 420px; z-index: 10;
+  }
+  .toast.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="conteneur entete">
+    <div class="marque">
+      <div class="logo">U</div>
+      <div>
+        <h1>UniShop Microservices</h1>
+        <p class="sous-titre">Console de démonstration : catalogue, stock, commandes et passerelle API</p>
+      </div>
+    </div>
+    <div class="pastille-entete">
+      <span class="point up" id="point-passerelle"></span>
+      <span id="texte-passerelle">Passerelle-service : vérification...</span>
+    </div>
+  </div>
+</header>
+
+<main class="conteneur">
+  <section class="carte">
+    <div class="titre-section">
+      <h2>État des services</h2>
+      <span class="indice">Agrégé par la passerelle : <code>GET /api/passerelle/services</code></span>
+    </div>
+    <div class="services" id="services">
+      <div class="service"><div class="ligne-nom"><span class="point"></span> Chargement...</div></div>
+    </div>
+  </section>
+
+  <div class="grille colonnes trois">
+    <section class="carte">
+      <div class="titre-section">
+        <h2>Catalogue et stock disponible</h2>
+        <button class="btn petit" id="btn-rafraichir">Rafraîchir</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Id</th><th>Produit</th><th>Catégorie</th><th class="num">Prix (TND)</th><th class="num">Stock</th><th></th></tr>
+        </thead>
+        <tbody id="corps-catalogue">
+          <tr><td colspan="6" class="indice">Chargement du catalogue...</td></tr>
+        </tbody>
+      </table>
+      <p class="note-bas">Le catalogue vient de <code>produit-service</code> (base <code>unishop_produit</code>) et le stock de <code>stock-service</code> (base <code>unishop_stock</code>). La console agrège les deux réponses.</p>
+    </section>
+
+    <section class="carte">
+      <div class="titre-section">
+        <h2>Nouvelle commande</h2>
+        <span class="indice"><code>POST /api/commandes</code></span>
+      </div>
+      <form id="formulaire-commande" autocomplete="off">
+        <div class="formulaire">
+          <div class="champ large">
+            <label for="produit">Produit</label>
+            <select id="produit" name="produitId"></select>
+          </div>
+          <div class="champ">
+            <label for="quantite">Quantité</label>
+            <input type="number" id="quantite" name="quantite" min="1" value="2">
+          </div>
+          <div class="champ">
+            <label for="nom">Nom du client</label>
+            <input type="text" id="nom" name="nom" value="Ranim Koubaa">
+          </div>
+          <div class="champ large">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" value="ranim.koubaa@unishop.tn">
+          </div>
+        </div>
+        <div class="scenarios" style="margin-top:12px;">
+          <button type="button" class="btn scenario" data-scenario="nominal">Commande nominale</button>
+          <button type="button" class="btn scenario" data-scenario="stock">Stock insuffisant</button>
+          <button type="button" class="btn scenario" data-scenario="inconnu">Produit introuvable</button>
+          <button type="button" class="btn scenario" data-scenario="panne">Préparer panne stock</button>
+        </div>
+        <p class="legende-scenario">Les scénarios remplissent le formulaire. Pour la panne stock, arrêtez le conteneur <code>stock-service</code> puis envoyez la commande.</p>
+        <div class="actions">
+          <button type="submit" class="btn primaire" id="btn-commander">Passer la commande</button>
+          <span class="indice" id="indice-envoi"></span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="grille colonnes trois">
+    <section class="carte resultat">
+      <div class="titre-section">
+        <h2>Dernière réponse de la passerelle</h2>
+        <span class="indice">Réponse réelle de l'architecture</span>
+      </div>
+      <div id="zone-resultat">
+        <div class="resultat-vide">Aucune commande envoyée depuis l'ouverture de la console. Cliquez sur un scénario ou sur « Passer la commande ».</div>
+      </div>
+    </section>
+
+    <section class="carte">
+      <div class="titre-section">
+        <h2>Historique des commandes</h2>
+        <span class="indice">Base <code>unishop_commande</code></span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Id</th><th>Client</th><th>Produit</th><th class="num">Qté</th><th class="num">Montant</th><th>Statut</th><th>Motif</th></tr>
+        </thead>
+        <tbody id="corps-commandes">
+          <tr><td colspan="7" class="indice">Chargement des commandes...</td></tr>
+        </tbody>
+      </table>
+      <p class="note-bas">Une commande refusée ou annulée reste enregistrée avec son statut et son motif : l'historique conserve la trace de la saga.</p>
+    </section>
+  </div>
+
+  <section class="carte trois">
+    <div class="titre-section">
+      <h2>Vue d'ensemble de l'architecture</h2>
+      <span class="indice">Trois services métier, une base par service, une passerelle d'entrée</span>
+    </div>
+    <div class="plan">
+      <svg viewBox="0 0 1240 300" role="img" aria-label="Schéma de l'architecture microservices UniShop">
+        <defs>
+          <marker id="fleche" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b4fd8"></path>
+          </marker>
+          <marker id="fleche-grise" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#8492ad"></path>
+          </marker>
+        </defs>
+        <rect x="16" y="96" width="170" height="104" rx="14" fill="#eef1ff" stroke="#3b4fd8" stroke-width="1.6"></rect>
+        <text x="101" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2a6b">Navigateur</text>
+        <text x="101" y="154" text-anchor="middle" font-size="12" fill="#4a5878">Console UniShop</text>
+        <text x="101" y="174" text-anchor="middle" font-size="12" fill="#4a5878">port 8088</text>
+
+        <rect x="262" y="76" width="196" height="144" rx="14" fill="#eef1ff" stroke="#3b4fd8" stroke-width="1.8"></rect>
+        <text x="360" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2a6b">passerelle-service</text>
+        <text x="360" y="134" text-anchor="middle" font-size="12" fill="#4a5878">Spring Cloud Gateway</text>
+        <text x="360" y="154" text-anchor="middle" font-size="12" fill="#4a5878">:8088, sans base de données</text>
+        <text x="360" y="180" text-anchor="middle" font-size="11.5" fill="#4a5878">/api/produits/**  /api/stocks/**</text>
+        <text x="360" y="197" text-anchor="middle" font-size="11.5" fill="#4a5878">/api/commandes/**</text>
+
+        <line x1="188" y1="148" x2="258" y2="148" stroke="#3b4fd8" stroke-width="2" marker-end="url(#fleche)"></line>
+
+        <rect x="560" y="18" width="238" height="78" rx="13" fill="#ffffff" stroke="#8492ad" stroke-width="1.4"></rect>
+        <text x="679" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#172033">produit-service :8085</text>
+        <text x="679" y="69" text-anchor="middle" font-size="11.5" fill="#5b667a">Catalogue, lecture seule</text>
+
+        <rect x="560" y="113" width="238" height="78" rx="13" fill="#ffffff" stroke="#8492ad" stroke-width="1.4"></rect>
+        <text x="679" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#172033">stock-service :8087</text>
+        <text x="679" y="164" text-anchor="middle" font-size="11.5" fill="#5b667a">Réservations et libérations</text>
+
+        <rect x="560" y="208" width="238" height="78" rx="13" fill="#ffffff" stroke="#8492ad" stroke-width="1.4"></rect>
+        <text x="679" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#172033">commande-service :8086</text>
+        <text x="679" y="259" text-anchor="middle" font-size="11.5" fill="#5b667a">Saga de commande</text>
+
+        <line x1="458" y1="138" x2="556" y2="62" stroke="#3b4fd8" stroke-width="2" marker-end="url(#fleche)"></line>
+        <line x1="458" y1="152" x2="556" y2="152" stroke="#3b4fd8" stroke-width="2" marker-end="url(#fleche)"></line>
+        <line x1="458" y1="164" x2="556" y2="242" stroke="#3b4fd8" stroke-width="2" marker-end="url(#fleche)"></line>
+
+        <line x1="798" y1="149" x2="900" y2="109" stroke="#8492ad" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#fleche-grise)"></line>
+        <line x1="902" y1="109" x2="798" y2="62" stroke="#8492ad" stroke-width="1.8" marker-end="url(#fleche-grise)"></line>
+        <line x1="902" y1="222" x2="798" y2="262" stroke="#8492ad" stroke-width="1.8" marker-end="url(#fleche-grise)"></line>
+        <path d="M 900 109 C 1040 130, 1040 190, 902 222" fill="none" stroke="#8492ad" stroke-width="1.8" marker-end="url(#fleche-grise)"></path>
+        <text x="862" y="188" text-anchor="middle" font-size="11" fill="#5b667a">REST / JSON</text>
+
+        <rect x="986" y="18" width="238" height="78" rx="13" fill="#f7f9fd" stroke="#b7c1d6" stroke-width="1.3"></rect>
+        <text x="1105" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#172033">db-produit</text>
+        <text x="1105" y="73" text-anchor="middle" font-size="11.5" fill="#5b667a">MariaDB, unishop_produit</text>
+
+        <rect x="986" y="113" width="238" height="78" rx="13" fill="#f7f9fd" stroke="#b7c1d6" stroke-width="1.3"></rect>
+        <text x="1105" y="147" text-anchor="middle" font-size="13.5" font-weight="700" fill="#172033">db-stock</text>
+        <text x="1105" y="168" text-anchor="middle" font-size="11.5" fill="#5b667a">MariaDB, unishop_stock</text>
+
+        <rect x="986" y="208" width="238" height="78" rx="13" fill="#f7f9fd" stroke="#b7c1d6" stroke-width="1.3"></rect>
+        <text x="1105" y="242" text-anchor="middle" font-size="13.5" font-weight="700" fill="#172033">db-commande</text>
+        <text x="1105" y="263" text-anchor="middle" font-size="11.5" fill="#5b667a">MariaDB, unishop_commande</text>
+
+        <line x1="798" y1="57" x2="982" y2="57" stroke="#8492ad" stroke-width="1.5" stroke-dasharray="5 4"></line>
+        <line x1="798" y1="152" x2="982" y2="152" stroke="#8492ad" stroke-width="1.5" stroke-dasharray="5 4"></line>
+        <line x1="798" y1="247" x2="982" y2="247" stroke="#8492ad" stroke-width="1.5" stroke-dasharray="5 4"></line>
+      </svg>
+    </div>
+  </section>
+
+  <div class="pied">
+    <span>UniShop Microservices 4.0.0 - Produit, Stock, Commande, Passerelle</span>
+    <span>Les appels de la console passent uniquement par la passerelle sur le port 8088.</span>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var catalogue = [];
+  var enCours = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var selectProduit = $("produit");
+  var corpsCatalogue = $("corps-catalogue");
+  var corpsCommandes = $("corps-commandes");
+  var zoneResultat = $("zone-resultat");
+  var toast = $("toast");
+
+  function montant(valeur) {
+    var nombre = Number(valeur);
+    if (isNaN(nombre)) { return "-"; }
+    return nombre.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function dateLisible(texte) {
+    if (!texte) { return "-"; }
+    var date = new Date(texte);
+    if (isNaN(date.getTime())) { return texte; }
+    return date.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+
+  function afficherToast(message) {
+    toast.textContent = message;
+    toast.classList.add("visible");
+    window.clearTimeout(afficherToast.minuteur);
+    afficherToast.minuteur = window.setTimeout(function () { toast.classList.remove("visible"); }, 5200);
+  }
+
+  function appelJson(url, options) {
+    var config = Object.assign({ headers: { "Accept": "application/json" } }, options || {});
+    return fetch(url, config).then(function (reponse) {
+      return reponse.text().then(function (texte) {
+        var corps = null;
+        try { corps = texte ? JSON.parse(texte) : null; } catch (e) { corps = { message: texte }; }
+        return { statut: reponse.status, ok: reponse.ok, corps: corps };
+      });
+    });
+  }
+
+  function chargerServices() {
+    return appelJson("/api/passerelle/services").then(function (reponse) {
+      if (!reponse.ok) { throw new Error("Etat des services indisponible"); }
+      var donnees = reponse.corps;
+      var services = donnees.services || [];
+      $("point-passerelle").className = "point up";
+      $("texte-passerelle").textContent = "Passerelle-service : " + (donnees.passerelle ? donnees.passerelle.statut : "UP");
+      var html = "";
+      html += carteService("passerelle-service", "/api/passerelle/services", donnees.passerelle ? donnees.passerelle.statut : "UP", "");
+      services.forEach(function (service) {
+        var base = service.baseDeDonnees ? "Base de données : " + service.baseDeDonnees : (service.erreur || "Service métier");
+        html += carteService(service.nom, service.url, service.statut, base);
+      });
+      $("services").innerHTML = html;
+    }).catch(function (erreur) {
+      $("point-passerelle").className = "point down";
+      $("texte-passerelle").textContent = "Passerelle-service : injoignable";
+      $("services").innerHTML = "<div class='service'><div class='ligne-nom'><span class='point down'></span> Passerelle injoignable</div><div class='url'>" + erreur.message + "</div></div>";
+    });
+  }
+
+  function carteService(nom, url, statut, detail) {
+    var enLigne = statut === "UP";
+    return "<div class='service'><div class='ligne-nom'><span class='point " + (enLigne ? "up" : "down") + "'></span>" + nom + "</div>"
+      + "<div class='url'>" + (url || "-") + "</div>"
+      + "<div class='etat'><span class='badge " + (enLigne ? "up" : "down") + "'>" + statut + "</span><span>" + detail + "</span></div></div>";
+  }
+
+  function chargerCatalogue() {
+    return Promise.all([appelJson("/api/produits"), appelJson("/api/stocks")]).then(function (resultats) {
+      var produits = (resultats[0].corps && Array.isArray(resultats[0].corps)) ? resultats[0].corps : [];
+      var stocks = (resultats[1].corps && Array.isArray(resultats[1].corps)) ? resultats[1].corps : [];
+      var parProduit = {};
+      stocks.forEach(function (s) { parProduit[s.produitId] = s.quantite; });
+      catalogue = produits.map(function (p) {
+        var quantite = parProduit.hasOwnProperty(p.id) ? parProduit[p.id] : null;
+        return Object.assign({}, p, { stock: quantite });
+      });
+      rendreCatalogue();
+      rendreSelect();
+    }).catch(function () {
+      corpsCatalogue.innerHTML = "<tr><td colspan='6' class='indice'>Catalogue ou stock momentanément indisponible.</td></tr>";
+    });
+  }
+
+  function rendreCatalogue() {
+    if (!catalogue.length) {
+      corpsCatalogue.innerHTML = "<tr><td colspan='6' class='indice'>Aucun produit.</td></tr>";
+      return;
+    }
+    corpsCatalogue.innerHTML = catalogue.map(function (p) {
+      var stock = p.stock;
+      var classe = stock === null ? "zero" : (stock === 0 ? "zero" : (stock <= 5 ? "faible" : "ok"));
+      var texteStock = stock === null ? "absent" : stock;
+      return "<tr>"
+        + "<td class='mono'>" + p.id + "</td>"
+        + "<td><div class='nom-produit'>" + echapper(p.nom) + "</div></td>"
+        + "<td><span class='categorie'>" + echapper(p.categorie) + "</span></td>"
+        + "<td class='num'>" + montant(p.prix) + "</td>"
+        + "<td class='num'><span class='dispo " + classe + "'>" + texteStock + "</span></td>"
+        + "<td><button type='button' class='btn petit' data-commander='" + p.id + "'>Commander</button></td>"
+        + "</tr>";
+    }).join("");
+    Array.prototype.forEach.call(corpsCatalogue.querySelectorAll("[data-commander]"), function (bouton) {
+      bouton.addEventListener("click", function () {
+        var id = Number(bouton.getAttribute("data-commander"));
+        selectProduit.value = String(id);
+        var champQuantite = $("quantite");
+        champQuantite.focus();
+        champQuantite.select();
+      });
+    });
+  }
+
+  function rendreSelect() {
+    var valeur = selectProduit.value;
+    var options = catalogue.map(function (p) {
+      return "<option value='" + p.id + "'>" + p.id + " - " + echapper(p.nom) + " (" + montant(p.prix) + " TND)</option>";
+    }).join("");
+    options += "<option value='99'>99 - Produit inexistant (scénario de test)</option>";
+    selectProduit.innerHTML = options;
+    if (valeur && selectProduit.querySelector("option[value='" + valeur + "']")) {
+      selectProduit.value = valeur;
+    } else if (catalogue.length) {
+      selectProduit.value = "2";
+    }
+  }
+
+  function echapper(texte) {
+    return String(texte == null ? "" : texte)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function chargerCommandes() {
+    return appelJson("/api/commandes").then(function (reponse) {
+      if (!reponse.ok) { throw new Error("Historique indisponible"); }
+      var commandes = Array.isArray(reponse.corps) ? reponse.corps : [];
+      if (!commandes.length) {
+        corpsCommandes.innerHTML = "<tr><td colspan='7' class='indice'>Aucune commande enregistrée.</td></tr>";
+        return;
+      }
+      corpsCommandes.innerHTML = commandes.map(function (c) {
+        var ligne = (c.lignes && c.lignes.length) ? c.lignes[0] : null;
+        var produitTexte = ligne ? echapper(ligne.nomProduit) : "-";
+        var quantite = ligne ? ligne.quantite : "-";
+        var badge = badgeStatut(c.statut);
+        return "<tr>"
+          + "<td class='mono'>" + c.id + "</td>"
+          + "<td><div class='nom-produit'>" + echapper(c.nomClient) + "</div><div class='categorie'>" + dateLisible(c.dateCommande) + "</div></td>"
+          + "<td>" + produitTexte + "</td>"
+          + "<td class='num'>" + quantite + "</td>"
+          + "<td class='num'>" + montant(c.montantTotal) + "</td>"
+          + "<td>" + badge + "</td>"
+          + "<td class='categorie'>" + (c.motif ? echapper(c.motif) : "-") + (c.reservationRef ? "<br><span class='mono'>" + echapper(c.reservationRef) + "</span>" : "") + "</td>"
+          + "</tr>";
+      }).join("");
+    }).catch(function () {
+      corpsCommandes.innerHTML = "<tr><td colspan='7' class='indice'>Service commande momentanément indisponible.</td></tr>";
+    });
+  }
+
+  function badgeStatut(statut) {
+    var classe = "neutre";
+    if (statut === "CONFIRMEE") { classe = "up"; }
+    else if (statut === "REFUSEE") { classe = "orange"; }
+    else if (statut === "ANNULEE") { classe = "down"; }
+    else if (statut === "EN_ATTENTE") { classe = "attente"; }
+    return "<span class='badge " + classe + "'>" + echapper(statut) + "</span>";
+  }
+
+  function envoyerCommande() {
+    if (enCours) { return; }
+    var charge = {
+      produitId: Number(selectProduit.value),
+      quantite: Number($("quantite").value),
+      nom: $("nom").value,
+      email: $("email").value
+    };
+    enCours = true;
+    $("btn-commander").disabled = true;
+    $("indice-envoi").textContent = "Envoi de la commande...";
+    var debut = performance.now();
+    appelJson("/api/commandes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(charge)
+    }).then(function (reponse) {
+      var duree = Math.round(performance.now() - debut);
+      afficherResultat(reponse, charge, duree);
+      var messageToast = "Réponse reçue, consultez le panneau de résultat.";
+      if (reponse.statut === 201) { messageToast = "Commande confirmée et stock réservé."; }
+      else if (reponse.statut === 409) { messageToast = "Commande refusée : stock insuffisant."; }
+      else if (reponse.statut === 404) { messageToast = "Produit introuvable : aucune commande créée."; }
+      else if (reponse.statut === 503) { messageToast = "Service indisponible : la commande a été annulée."; }
+      else if (reponse.statut === 400) { messageToast = "Requête invalide : vérifiez les champs du formulaire."; }
+      afficherToast(messageToast);
+      return Promise.all([chargerCatalogue(), chargerCommandes(), chargerServices()]);
+    }).catch(function (erreur) {
+      zoneResultat.innerHTML = "<div class='resultat-entete'><span class='code-http erreur'>RESEAU</span><span class='resultat-message'>Passerelle injoignable</span></div>"
+        + "<pre>" + echapper(erreur.message) + "</pre>";
+    }).finally(function () {
+      enCours = false;
+      $("btn-commander").disabled = false;
+      $("indice-envoi").textContent = "";
+    });
+  }
+
+  function afficherResultat(reponse, charge, duree) {
+    var statut = reponse.statut;
+    var classe = statut >= 200 && statut < 300 ? "ok" : (statut === 409 ? "conflit" : "erreur");
+    var titre = "Réponse du service";
+    if (statut === 201) { titre = "Commande confirmée, stock réservé"; }
+    else if (statut === 409) { titre = "Commande refusée : stock insuffisant"; }
+    else if (statut === 404) { titre = "Produit introuvable"; }
+    else if (statut === 503) { titre = "Service indisponible, commande annulée"; }
+    else if (statut === 400) { titre = "Requête invalide"; }
+    zoneResultat.innerHTML = "<div class='resultat-entete'><span class='code-http " + classe + "'>HTTP " + statut + "</span>"
+      + "<span class='resultat-message'>" + titre + "</span><span class='indice'>en " + duree + " ms</span></div>"
+      + "<pre>" + echapper(JSON.stringify(reponse.corps, null, 2)) + "</pre>"
+      + "<p class='note-bas'>Requête envoyée : <code>POST /api/commandes</code> avec <code>" + echapper(JSON.stringify(charge)) + "</code></p>";
+  }
+
+  function remplirScenario(nom) {
+    var quantite = $("quantite");
+    var nomClient = $("nom");
+    var email = $("email");
+    nomClient.value = "Ranim Koubaa";
+    email.value = "ranim.koubaa@unishop.tn";
+    if (nom === "nominal") {
+      selectProduit.value = "2";
+      quantite.value = 2;
+    } else if (nom === "stock") {
+      selectProduit.value = "1";
+      quantite.value = 999;
+    } else if (nom === "inconnu") {
+      selectProduit.value = "99";
+      quantite.value = 1;
+    } else if (nom === "panne") {
+      selectProduit.value = "3";
+      quantite.value = 1;
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-scenario]"), function (bouton) {
+    bouton.addEventListener("click", function () {
+      var scenario = bouton.getAttribute("data-scenario");
+      remplirScenario(scenario);
+      if (scenario === "panne") {
+        afficherToast("Formulaire prêt pour la panne stock. Arrêtez stock-service puis cliquez sur Passer la commande.");
+        return;
+      }
+      envoyerCommande();
+    });
+  });
+
+  $("formulaire-commande").addEventListener("submit", function (evenement) {
+    evenement.preventDefault();
+    envoyerCommande();
+  });
+
+  $("btn-rafraichir").addEventListener("click", function () {
+    chargerServices();
+    chargerCatalogue();
+    chargerCommandes();
+    afficherToast("Données rechargées depuis la passerelle.");
+  });
+
+  chargerServices();
+  chargerCatalogue().then(chargerCommandes);
+  window.setInterval(function () {
+    chargerServices();
+    chargerCatalogue().then(chargerCommandes);
+  }, 8000);
+})();
+</script>
+</body>
+</html>

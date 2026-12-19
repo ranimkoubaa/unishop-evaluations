@@ -1,0 +1,120 @@
+@@TITLE:UniShop Microservices - etat des trois bases MariaDB
+@@CMDPS> echo === db-produit : une seule base applicative, une seule table (catalogue en lecture) ===
+=== db-produit : une seule base applicative, une seule table (catalogue en lecture) === 
+@@BLANK
+@@CMDPS> docker compose exec -T db-produit mariadb -t -u unishop_produit -punishop_produit_pwd -e "SELECT schema_name AS base_applicative FROM information_schema.schemata WHERE schema_name NOT IN ('mysql','information_schema','performance_schema','sys');"
++------------------+
+| base_applicative |
++------------------+
+| unishop_produit  |
++------------------+
+@@BLANK
+@@CMDPS> docker compose exec -T db-produit mariadb -t -u unishop_produit -punishop_produit_pwd unishop_produit -e "SHOW TABLES; SELECT id, nom, categorie, prix FROM produit ORDER BY id;"
++---------------------------+
+| Tables_in_unishop_produit |
++---------------------------+
+| produit                   |
++---------------------------+
++----+---------------------+--------------+---------+
+| id | nom                 | categorie    | prix    |
++----+---------------------+--------------+---------+
+|  1 | Ordinateur portable | Informatique | 1899.00 |
+|  2 | Souris sans fil     | Accessoires  |   49.90 |
+|  3 | Clavier USB         | Accessoires  |   69.00 |
+|  4 | Casque audio        | Audio        |  119.50 |
++----+---------------------+--------------+---------+
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === db-stock : une seule base applicative, deux tables (stock et reservations) ===
+=== db-stock : une seule base applicative, deux tables (stock et reservations) === 
+@@BLANK
+@@CMDPS> docker compose exec -T db-stock mariadb -t -u unishop_stock -punishop_stock_pwd -e "SELECT schema_name AS base_applicative FROM information_schema.schemata WHERE schema_name NOT IN ('mysql','information_schema','performance_schema','sys');"
++------------------+
+| base_applicative |
++------------------+
+| unishop_stock    |
++------------------+
+@@BLANK
+@@CMDPS> docker compose exec -T db-stock mariadb -t -u unishop_stock -punishop_stock_pwd unishop_stock -e "SHOW TABLES; SELECT produit_id, quantite FROM stock ORDER BY produit_id; SELECT reference, produit_id, quantite, statut FROM reservation ORDER BY date_creation;"
++-------------------------+
+| Tables_in_unishop_stock |
++-------------------------+
+| reservation             |
+| stock                   |
++-------------------------+
++------------+----------+
+| produit_id | quantite |
++------------+----------+
+|          1 |        8 |
+|          2 |       34 |
+|          3 |       25 |
+|          4 |       18 |
++------------+----------+
++-----------+------------+----------+----------+
+| reference | produit_id | quantite | statut   |
++-----------+------------+----------+----------+
+| CMD-1     |          2 |        2 | RESERVEE |
+| CMD-5     |          1 |        2 | RESERVEE |
+| CMD-6     |          4 |        3 | LIBEREE  |
+| CMD-7     |          2 |        2 | RESERVEE |
+| CMD-8     |          1 |        2 | RESERVEE |
+| CMD-11    |          4 |        3 | LIBEREE  |
+| CMD-12    |          2 |        2 | RESERVEE |
++-----------+------------+----------+----------+
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === db-commande : une seule base applicative, trois tables (client, commande, ligne_commande) ===
+=== db-commande : une seule base applicative, trois tables (client, commande, ligne_commande) === 
+@@BLANK
+@@CMDPS> docker compose exec -T db-commande mariadb -t -u unishop_commande -punishop_commande_pwd -e "SELECT schema_name AS base_applicative FROM information_schema.schemata WHERE schema_name NOT IN ('mysql','information_schema','performance_schema','sys');"
++------------------+
+| base_applicative |
++------------------+
+| unishop_commande |
++------------------+
+@@BLANK
+@@CMDPS> docker compose exec -T db-commande mariadb -t -u unishop_commande -punishop_commande_pwd unishop_commande -e "SHOW TABLES; SELECT c.id, cl.nom, c.statut, c.motif, c.montant_total, c.reservation_ref FROM commande c JOIN client cl ON cl.id = c.client_id ORDER BY c.id; SELECT commande_id, produit_id, nom_produit, quantite, prix_unitaire FROM ligne_commande ORDER BY commande_id;"
++----------------------------+
+| Tables_in_unishop_commande |
++----------------------------+
+| client                     |
+| commande                   |
+| ligne_commande             |
++----------------------------+
++----+--------------+-----------+----------------------+---------------+-----------------+
+| id | nom          | statut    | motif                | montant_total | reservation_ref |
++----+--------------+-----------+----------------------+---------------+-----------------+
+|  1 | Ranim Koubaa | CONFIRMEE | NULL                 |         99.80 | CMD-1           |
+|  2 | Ranim Koubaa | REFUSEE   | STOCK_INSUFFISANT    |    1897101.00 | NULL            |
+|  3 | Ranim Koubaa | ANNULEE   | SERVICE_INDISPONIBLE |         69.00 | NULL            |
+|  4 | Ranim Koubaa | ANNULEE   | SERVICE_INDISPONIBLE |         69.00 | NULL            |
+|  5 | Ranim Koubaa | CONFIRMEE | NULL                 |       3798.00 | CMD-5           |
+|  6 | Ranim Koubaa | ANNULEE   | ECHEC_CONFIRMATION   |        358.50 | NULL            |
+|  7 | Ranim Koubaa | CONFIRMEE | NULL                 |         99.80 | CMD-7           |
+|  8 | Ranim Koubaa | CONFIRMEE | NULL                 |       3798.00 | CMD-8           |
+|  9 | Ranim Koubaa | REFUSEE   | STOCK_INSUFFISANT    |    1897101.00 | NULL            |
+| 10 | Ranim Koubaa | ANNULEE   | SERVICE_INDISPONIBLE |         69.00 | NULL            |
+| 11 | Ranim Koubaa | ANNULEE   | ECHEC_CONFIRMATION   |        358.50 | NULL            |
+| 12 | Ranim Koubaa | CONFIRMEE | NULL                 |         99.80 | CMD-12          |
++----+--------------+-----------+----------------------+---------------+-----------------+
++-------------+------------+---------------------+----------+---------------+
+| commande_id | produit_id | nom_produit         | quantite | prix_unitaire |
++-------------+------------+---------------------+----------+---------------+
+|           1 |          2 | Souris sans fil     |        2 |         49.90 |
+|           2 |          1 | Ordinateur portable |      999 |       1899.00 |
+|           3 |          3 | Clavier USB         |        1 |         69.00 |
+|           4 |          3 | Clavier USB         |        1 |         69.00 |
+|           5 |          1 | Ordinateur portable |        2 |       1899.00 |
+|           6 |          4 | Casque audio        |        3 |        119.50 |
+|           7 |          2 | Souris sans fil     |        2 |         49.90 |
+|           8 |          1 | Ordinateur portable |        2 |       1899.00 |
+|           9 |          1 | Ordinateur portable |      999 |       1899.00 |
+|          10 |          3 | Clavier USB         |        1 |         69.00 |
+|          11 |          4 | Casque audio        |        3 |        119.50 |
+|          12 |          2 | Souris sans fil     |        2 |         49.90 |
++-------------+------------+---------------------+----------+---------------+
+@@BLANK

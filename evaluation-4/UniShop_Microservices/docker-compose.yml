@@ -1,0 +1,194 @@
+name: unishop-eval4
+
+services:
+  db-produit:
+    image: mariadb:10.11
+    container_name: unishop-db-produit
+    environment:
+      MARIADB_ROOT_PASSWORD: root_produit
+      MARIADB_DATABASE: unishop_produit
+      MARIADB_USER: unishop_produit
+      MARIADB_PASSWORD: unishop_produit_pwd
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db-produit-data:/var/lib/mysql
+      - ./docker/db-produit/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+    networks:
+      - unishop-net
+
+  db-stock:
+    image: mariadb:10.11
+    container_name: unishop-db-stock
+    environment:
+      MARIADB_ROOT_PASSWORD: root_stock
+      MARIADB_DATABASE: unishop_stock
+      MARIADB_USER: unishop_stock
+      MARIADB_PASSWORD: unishop_stock_pwd
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db-stock-data:/var/lib/mysql
+      - ./docker/db-stock/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+    networks:
+      - unishop-net
+
+  db-commande:
+    image: mariadb:10.11
+    container_name: unishop-db-commande
+    environment:
+      MARIADB_ROOT_PASSWORD: root_commande
+      MARIADB_DATABASE: unishop_commande
+      MARIADB_USER: unishop_commande
+      MARIADB_PASSWORD: unishop_commande_pwd
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db-commande-data:/var/lib/mysql
+      - ./docker/db-commande/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+    networks:
+      - unishop-net
+
+  produit-service:
+    build:
+      context: ./produit-service
+    image: unishop-eval4/produit-service:4.0.0
+    container_name: unishop-produit-service
+    environment:
+      SERVER_PORT: 8085
+      DB_HOST: db-produit
+      DB_PORT: 3306
+      DB_NAME: unishop_produit
+      DB_USER: unishop_produit
+      DB_PASSWORD: unishop_produit_pwd
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+    depends_on:
+      db-produit:
+        condition: service_healthy
+    ports:
+      - "8085:8085"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8085/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+    networks:
+      - unishop-net
+
+  stock-service:
+    build:
+      context: ./stock-service
+    image: unishop-eval4/stock-service:4.0.0
+    container_name: unishop-stock-service
+    environment:
+      SERVER_PORT: 8087
+      DB_HOST: db-stock
+      DB_PORT: 3306
+      DB_NAME: unishop_stock
+      DB_USER: unishop_stock
+      DB_PASSWORD: unishop_stock_pwd
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+    depends_on:
+      db-stock:
+        condition: service_healthy
+    ports:
+      - "8087:8087"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8087/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+    networks:
+      - unishop-net
+
+  commande-service:
+    build:
+      context: ./commande-service
+    image: unishop-eval4/commande-service:4.0.0
+    container_name: unishop-commande-service
+    environment:
+      SERVER_PORT: 8086
+      DB_HOST: db-commande
+      DB_PORT: 3306
+      DB_NAME: unishop_commande
+      DB_USER: unishop_commande
+      DB_PASSWORD: unishop_commande_pwd
+      UNISHOP_PRODUIT_URL: http://produit-service:8085
+      UNISHOP_STOCK_URL: http://stock-service:8087
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+    depends_on:
+      db-commande:
+        condition: service_healthy
+      produit-service:
+        condition: service_healthy
+      stock-service:
+        condition: service_healthy
+    ports:
+      - "8086:8086"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8086/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+    networks:
+      - unishop-net
+
+  passerelle-service:
+    build:
+      context: ./passerelle-service
+    image: unishop-eval4/passerelle-service:4.0.0
+    container_name: unishop-passerelle-service
+    environment:
+      SERVER_PORT: 8088
+      UNISHOP_PRODUIT_URL: http://produit-service:8085
+      UNISHOP_STOCK_URL: http://stock-service:8087
+      UNISHOP_COMMANDE_URL: http://commande-service:8086
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+    depends_on:
+      produit-service:
+        condition: service_healthy
+      stock-service:
+        condition: service_healthy
+      commande-service:
+        condition: service_healthy
+    ports:
+      - "8088:8088"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8088/actuator/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+    networks:
+      - unishop-net
+
+networks:
+  unishop-net:
+    name: unishop-eval4-net
+    driver: bridge
+
+volumes:
+  db-produit-data:
+    name: unishop-eval4-db-produit
+  db-stock-data:
+    name: unishop-eval4-db-stock
+  db-commande-data:
+    name: unishop-eval4-db-commande

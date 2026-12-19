@@ -1,0 +1,49 @@
+server:
+  port: ${SERVER_PORT:8086}
+
+spring:
+  application:
+    name: commande-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:unishop_commande}?useSSL=false&allowPublicKeyRetrieval=true&connectionTimeZone=LOCAL&characterEncoding=utf8
+    username: ${DB_USER:unishop_commande}
+    password: ${DB_PASSWORD:unishop_commande_pwd}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: CommandePool
+      maximum-pool-size: 8
+      minimum-idle: 1
+      connection-timeout: 3000
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+unishop:
+  services:
+    produit-url: ${UNISHOP_PRODUIT_URL:http://localhost:8085}
+    stock-url: ${UNISHOP_STOCK_URL:http://localhost:8087}
+  http:
+    connect-timeout-ms: 3000
+    read-timeout-ms: 8000
+  commande:
+    simuler-echec-confirmation: ${UNISHOP_COMMANDE_SIMULER_ECHEC_CONFIRMATION:false}
+
+logging:
+  level:
+    root: INFO
+    tn.unishop: INFO

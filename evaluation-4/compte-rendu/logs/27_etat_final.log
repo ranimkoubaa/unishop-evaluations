@@ -1,0 +1,49 @@
+@@TITLE:UniShop Microservices - etat final de la pile
+@@CMDPS> echo === Etat final de la pile : les 7 conteneurs sont sains ===
+=== Etat final de la pile : les 7 conteneurs sont sains === 
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Service}}\t{{.Status}}"
+NAME                         SERVICE              STATUS
+unishop-commande-service     commande-service     Up About a minute (healthy)
+unishop-db-commande          db-commande          Up 8 minutes (healthy)
+unishop-db-produit           db-produit           Up 8 minutes (healthy)
+unishop-db-stock             db-stock             Up 8 minutes (healthy)
+unishop-passerelle-service   passerelle-service   Up 7 minutes (healthy)
+unishop-produit-service      produit-service      Up 7 minutes (healthy)
+unishop-stock-service        stock-service        Up 2 minutes (healthy)
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Vue agregee par la passerelle : GET /api/passerelle/services ===
+=== Vue agregee par la passerelle : GET /api/passerelle/services === 
+@@BLANK
+@@CMDPS> curl.exe -s http://localhost:8088/api/passerelle/services | py -X utf8 deploy\lire-json.py
+{
+  "passerelle": {
+    "nom": "passerelle-service",
+    "statut": "UP"
+  },
+  "services": [
+    {
+      "nom": "produit-service",
+      "url": "http://produit-service:8085",
+      "statut": "UP",
+      "baseDeDonnees": "UP"
+    },
+    {
+      "nom": "stock-service",
+      "url": "http://stock-service:8087",
+      "statut": "UP",
+      "baseDeDonnees": "UP"
+    },
+    {
+      "nom": "commande-service",
+      "url": "http://commande-service:8086",
+      "statut": "UP",
+      "baseDeDonnees": "UP"
+    }
+  ],
+  "horodatage": "2026-12-19T00:50:14.758389467Z"
+}
+@@BLANK

@@ -1,0 +1,32 @@
+@@TITLE:UniShop Microservices - images, volumes et reseau Docker
+@@CMDPS> echo === Images construites pour UniShop ===
+=== Images construites pour UniShop === 
+@@BLANK
+@@CMDPS> docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}" | findstr /C:"unishop-eval4" /C:"REPOSITORY"
+REPOSITORY                         TAG                   SIZE
+unishop-eval4/passerelle-service   4.0.0                 368MB
+unishop-eval4/produit-service      4.0.0                 360MB
+unishop-eval4/commande-service     4.0.0                 360MB
+unishop-eval4/stock-service        4.0.0                 360MB
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Volumes nommes (une base MariaDB par service) ===
+=== Volumes nommes (une base MariaDB par service) === 
+@@BLANK
+@@CMDPS> docker volume ls --format "table {{.Name}}\t{{.Driver}}" | findstr /C:"unishop-eval4" /C:"NAME"
+VOLUME NAME                                                        DRIVER
+unishop-eval4-db-commande                                          local
+unishop-eval4-db-produit                                           local
+unishop-eval4-db-stock                                             local
+@@BLANK
+@@CMDPS> echo.
+ 
+@@BLANK
+@@CMDPS> echo === Reseau Docker dedie ===
+=== Reseau Docker dedie === 
+@@BLANK
+@@CMDPS> docker network inspect unishop-eval4-net --format "{{.Name}} | pilote {{.Driver}} | conteneurs connectes : {{len .Containers}}"
+unishop-eval4-net | pilote bridge | conteneurs connectes : 7
+@@BLANK

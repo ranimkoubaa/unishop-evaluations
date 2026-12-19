@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-19T00:48:51.340481008Z","status":503,"error":"Service Unavailable","message":"La confirmation de la commande a échoué ; la réservation de stock a été libérée (libération=true).","path":"/api/commandes","details":{"service":"commande-service","commandeId":"11"}}

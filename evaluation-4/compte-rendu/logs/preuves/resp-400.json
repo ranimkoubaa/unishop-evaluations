@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-19T00:45:41.536916537Z","status":400,"error":"Bad Request","message":"Un ou plusieurs champs sont invalides.","path":"/api/commandes","details":{"nom":"Le nom du client est obligatoire.","email":"L'adresse e-mail n'est pas valide.","quantite":"La quantité doit être au moins égale à 1."}}

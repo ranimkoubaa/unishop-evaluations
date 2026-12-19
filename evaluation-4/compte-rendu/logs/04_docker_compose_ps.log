@@ -1,0 +1,14 @@
+@@TITLE:UniShop Microservices - etat des conteneurs Docker Compose
+@@CMDPS> echo === Conteneurs de la pile unishop-eval4 : docker compose ps ===
+=== Conteneurs de la pile unishop-eval4 : docker compose ps === 
+@@BLANK
+@@CMDPS> docker compose ps --format "table {{.Name}}\t{{.Service}}\t{{.Status}}\t{{.Ports}}"
+NAME                         SERVICE              STATUS                    PORTS
+unishop-commande-service     commande-service     Up 18 seconds (healthy)   0.0.0.0:8086->8086/tcp, [::]:8086->8086/tcp
+unishop-db-commande          db-commande          Up 35 seconds (healthy)   3306/tcp
+unishop-db-produit           db-produit           Up 34 seconds (healthy)   3306/tcp
+unishop-db-stock             db-stock             Up 34 seconds (healthy)   3306/tcp
+unishop-passerelle-service   passerelle-service   Up 12 seconds (healthy)   0.0.0.0:8088->8088/tcp, [::]:8088->8088/tcp
+unishop-produit-service      produit-service      Up 28 seconds (healthy)   0.0.0.0:8085->8085/tcp, [::]:8085->8085/tcp
+unishop-stock-service        stock-service        Up 29 seconds (healthy)   0.0.0.0:8087->8087/tcp, [::]:8087->8087/tcp
+@@BLANK

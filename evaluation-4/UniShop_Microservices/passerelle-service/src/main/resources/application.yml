@@ -1,0 +1,29 @@
+server:
+  port: ${SERVER_PORT:8088}
+
+spring:
+  application:
+    name: passerelle-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      access: unrestricted
+
+unishop:
+  services:
+    produit-url: ${UNISHOP_PRODUIT_URL:http://localhost:8085}
+    stock-url: ${UNISHOP_STOCK_URL:http://localhost:8087}
+    commande-url: ${UNISHOP_COMMANDE_URL:http://localhost:8086}
+
+logging:
+  level:
+    root: INFO
+    tn.unishop: INFO
+    org.springframework.cloud.gateway: INFO
